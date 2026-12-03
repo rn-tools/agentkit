@@ -14,6 +14,7 @@
 | [F4.2 — Machine cutover](F4.2-machine-cutover.md) | Closed | release-1 | 2 Closed |
 | [F4.3 — Repository rollout](F4.3-repository-rollout.md) | Closed | release-1 | 1 Closed |
 | [F4.4 — Lifecycle verbs under `self`](F4.4-lifecycle-under-self.md) | Closed | release-3 | 1 Closed |
+| [F4.5 — Usage guide](F4.5-usage-guide.md) | Closed | release-3 | 1 Closed |
 
 <!-- END derived features -->
 
