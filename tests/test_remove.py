@@ -109,5 +109,5 @@ def test_s1_3_3_readme_says_remove_before_uninstall():
     text = (Path(__file__).parent.parent / "README.md").read_text()
     assert "agentkit remove --scope machine" in text
     assert text.index("agentkit remove --scope machine") < text.index(
-        "agentkit uninstall"
+        "agentkit self uninstall"
     )

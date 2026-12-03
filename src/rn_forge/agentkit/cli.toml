@@ -29,3 +29,4 @@ target = "rn_forge.agentkit.commands:migrate_v0"
 
 [lifecycle]
 product = "rn_forge.agentkit.product:PRODUCT"
+namespace = "self"

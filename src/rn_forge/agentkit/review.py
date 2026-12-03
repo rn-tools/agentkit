@@ -45,7 +45,7 @@ def _review_file(path: str, text: str, *, check_imports: bool) -> list[Suggestio
                 path,
                 1,
                 "review.block-malformed",
-                "agentkit's block markers are malformed; run agentkit doctor",
+                "agentkit's block markers are malformed; run agentkit self doctor",
             )
         ]
 

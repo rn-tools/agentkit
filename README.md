@@ -12,8 +12,9 @@ What this repository is, in a paragraph.
 ## Uninstall
 
 Run `agentkit remove --scope machine`, and `agentkit remove --scope repo` in
-each repository that used agentkit, before the lifecycle `agentkit uninstall`.
-`uninstall` alone leaves the configuration agentkit wrote.
+each repository that used agentkit, before the lifecycle
+`agentkit self uninstall`. `uninstall` alone leaves the configuration agentkit
+wrote.
 
 ## Conventions
 

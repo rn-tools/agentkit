@@ -220,7 +220,7 @@ def test_s5_2_1_malformed_block_suppresses_other_suggestions(home, repo):
             "CLAUDE.md",
             _MALFORMED.splitlines().index("<!-- BEGIN rn-forge agentkit -->") + 1,
             "review.block-malformed",
-            "agentkit's block markers are malformed; run agentkit doctor",
+            "agentkit's block markers are malformed; run agentkit self doctor",
         )
     ]
 

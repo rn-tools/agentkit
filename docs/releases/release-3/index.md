@@ -18,6 +18,7 @@ keeps them instead of refusing on drift or overwriting them.
 
 | Feature | Epic | State |
 | -- | -- | -- |
+| [F4.4 — Lifecycle verbs under `self`](../../specs/epics/E4-lifecycle-and-cutover/F4.4-lifecycle-under-self.md) | E4 | Closed |
 | [F6.1 — `agentkit capture`](../../specs/epics/E6-capture/F6.1-capture-command.md) | E6 | New |
 
 <!-- END derived scope -->

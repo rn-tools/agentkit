@@ -71,6 +71,7 @@ target = "rn_forge.agentkit.commands:migrate_v0"
 # `build_tool_app` and carried as written. `kiln apply` does not read it.
 [lifecycle]
 product = "rn_forge.agentkit.product:PRODUCT"
+namespace = "self"
 
 # The `python-tool` archetype's settings.
 [archetype.python-tool]
