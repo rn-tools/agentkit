@@ -1,5 +1,7 @@
 # Cut over from agentkit v0
 
+This runbook applies to agentkit before E7; `migrate-v0` was removed in E7.
+
 Use this procedure to move this machine to v1. Start a dedicated subshell with
 `bash` in the repository checkout and run every block in it, so an `exit` in a
 block leaves only the subshell and not your interactive shell. Steps that need

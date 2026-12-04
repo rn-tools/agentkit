@@ -20,5 +20,6 @@ Jump to:
 | [E4 — Lifecycle and cutover](E4-lifecycle-and-cutover/index.md) | Closed | 5 Closed | release-1, release-3 |
 | [E5 — Blocks-only instruction files](E5-blocks-only-instruction-files/index.md) | Closed | 2 Closed | release-2 |
 | [E6 — Capture hand edits](E6-capture/index.md) | New | 1 New | release-3 |
+| [E7 — Command surface](E7-command-surface/index.md) | New | 3 New | release-3 |
 
 <!-- END derived epics -->
