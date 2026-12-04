@@ -41,7 +41,7 @@ def _state(repo):
 
 
 def test_s5_1_1_absent_claude_md_gets_only_the_block(home, repo):
-    assert run(app, ["apply", "--scope", "repo", "--repo", str(repo)]) == ExitCode.OK
+    assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
     assert (repo / "CLAUDE.md").read_bytes() == M
     assert _state(repo)["CLAUDE.md#rn-forge agentkit"].kind == ArtifactKind.BLOCK
 
@@ -50,7 +50,7 @@ def test_s5_1_1_body_is_kept_byte_for_byte(home, repo):
     claude = repo / "CLAUDE.md"
     body = b"# Claude\n\nNotes.\n"
     claude.write_bytes(body)
-    args = ["apply", "--scope", "repo", "--repo", str(repo)]
+    args = ["repo", "sync", "--path", str(repo)]
 
     assert run(app, args) == ExitCode.OK
     assert claude.read_bytes() == body + b"\n" + M
@@ -65,13 +65,13 @@ def test_s5_1_1_body_with_import_still_gets_block(home, repo):
     body = b"@AGENTS.md\n\n## Claude-only\n"
     claude.write_bytes(body)
 
-    assert run(app, ["apply", "--scope", "repo", "--repo", str(repo)]) == ExitCode.OK
+    assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
     assert claude.read_bytes() == body + b"\n" + M
 
 
 def test_s5_1_1_plan_inserts_block_without_conflict(home, repo, capsys):
     (repo / "CLAUDE.md").write_bytes(b"# Claude\n")
-    args = ["--json", "plan", "--scope", "repo", "--repo", str(repo)]
+    args = ["--json", "repo", "plan", "--path", str(repo)]
 
     assert run(app, args) == ExitCode.OK
     changes = json.loads(capsys.readouterr().out)["changes"]
@@ -84,7 +84,7 @@ def test_s5_1_1_plan_inserts_block_without_conflict(home, repo, capsys):
 
 
 def test_s5_1_1_block_written_without_repo_keys(home, repo):
-    assert run(app, ["apply", "--scope", "repo", "--repo", str(repo)]) == ExitCode.OK
+    assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
     assert (repo / "CLAUDE.md").read_bytes() == M
     assert (repo / "AGENTS.md").read_bytes() == KILN_AGENTS.encode()
 
@@ -93,13 +93,13 @@ def test_s5_1_1_remove_takes_block_keeps_body(home, repo):
     claude = repo / "CLAUDE.md"
     body = b"# Claude\n"
     claude.write_bytes(body)
-    scope = ["--scope", "repo", "--repo", str(repo)]
+    scope = ["--path", str(repo)]
 
-    assert run(app, ["apply", *scope]) == ExitCode.OK
+    assert run(app, ["repo", "sync", *scope]) == ExitCode.OK
     assert claude.read_bytes() == body + b"\n" + M
-    assert run(app, ["remove", *scope]) == ExitCode.OK
+    assert run(app, ["repo", "remove", *scope]) == ExitCode.OK
     assert claude.read_bytes() == body
 
     claude.unlink()
-    assert run(app, ["apply", *scope]) == ExitCode.OK
-    assert run(app, ["remove", *scope]) == ExitCode.OK
+    assert run(app, ["repo", "sync", *scope]) == ExitCode.OK
+    assert run(app, ["repo", "remove", *scope]) == ExitCode.OK

@@ -1,10 +1,9 @@
-"""Detect a v0 installation and archive its state before cutover."""
+"""Detect a v0 installation and its state file."""
 
 import json
 import re
 from pathlib import Path
 
-from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.findings import Finding, Severity
 from rn_forge.tooling.install import ToolHome
 
@@ -46,25 +45,7 @@ def check_v0(home: ToolHome) -> list[Finding]:
             Finding(
                 "agentkit.v0-state",
                 Severity.ERROR,
-                f"old-format state file {state}: run agentkit migrate-v0, "
-                "see docs/runbooks/cutover-from-v0.md step 4",
+                f"old-format state file {state}: see docs/runbooks/cutover-from-v0.md step 4",
             )
         )
     return findings
-
-
-def migrate_v0(rnf_home: Path) -> Path | None:
-    """Archive v0 state and return its new path, or None if there is none.
-
-    Raises:
-        AppException: A v0 state file and its archive both exist.
-    """
-    state = _state_path(rnf_home)
-    if not is_v0_state(state):
-        return None
-    archive = state.with_name("state.v0.json")
-    if archive.exists(follow_symlinks=False):
-        raise AppException(
-            "{} and {} both exist; move {} aside by hand", state, archive, archive
-        )
-    return state.rename(archive)

@@ -45,28 +45,12 @@ help = "The agentkit command line."
 default_log_level = "warning"
 
 [[cli.commands]]
-name = "apply"
-target = "rn_forge.agentkit.commands:apply"
+name = "global"
+target = "rn_forge.agentkit.commands:global_app"
 
 [[cli.commands]]
-name = "diff"
-target = "rn_forge.agentkit.commands:diff"
-
-[[cli.commands]]
-name = "plan"
-target = "rn_forge.agentkit.commands:plan"
-
-[[cli.commands]]
-name = "review"
-target = "rn_forge.agentkit.commands:review"
-
-[[cli.commands]]
-name = "remove"
-target = "rn_forge.agentkit.commands:remove"
-
-[[cli.commands]]
-name = "migrate-v0"
-target = "rn_forge.agentkit.commands:migrate_v0"
+name = "repo"
+target = "rn_forge.agentkit.commands:repo_app"
 
 # The lifecycle verbs mounted under the CLI, read by rn-forge-tooling's
 # `build_tool_app` and carried as written. `kiln apply` does not read it.

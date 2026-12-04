@@ -27,14 +27,14 @@ def overlay(home, text):
 
 
 def test_s3_2_1_claude_copies_match_snapshots(home):
-    assert run(app, ["apply"]) == 0
+    assert run(app, ["global", "sync"]) == 0
     for name in NAMES:
         installed = home / ".claude/skills" / name / "SKILL.md"
         assert installed.read_bytes() == (SNAP / name / "SKILL.md").read_bytes()
 
 
 def test_s3_2_1_codex_copies_have_codex_front_matter(home):
-    assert run(app, ["apply"]) == 0
+    assert run(app, ["global", "sync"]) == 0
     for name in NAMES:
         text = (home / ".codex/skills" / name / "SKILL.md").read_text()
         assert text.startswith("---\n")
@@ -47,9 +47,9 @@ def test_s3_2_1_codex_copies_have_codex_front_matter(home):
 
 
 def test_s3_2_1_disabled_skill_is_removed_on_apply(home):
-    assert run(app, ["apply"]) == 0
+    assert run(app, ["global", "sync"]) == 0
     overlay(home, '[codex]\nskills.disabled = ["sonar-cleanup"]\n')
-    assert run(app, ["apply"]) == 0
+    assert run(app, ["global", "sync"]) == 0
     assert not (home / ".codex/skills/sonar-cleanup/SKILL.md").exists()
     assert (home / ".codex/skills/dev-team-orchestration/SKILL.md").exists()
     assert (home / ".claude/skills/sonar-cleanup/SKILL.md").exists()
@@ -61,6 +61,6 @@ def test_s3_2_1_disabled_skill_is_removed_on_apply(home):
 
 def test_s3_2_1_disabled_must_be_a_list(home, capsys):
     overlay(home, '[codex]\nskills.disabled = "sonar-cleanup"\n')
-    assert run(app, ["apply"]) == 1
+    assert run(app, ["global", "sync"]) == 1
     captured = capsys.readouterr()
     assert "skills.disabled" in captured.out + captured.err

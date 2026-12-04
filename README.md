@@ -15,13 +15,13 @@ a file is edited by hand.
 ## Using agentkit
 
 ```bash
-agentkit self upgrade       # move to the latest release
-agentkit self cleanup -y    # remove old installed versions
-agentkit self doctor        # check the install and the machine scope
-agentkit plan               # machine scope: what would change, and drift
-agentkit apply              # machine scope: write it
-agentkit plan --scope repo  # repository scope: the drift check
-agentkit apply --scope repo # repository scope: write it
+agentkit self upgrade        # move to the latest release
+agentkit self cleanup -y     # remove old installed versions
+agentkit self doctor         # check the install and the home configuration
+agentkit global plan         # home configuration: what would change, and drift
+agentkit global sync         # home configuration: write it
+agentkit repo plan           # this repository: the drift check
+agentkit repo sync           # this repository: write it
 ```
 
 The full guide is
@@ -29,10 +29,9 @@ The full guide is
 
 ## Uninstall
 
-Run `agentkit remove --scope machine`, and `agentkit remove --scope repo` in
-each repository that used agentkit, before the lifecycle
-`agentkit self uninstall`. `uninstall` alone leaves the configuration agentkit
-wrote.
+Run `agentkit global remove`, and `agentkit repo remove` in each repository that
+used agentkit, before the lifecycle `agentkit self uninstall`. `uninstall` alone
+leaves the configuration agentkit wrote.
 
 ## Conventions
 

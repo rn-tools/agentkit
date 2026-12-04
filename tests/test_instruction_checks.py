@@ -41,9 +41,9 @@ def _write(root, path, text):
 
 
 def _plan_findings(capsys, repo=None):
-    args = ["--json", "plan"]
+    args = ["--json", "global", "plan"]
     if repo is not None:
-        args.extend(["--scope", "repo", "--repo", str(repo)])
+        args = ["--json", "repo", "plan", "--path", str(repo)]
     capsys.readouterr()
     code = run(app, args)
     output = capsys.readouterr().out

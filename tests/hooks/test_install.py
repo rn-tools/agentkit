@@ -15,7 +15,7 @@ CODEX = ("pre-bash-guard", "pre-write-protect", "user-prompt-secret-guard")
 
 def test_s3_1_1_scripts_install_with_mode_0755(isolated_env):
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "sync"]) == ExitCode.OK
     share = rnf / "share" / "agentkit"
     for agent, names in (("claude", CLAUDE), ("codex", CODEX)):
         for name in names:
@@ -26,7 +26,7 @@ def test_s3_1_1_scripts_install_with_mode_0755(isolated_env):
 
 def test_s3_1_1_agent_filter_installs_common_library(isolated_env):
     _, rnf, _ = isolated_env
-    assert run(app, ["apply", "--agent", "codex"]) == ExitCode.OK
+    assert run(app, ["global", "sync", "--agent", "codex"]) == ExitCode.OK
     share = rnf / "share" / "agentkit"
     assert (share / "_common" / "hooks" / "guard-core.sh").exists()
     for name in CODEX:
@@ -40,15 +40,15 @@ def test_s3_1_1_rnf_home_outside_home_fails(
     elsewhere = tmp_path / "elsewhere"
     monkeypatch.setenv("RNF_HOME", str(elsewhere))
     capsys.readouterr()
-    assert run(app, ["apply"]) == 1
+    assert run(app, ["global", "sync"]) == 1
     captured = capsys.readouterr()
     assert "RNF_HOME must be under HOME" in captured.out + captured.err
     assert not (elsewhere / "share" / "agentkit" / "state.json").exists()
 
 
-def test_s3_1_1_scripts_say_agentkit_apply(isolated_env):
+def test_s3_1_1_scripts_say_global_sync(isolated_env):
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "sync"]) == ExitCode.OK
     share = rnf / "share" / "agentkit"
     scripts = list(share.glob("*/hooks/*.sh"))
     assert len(scripts) == 8
@@ -56,4 +56,4 @@ def test_s3_1_1_scripts_say_agentkit_apply(isolated_env):
         text = path.read_text()
         assert "agentkit global apply" not in text
         if path.name.startswith(("pre-", "user-prompt-")):
-            assert "Re-run agentkit apply." in text
+            assert "Re-run agentkit global sync." in text

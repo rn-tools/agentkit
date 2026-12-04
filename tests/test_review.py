@@ -229,14 +229,14 @@ def test_s5_2_1_review_command_clean_repo(home, repo, capsys):
     _write(repo, "AGENTS.md", "# A\n")
     _write(repo, "CLAUDE.md", "@AGENTS.md\n")
 
-    assert run(app, ["review", "--scope", "repo", "--repo", str(repo)]) == ExitCode.OK
+    assert run(app, ["repo", "review", "--path", str(repo)]) == ExitCode.OK
     assert capsys.readouterr().out == "no suggestions\n"
 
 
 def test_s5_2_1_review_command_prints_suggestion(home, repo, capsys):
     _write(repo, "CLAUDE.md", _MISSING_IMPORT)
 
-    assert run(app, ["review", "--scope", "repo", "--repo", str(repo)]) == ExitCode.OK
+    assert run(app, ["repo", "review", "--path", str(repo)]) == ExitCode.OK
     assert capsys.readouterr().out == (
         "CLAUDE.md:1: review.claude-import-missing CLAUDE.md does not import @AGENTS.md\n"
     )
@@ -244,16 +244,13 @@ def test_s5_2_1_review_command_prints_suggestion(home, repo, capsys):
 
 def test_s5_2_1_review_command_malformed_block_exits_ok(home, repo):
     _write(repo, "AGENTS.md", _MALFORMED)
-    assert run(app, ["review", "--scope", "repo", "--repo", str(repo)]) == ExitCode.OK
+    assert run(app, ["repo", "review", "--path", str(repo)]) == ExitCode.OK
 
 
 def test_s5_2_1_review_command_json(home, repo, capsys):
     _write(repo, "CLAUDE.md", _MISSING_IMPORT)
 
-    assert (
-        run(app, ["--json", "review", "--scope", "repo", "--repo", str(repo)])
-        == ExitCode.OK
-    )
+    assert run(app, ["--json", "repo", "review", "--path", str(repo)]) == ExitCode.OK
     assert json.loads(capsys.readouterr().out) == [
         {
             "path": "CLAUDE.md",
@@ -265,5 +262,5 @@ def test_s5_2_1_review_command_json(home, repo, capsys):
 
 
 def test_s5_2_1_review_command_defaults_to_machine_scope(home, capsys):
-    assert run(app, ["review"]) == ExitCode.OK
+    assert run(app, ["global", "review"]) == ExitCode.OK
     assert capsys.readouterr().out == "no suggestions\n"
