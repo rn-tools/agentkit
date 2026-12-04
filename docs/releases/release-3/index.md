@@ -23,7 +23,7 @@ keeps them instead of refusing on drift or overwriting them.
 | [F6.1 — `agentkit capture`](../../specs/epics/E6-capture/F6.1-capture-command.md) | E6 | New |
 | [F7.1 — Scope groups](../../specs/epics/E7-command-surface/F7.1-scope-groups.md) | E7 | New |
 | [F7.2 — Doctor](../../specs/epics/E7-command-surface/F7.2-doctor.md) | E7 | New |
-| [F7.3 — Sync hygiene](../../specs/epics/E7-command-surface/F7.3-sync-hygiene.md) | E7 | New |
+| [F7.3 — Sync hygiene](../../specs/epics/E7-command-surface/F7.3-sync-hygiene.md) | E7 | Active |
 
 <!-- END derived scope -->
 

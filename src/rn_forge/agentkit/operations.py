@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
@@ -83,7 +84,7 @@ def run_apply(
         for path in executable:
             make_executable(target.root / path)
 
-    return apply(
+    result = apply(
         target.root,
         planned,
         _KeepingStore(target.state_path, kept),
@@ -93,6 +94,9 @@ def run_apply(
         verify=verify,
         dry_run=dry_run,
     )
+    if not dry_run:
+        shutil.rmtree(target.staging_dir, ignore_errors=True)
+    return result
 
 
 def run_remove(target: Target) -> tuple[ApplyResult, list[Change]]:
@@ -109,6 +113,7 @@ def run_remove(target: Target) -> tuple[ApplyResult, list[Change]]:
         backup_dir=target.backup_dir,
         entries=entries,
     )
+    shutil.rmtree(target.staging_dir, ignore_errors=True)
     return result, left
 
 
