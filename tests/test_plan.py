@@ -5,12 +5,10 @@ import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.generation import Artifact, ArtifactKind
-from rn_forge.tooling.install import ToolHome, doctor
 
 from rn_forge.agentkit import adapters
 from rn_forge.agentkit import findings as findings_module
 from rn_forge.agentkit.main import app
-from rn_forge.agentkit.product import PRODUCT
 
 ARTIFACTS = [
     Artifact(".agent/one.md", ArtifactKind.MANAGED, "one\n"),
@@ -136,10 +134,12 @@ def test_s1_3_2_repo_scope_skips_machine_findings(home, which, capsys, tmp_path)
     }
 
 
-def test_s1_3_2_doctor_runs_machine_findings(home, which):
+def test_s1_3_2_global_doctor_runs_machine_findings(home, which, capsys):
     which.update({"jq", "claude"})
-    found = doctor(PRODUCT, home=ToolHome("agentkit", home / ".rn-forge"))
-    assert [f.code for f in found].count("agentkit.jq-missing") == 1
-    agents = [f for f in found if f.code == "agentkit.agent-missing"]
+    code, captured = _json(capsys, "global", "doctor")
+    assert code == 1
+    found = json.loads(captured.out)["findings"]
+    assert [f["code"] for f in found].count("agentkit.jq-missing") == 1
+    agents = [f for f in found if f["code"] == "agentkit.agent-missing"]
     assert len(agents) == 1
-    assert "claude" in agents[0].message
+    assert "claude" in agents[0]["message"]

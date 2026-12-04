@@ -2,16 +2,17 @@
 
 |  |  |
 | -- | -- |
-| **State** | Active |
+| **State** | Closed |
 | **Start Date** | 2026-12-03 |
+| **Closed Date** | 2026-12-03 |
 
 <!-- BEGIN derived features -->
 
 | Feature | State | Iteration | Stories |
 | -- | -- | -- | -- |
-| [F7.1 — Scope groups](F7.1-scope-groups.md) | Active | release-3 | 1 Closed |
-| [F7.2 — Doctor](F7.2-doctor.md) | Active | release-3 | 1 New · 1 Closed |
-| [F7.3 — Sync hygiene](F7.3-sync-hygiene.md) | Active | release-3 | 3 Closed |
+| [F7.1 — Scope groups](F7.1-scope-groups.md) | Closed | release-3 | 1 Closed |
+| [F7.2 — Doctor](F7.2-doctor.md) | Closed | release-3 | 2 Closed |
+| [F7.3 — Sync hygiene](F7.3-sync-hygiene.md) | Closed | release-3 | 3 Closed |
 
 <!-- END derived features -->
 

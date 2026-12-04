@@ -11,10 +11,16 @@ what you run afterwards.
 agentkit self status     # the running version and what is installed
 agentkit self upgrade    # the latest release, or the recorded ref's current commit
 agentkit self cleanup -y # remove every installed version except the active one
-agentkit self doctor     # check the install, the share dir and the machine scope
+agentkit self doctor     # check the install and the share dir
+agentkit doctor          # self, global and, in a repository, repo
 ```
 
-`self doctor` covers the machine scope only. It also reports leftover v0 state.
+`self doctor` checks the install only: the version, the share dir and leftover
+v0 state. Machine findings (a missing `jq`, `gitleaks` or agent) are in
+`agentkit global doctor`. `agentkit doctor` runs `self`, `global` and, when you
+are inside a git repository, `repo`, with a heading per section, and exits
+non-zero if any section has an error. `--diff` and `--agent` pass through to the
+global and repo sections.
 
 ## Home configuration
 

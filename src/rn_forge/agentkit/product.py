@@ -16,7 +16,6 @@ from rn_forge.commons.findings import Finding, Severity
 from rn_forge.tooling.install import Check, PythonTool, ToolHome
 
 from rn_forge.agentkit.cutover import check_v0
-from rn_forge.agentkit.findings import check_machine
 
 
 def share_dir(home: ToolHome) -> Path:
@@ -42,11 +41,11 @@ def check_share_dir(home: ToolHome) -> list[Finding]:
 
 
 class Tool(PythonTool):
-    """Install the AgentKit console script; check its share dir and the machine scope."""
+    """Install the AgentKit console script; check its share dir and leftover v0 state."""
 
     def checks(self) -> Sequence[Check]:
-        """Check the share dir, machine scope, and v0 install and state."""
-        return (check_share_dir, check_machine, check_v0)
+        """Check the share dir, and the v0 install and state."""
+        return (check_share_dir, check_v0)
 
 
 PRODUCT = Tool(

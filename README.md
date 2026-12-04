@@ -15,9 +15,10 @@ a file is edited by hand.
 ## Using agentkit
 
 ```bash
+agentkit doctor              # self, global and this repository, one section each
 agentkit self upgrade        # move to the latest release
 agentkit self cleanup -y     # remove old installed versions
-agentkit self doctor         # check the install and the home configuration
+agentkit self doctor         # check the install only
 agentkit global doctor       # home configuration: drift, out-of-date files, suggestions
 agentkit global sync         # home configuration: write it
 agentkit repo doctor         # this repository: the same, the drift check

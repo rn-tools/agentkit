@@ -52,8 +52,7 @@ def test_s4_1_1_absent_share_dir_under_a_writable_home_is_clean(tmp_path):
     assert check_share_dir(home) == []
 
 
-def test_s4_1_1_lifecycle_doctor_reports_both_errors(tmp_path, monkeypatch):
-    monkeypatch.setattr(findings_module.shutil, "which", lambda name: None)
+def test_s4_1_1_lifecycle_doctor_reports_the_share_dir_error(tmp_path):
     home = ToolHome("agentkit", tmp_path / "home")
     share = share_dir(home)
     share.mkdir(parents=True)
@@ -63,5 +62,5 @@ def test_s4_1_1_lifecycle_doctor_reports_both_errors(tmp_path, monkeypatch):
     finally:
         share.chmod(0o700)
     severities = {f.code: f.severity for f in findings}
-    assert severities["agentkit.jq-missing"] is Severity.ERROR
     assert severities["agentkit.share-unwritable"] is Severity.ERROR
+    assert "agentkit.jq-missing" not in severities

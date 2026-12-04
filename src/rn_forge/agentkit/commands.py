@@ -14,14 +14,16 @@ from pathlib import Path
 
 from rn_forge.cli import CliGroup, DryRunOption, YesOption
 from rn_forge.commons.exceptions import AppException
-from rn_forge.commons.findings import Severity
+from rn_forge.commons.findings import Finding, Severity
 from rn_forge.commons.generation import WRITE_ACTIONS, Change
 from rn_forge.commons.runtime.console import OutputMode, console
+from rn_forge.tooling.install import doctor as lifecycle_doctor
 from rn_forge.tooling.install import rnf_home
 
 from rn_forge.agentkit import doctor, operations
 from rn_forge.agentkit import review as reviewing
 from rn_forge.agentkit.doctor import finding_row, finding_text
+from rn_forge.agentkit.product import PRODUCT
 from rn_forge.agentkit.sources import SCOPE_WORDS, Scope
 from rn_forge.agentkit.targets import Agent, Target, resolve_target
 
@@ -94,16 +96,28 @@ def _sync(
         _suggestion_hint(target)
 
 
+def _say(line: str) -> None:
+    console.rich.print(line, markup=False, emoji=False, soft_wrap=True)
+
+
+def _print_findings(findings: Sequence[Finding], diffs: Sequence[str] = ()) -> None:
+    for line in [finding_text(f) for f in findings] or ["no findings"]:
+        _say(line)
+    for text in diffs:
+        console.print("{}", text, markup=False)
+
+
+def _error_count(findings: Sequence[Finding]) -> int:
+    return sum(f.severity is Severity.ERROR for f in findings)
+
+
 def _doctor(target: Target, agent: list[Agent] | None, show_diff: bool) -> None:
     report = doctor.run_doctor(target, _agents(agent), with_diffs=show_diff)
     if console.mode is OutputMode.JSON:
         console.emit({"findings": [finding_row(f) for f in report.findings]})
     elif console.mode is not OutputMode.QUIET:
-        for line in [finding_text(f) for f in report.findings] or ["no findings"]:
-            console.rich.print(line, markup=False, emoji=False, soft_wrap=True)
-        for text in report.diffs:
-            console.print("{}", text, markup=False)
-    errors = sum(f.severity is Severity.ERROR for f in report.findings)
+        _print_findings(report.findings, report.diffs)
+    errors = _error_count(report.findings)
     if errors:
         raise AppException("{} error finding(s)", errors)
 
@@ -174,3 +188,40 @@ def repo_doctor(
 ) -> None:
     """Report drift, out-of-date files and suggestions; never writes."""
     _doctor(_repo_target(path), agent, diff)
+
+
+def _in_git_repository(cwd: Path) -> bool:
+    return any((p / ".git").exists() for p in (cwd, *cwd.parents))
+
+
+def doctor_all(agent: list[Agent] | None = None, diff: bool = False) -> None:
+    """Check the install, the home configuration and this repository; never writes."""
+    agents = _agents(agent)
+    sections: list[tuple[str, str | None, doctor.Report]] = [
+        ("self", None, doctor.Report(tuple(lifecycle_doctor(PRODUCT)), ())),
+        (
+            "global",
+            None,
+            doctor.run_doctor(_global_target(), agents, with_diffs=diff),
+        ),
+    ]
+    repo = _repo_target(None) if _in_git_repository(Path.cwd()) else None
+    if repo is not None:
+        report = doctor.run_doctor(repo, agents, with_diffs=diff)
+        sections.append(("repo", str(repo.root), report))
+    if console.mode is OutputMode.JSON:
+        rows: list[dict[str, object]] = []
+        for name, root, report in sections:
+            row: dict[str, object] = {"name": name}
+            if root is not None:
+                row["root"] = root
+            row["findings"] = [finding_row(f) for f in report.findings]
+            rows.append(row)
+        console.emit({"sections": rows})
+    elif console.mode is not OutputMode.QUIET:
+        for name, root, report in sections:
+            _say(name if root is None else f"{name} {root}")
+            _print_findings(report.findings, report.diffs)
+    errors = sum(_error_count(report.findings) for _, _, report in sections)
+    if errors:
+        raise AppException("{} error finding(s)", errors)

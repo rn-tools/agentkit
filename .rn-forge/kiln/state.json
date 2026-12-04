@@ -370,7 +370,7 @@
     },
     "src/rn_forge/agentkit/cli.toml": {
       "begin_marker": null,
-      "content_hash": "66dd996388ee6b0dee38bea13be815b3789dcea85c408ff8d4cd62866baaf803",
+      "content_hash": "8f4d77164523aa065eaa5c4747bec8657e30e4974a7a5501737425bebbb45c00",
       "end_marker": null,
       "key_paths": null,
       "kind": "managed",
@@ -434,7 +434,7 @@
     }
   },
   "metadata": {
-    "config_hash": "9f5f33d7c9580507d0b429195f852bfe5bd6a3f0bb4a5933e4e9064bc0dede4c",
+    "config_hash": "edd248f675288b55bdd6085996dfe041f6adedb97313ca3d3570569f6c57f1fe",
     "config_provenance": {
       "archetype.python-tool.module": {
         "layer": "flags",
@@ -475,6 +475,10 @@
       "cli.commands": {
         "layer": "repo",
         "value": [
+          {
+            "name": "doctor",
+            "target": "rn_forge.agentkit.commands:doctor_all"
+          },
           {
             "name": "global",
             "target": "rn_forge.agentkit.commands:global_app"

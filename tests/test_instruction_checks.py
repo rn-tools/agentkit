@@ -4,13 +4,11 @@ import subprocess
 import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
-from rn_forge.tooling.install import ToolHome, doctor
 
 from rn_forge.agentkit import adapters
 from rn_forge.agentkit import findings as findings_module
 from rn_forge.agentkit.adapters.instructions import BLOCK
 from rn_forge.agentkit.main import app
-from rn_forge.agentkit.product import PRODUCT
 
 
 @pytest.fixture
@@ -116,11 +114,9 @@ def test_s5_1_2_body_edits_are_silent(home, repo, capsys, scope, path, content):
     assert findings == []
 
 
-def test_s5_1_2_doctor_is_silent_on_body_edit(home):
+def test_s5_1_2_global_doctor_is_silent_on_body_edit(home, capsys):
     _write(home, ".claude/CLAUDE.md", _DUPLICATE_HEADING)
 
-    found = doctor(PRODUCT, home=ToolHome("agentkit", home / ".rn-forge"))
+    _, findings = _plan_findings(capsys)
 
-    assert [
-        f for f in found if f.code.startswith(("agentkit.heading", "agentkit.block"))
-    ] == []
+    assert findings == []

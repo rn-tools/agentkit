@@ -45,6 +45,10 @@ help = "The agentkit command line."
 default_log_level = "warning"
 
 [[cli.commands]]
+name = "doctor"
+target = "rn_forge.agentkit.commands:doctor_all"
+
+[[cli.commands]]
 name = "global"
 target = "rn_forge.agentkit.commands:global_app"
 
