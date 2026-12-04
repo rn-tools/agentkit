@@ -2,6 +2,7 @@
 [cli]
 name = "agentkit"
 help = "The agentkit command line."
+default_log_level = "warning"
 
 [[cli.commands]]
 name = "apply"

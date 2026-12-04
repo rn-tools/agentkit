@@ -370,7 +370,7 @@
     },
     "src/rn_forge/agentkit/cli.toml": {
       "begin_marker": null,
-      "content_hash": "76337286a85759e7ee86165d9589d03f17882c0c335eea633ff923b4ab5f41b2",
+      "content_hash": "265df60bd450dbf8a812ea692313a00b72161aac7d9f7cd348f643f5ea08b522",
       "end_marker": null,
       "key_paths": null,
       "kind": "managed",
@@ -434,7 +434,7 @@
     }
   },
   "metadata": {
-    "config_hash": "65ff029ec8d092d698049de5a5c1213166052450c4e87390cafc477e5d4b61c1",
+    "config_hash": "6394018f15c974623912df39e8aa5584d58c4c19ccc42107fa90b3c1f18472f2",
     "config_provenance": {
       "archetype.python-tool.module": {
         "layer": "flags",

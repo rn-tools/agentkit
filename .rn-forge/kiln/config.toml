@@ -42,6 +42,7 @@ ref = "523016f5bd4420e69db66f176e25aac49cac0fd3"
 [cli]
 name = "agentkit"
 help = "The agentkit command line."
+default_log_level = "warning"
 
 [[cli.commands]]
 name = "apply"
