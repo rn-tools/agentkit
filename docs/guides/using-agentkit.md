@@ -32,7 +32,9 @@ agentkit global sync --force <path>  # take back a drifted file you want agentki
 markers, a missing `jq`, an invalid overlay. Warnings (a file `sync` would
 change) and info rows (suggestions) never change the exit code. `sync` refuses
 while a file has drifted; pass `--force <path>` (repeatable) to have agentkit
-overwrite it.
+overwrite it. After a `sync` that wrote something, agentkit prints how many
+suggestions its review has for your instruction files and points at `doctor`; it
+never edits outside its markers.
 
 ## A repository
 

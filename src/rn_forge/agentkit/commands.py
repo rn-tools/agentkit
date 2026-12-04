@@ -15,13 +15,14 @@ from pathlib import Path
 from rn_forge.cli import CliGroup, DryRunOption, YesOption
 from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.findings import Severity
-from rn_forge.commons.generation import Change
+from rn_forge.commons.generation import WRITE_ACTIONS, Change
 from rn_forge.commons.runtime.console import OutputMode, console
 from rn_forge.tooling.install import rnf_home
 
 from rn_forge.agentkit import doctor, operations
+from rn_forge.agentkit import review as reviewing
 from rn_forge.agentkit.doctor import finding_row, finding_text
-from rn_forge.agentkit.sources import Scope
+from rn_forge.agentkit.sources import SCOPE_WORDS, Scope
 from rn_forge.agentkit.targets import Agent, Target, resolve_target
 
 global_app = CliGroup(
@@ -60,6 +61,17 @@ def _rows(changes: Sequence[Change]) -> list[dict[str, str]]:
     ]
 
 
+def _suggestion_hint(target: Target) -> None:
+    count = len(reviewing.review(target))
+    if count:
+        console.print(
+            "{} suggestion(s) for the instruction files; run agentkit {} doctor",
+            count,
+            SCOPE_WORDS[target.scope],
+            markup=False,
+        )
+
+
 def _sync(
     target: Target, agent: list[Agent] | None, force: list[str] | None, dry_run: bool
 ) -> None:
@@ -74,6 +86,12 @@ def _sync(
         return
     for change in result.changes:
         console.print("{} {}", change.action, change.path, markup=False)
+    if (
+        not dry_run
+        and console.mode is not OutputMode.QUIET
+        and any(c.action in WRITE_ACTIONS for c in result.changes)
+    ):
+        _suggestion_hint(target)
 
 
 def _doctor(target: Target, agent: list[Agent] | None, show_diff: bool) -> None:
