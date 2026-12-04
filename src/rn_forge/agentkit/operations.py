@@ -8,6 +8,7 @@ from pathlib import Path
 
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import (
+    BLOCKING_ACTIONS,
     WRITE_ACTIONS,
     ApplyResult,
     Change,
@@ -117,13 +118,15 @@ def run_remove(target: Target) -> tuple[ApplyResult, list[Change]]:
     return result, left
 
 
-def run_diff(target: Target, agents: Sequence[Agent]) -> tuple[Plan, list[str]]:
-    """Return the plan and the non-empty diffs of its write changes."""
+def run_diff(
+    target: Target, agents: Sequence[Agent]
+) -> tuple[Plan, list[tuple[Change, str]]]:
+    """Return the plan and the non-empty diffs of its write and blocking changes."""
     planned, entries, _ = build_plan(target, agents)
     diffs = [
-        text
+        (change, text)
         for change in planned.changes
-        if change.action in WRITE_ACTIONS
+        if change.action in WRITE_ACTIONS | BLOCKING_ACTIONS
         and (text := diff(target.root, change, entries=entries))
     ]
     return planned, diffs

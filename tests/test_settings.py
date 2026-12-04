@@ -137,8 +137,8 @@ def test_s1_4_2_codex_owned_keys_only(configured):
 
 
 def test_s1_4_2_first_apply_inserts_without_force(configured, capsys):
-    assert run(app, ["--json", "global", "plan"]) == ExitCode.OK
-    rows = json.loads(capsys.readouterr().out)["changes"]
+    assert run(app, ["--json", "global", "sync", "--dry-run"]) == ExitCode.OK
+    rows = json.loads(capsys.readouterr().out)
     actions = {row["path"]: row["action"] for row in rows}
     assert actions[CLAUDE] == "insert"
     assert actions[CODEX] == "insert"

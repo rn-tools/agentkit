@@ -69,12 +69,12 @@ def test_s5_1_1_body_with_import_still_gets_block(home, repo):
     assert claude.read_bytes() == body + b"\n" + M
 
 
-def test_s5_1_1_plan_inserts_block_without_conflict(home, repo, capsys):
+def test_s5_1_1_sync_inserts_block_without_conflict(home, repo, capsys):
     (repo / "CLAUDE.md").write_bytes(b"# Claude\n")
-    args = ["--json", "repo", "plan", "--path", str(repo)]
+    args = ["--json", "repo", "sync", "--dry-run", "--path", str(repo)]
 
     assert run(app, args) == ExitCode.OK
-    changes = json.loads(capsys.readouterr().out)["changes"]
+    changes = json.loads(capsys.readouterr().out)
     claude = next(row for row in changes if row["path"] == "CLAUDE.md")
     assert {key: claude[key] for key in ("action", "kind")} == {
         "action": "insert",

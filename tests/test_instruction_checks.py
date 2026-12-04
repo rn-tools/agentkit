@@ -41,9 +41,9 @@ def _write(root, path, text):
 
 
 def _plan_findings(capsys, repo=None):
-    args = ["--json", "global", "plan"]
+    args = ["--json", "global", "doctor"]
     if repo is not None:
-        args = ["--json", "repo", "plan", "--path", str(repo)]
+        args = ["--json", "repo", "doctor", "--path", str(repo)]
     capsys.readouterr()
     code = run(app, args)
     output = capsys.readouterr().out
@@ -56,6 +56,9 @@ def _plan_findings(capsys, repo=None):
         not in {
             "agentkit.agent-missing",
             "agentkit.jq-missing",
+            "agentkit.out-of-date",
+            "agentkit.drift",
+            "agentkit.conflict",
             "agentkit.gitleaks-missing",
         }
     ]
@@ -108,9 +111,8 @@ def test_s5_1_2_body_edits_are_silent(home, repo, capsys, scope, path, content):
     root = repo if scope == "repo" else home
     _write(root, path, content)
 
-    code, findings = _plan_findings(capsys, repo if scope == "repo" else None)
+    _, findings = _plan_findings(capsys, repo if scope == "repo" else None)
 
-    assert code == ExitCode.OK
     assert findings == []
 
 

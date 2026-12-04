@@ -9,7 +9,7 @@ from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.fs.blocks import ManagedBlock
 
 from rn_forge.agentkit.adapters.instructions import BLOCK
-from rn_forge.agentkit.sources import Scope
+from rn_forge.agentkit.sources import SCOPE_WORDS, Scope
 from rn_forge.agentkit.targets import Target
 
 PATHS = {
@@ -36,7 +36,9 @@ class Suggestion:
     message: str
 
 
-def _review_file(path: str, text: str, *, check_imports: bool) -> list[Suggestion]:
+def _review_file(
+    path: str, text: str, *, check_imports: bool, scope: Scope
+) -> list[Suggestion]:
     try:
         BLOCK.extract(text)
     except AppException:
@@ -45,7 +47,7 @@ def _review_file(path: str, text: str, *, check_imports: bool) -> list[Suggestio
                 path,
                 1,
                 "review.block-malformed",
-                "agentkit's block markers are malformed; run agentkit self doctor",
+                f"agentkit's block markers are malformed; run agentkit {SCOPE_WORDS[scope]} doctor",
             )
         ]
 
@@ -163,6 +165,7 @@ def review(target: Target) -> list[Suggestion]:
                 path,
                 text,
                 check_imports=target.scope is Scope.REPO and path == "CLAUDE.md",
+                scope=target.scope,
             )
         )
     return suggestions

@@ -67,9 +67,9 @@ def apply_repo(repo):
 
 def test_s2_2_1_no_keys_no_block(home, repo, capsys):
     capsys.readouterr()
-    code = run(app, ["--json", "repo", "plan", "--path", str(repo)])
+    code = run(app, ["--json", "repo", "sync", "--dry-run", "--path", str(repo)])
     assert code == ExitCode.OK
-    changes = json.loads(capsys.readouterr().out)["changes"]
+    changes = json.loads(capsys.readouterr().out)
     assert all(c["path"] != "AGENTS.md" for c in changes)
     assert apply_repo(repo) == ExitCode.OK
     assert (repo / "AGENTS.md").read_text() == KILN_AGENTS
@@ -187,8 +187,11 @@ def test_s2_2_4_formatted_file_plans_unchanged(home, repo, capsys):
     assert apply_repo(repo) == ExitCode.OK
     path.write_text(mdformat.text(path.read_text(), options={"wrap": 80}))
     capsys.readouterr()
-    assert run(app, ["--json", "repo", "plan", "--path", str(repo)]) == ExitCode.OK
-    changes = json.loads(capsys.readouterr().out)["changes"]
+    assert (
+        run(app, ["--json", "repo", "sync", "--dry-run", "--path", str(repo)])
+        == ExitCode.OK
+    )
+    changes = json.loads(capsys.readouterr().out)
     assert (
         next(change for change in changes if change["path"] == "AGENTS.md")["action"]
         == "unchanged"

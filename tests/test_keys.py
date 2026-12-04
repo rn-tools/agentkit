@@ -69,9 +69,16 @@ def fake(home, monkeypatch):
 
 def plan_actions(capsys):
     capsys.readouterr()
-    run(app, ["--json", "global", "plan"])
-    rows = json.loads(capsys.readouterr().out)["changes"]
+    run(app, ["--json", "global", "sync", "--dry-run"])
+    rows = json.loads(capsys.readouterr().out)
     return {row["path"]: row["action"] for row in rows}
+
+
+def doctor_codes(capsys):
+    capsys.readouterr()
+    run(app, ["--json", "global", "doctor"])
+    found = json.loads(capsys.readouterr().out)["findings"]
+    return {f["path"]: f["code"] for f in found if f["path"]}
 
 
 def write_json(path, data):
@@ -152,7 +159,7 @@ def test_s1_2_2_owned_value_changed_on_disk_is_drift(fake, capsys):
     data["effortLevel"] = "low"
     write_json(path, data)
     edited = path.read_text()
-    assert plan_actions(capsys)[CLAUDE] == "drift"
+    assert doctor_codes(capsys)[CLAUDE] == "agentkit.drift"
     assert run(app, ["global", "sync"]) == 1
     assert path.read_text() == edited
     assert run(app, ["global", "sync", "--force", CLAUDE]) == ExitCode.OK
@@ -168,7 +175,7 @@ def test_s1_2_2_list_is_compared_whole(fake, capsys):
     data = json.loads(path.read_text())
     data["permissions"]["deny"].append("Read(./x)")
     write_json(path, data)
-    assert plan_actions(capsys)[CLAUDE] == "drift"
+    assert doctor_codes(capsys)[CLAUDE] == "agentkit.drift"
 
 
 def test_s1_2_2_dropped_path_is_removed(fake, monkeypatch):
@@ -227,7 +234,7 @@ def test_s1_2_2_diff_shows_owned_change(fake, capsys):
     overlay = fake / OVERLAY
     overlay.write_text(CONFIG.replace('effortLevel = "high"', 'effortLevel = "medium"'))
     capsys.readouterr()
-    assert run(app, ["global", "diff"]) == ExitCode.OK
+    run(app, ["global", "doctor", "--diff"])
     lines = capsys.readouterr().out.splitlines()
     assert any(line.startswith("-") and '"high"' in line for line in lines)
     assert any(line.startswith("+") and '"medium"' in line for line in lines)

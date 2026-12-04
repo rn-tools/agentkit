@@ -1,6 +1,6 @@
 """Findings about a scope: missing programs, vanished files, bad overlays.
 
-`plan` prints them for any scope; the lifecycle `doctor` runs the machine
+`doctor` prints them for any scope; the lifecycle `doctor` runs the machine
 scope's through `check_machine`.
 """
 

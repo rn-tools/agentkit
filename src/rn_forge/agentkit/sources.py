@@ -26,6 +26,9 @@ class Scope(StrEnum):
     REPO = "repo"
 
 
+SCOPE_WORDS: dict[Scope, str] = {Scope.MACHINE: "global", Scope.REPO: "repo"}
+
+
 class Layer(StrEnum):
     """Layer names, in increasing precedence."""
 

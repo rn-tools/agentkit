@@ -62,19 +62,22 @@ def test_s1_3_2_plan_matches_apply_across_states(home, which, capsys, state):
         (home / ".agent/one.md").write_text("edited\n")
     if state == "missing":
         (home / ".agent/one.md").unlink()
-    code, captured = _json(capsys, "global", "plan")
-    assert code == ExitCode.OK
-    changes = json.loads(captured.out)["changes"]
-    assert len({c["path"] for c in changes}) == len(changes)
-    actions = {c["path"]: c["action"] for c in changes}
-    assert actions[".agent/one.md"] == state
-    if state in ("create", "unchanged"):
-        code, applied = _json(capsys, "global", "sync", "--dry-run")
-        assert code == ExitCode.OK
-        assert [c["action"] for c in changes] == [
-            c["action"] for c in json.loads(applied.out)
-        ]
-    else:
+    blocked = state in ("drift", "missing")
+    code, captured = _json(capsys, "global", "doctor")
+    assert code == (1 if blocked else ExitCode.OK)
+    codes = [
+        f["code"]
+        for f in json.loads(captured.out)["findings"]
+        if f["path"] == ".agent/one.md"
+    ]
+    expected = {
+        "create": ["agentkit.out-of-date"],
+        "unchanged": [],
+        "drift": ["agentkit.drift"],
+        "missing": ["agentkit.missing"],
+    }
+    assert codes == expected[state]
+    if blocked:
         capsys.readouterr()
         assert run(app, ["global", "sync", "--dry-run"]) == 1
         applied = capsys.readouterr()
@@ -83,13 +86,13 @@ def test_s1_3_2_plan_matches_apply_across_states(home, which, capsys, state):
 
 def test_s1_3_2_error_finding_exits_1_warnings_exit_0(home, which, capsys):
     which.add("jq")
-    code, captured = _json(capsys, "global", "plan")
+    code, captured = _json(capsys, "global", "doctor")
     assert code == 1
     found = {f["code"]: f["severity"] for f in json.loads(captured.out)["findings"]}
     assert found["agentkit.jq-missing"] == "error"
     which.clear()
     which.update({"gitleaks", "codex"})
-    code, captured = _json(capsys, "global", "plan")
+    code, captured = _json(capsys, "global", "doctor")
     assert code == ExitCode.OK
     found = {f["code"]: f["severity"] for f in json.loads(captured.out)["findings"]}
     assert found["agentkit.gitleaks-missing"] == "warning"
@@ -99,8 +102,8 @@ def test_s1_3_2_error_finding_exits_1_warnings_exit_0(home, which, capsys):
 def test_s1_3_2_state_entry_whose_file_is_gone(home, which, capsys):
     assert run(app, ["global", "sync"]) == ExitCode.OK
     (home / ".agent/one.md").unlink()
-    code, captured = _json(capsys, "global", "plan")
-    assert code == ExitCode.OK
+    code, captured = _json(capsys, "global", "doctor")
+    assert code == 1
     findings = json.loads(captured.out)["findings"]
     gone = [f for f in findings if f["code"] == "agentkit.state-file-gone"]
     assert any(".agent/one.md" in f["message"] for f in gone)
@@ -111,7 +114,7 @@ def test_s1_3_2_invalid_overlay_is_an_error_with_its_path(home, which, capsys):
     overlay.parent.mkdir(parents=True)
     overlay.write_text("[claude")
     capsys.readouterr()
-    assert run(app, ["global", "plan"]) == 1
+    assert run(app, ["global", "doctor"]) == 1
     captured = capsys.readouterr()
     text = (captured.out + captured.err).replace("\n", "")
     assert str(overlay) in text
@@ -123,7 +126,7 @@ def test_s1_3_2_repo_scope_skips_machine_findings(home, which, capsys, tmp_path)
     repo.mkdir()
     subprocess.run(["git", "init", "-q", str(repo)], check=True)
     which.update({"jq", "gitleaks", "claude", "codex"})
-    code, captured = _json(capsys, "repo", "plan", "--path", str(repo))
+    code, captured = _json(capsys, "repo", "doctor", "--path", str(repo))
     assert code == ExitCode.OK
     codes = {f["code"] for f in json.loads(captured.out)["findings"]}
     assert not codes & {

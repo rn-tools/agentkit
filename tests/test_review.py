@@ -1,13 +1,10 @@
-import json
 import subprocess
 from pathlib import Path
 
 import pytest
-from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
 
 from rn_forge.agentkit.adapters.instructions import BLOCK
-from rn_forge.agentkit.main import app
 from rn_forge.agentkit.review import Suggestion, review
 from rn_forge.agentkit.sources import Scope
 from rn_forge.agentkit.targets import resolve_target
@@ -220,47 +217,6 @@ def test_s5_2_1_malformed_block_suppresses_other_suggestions(home, repo):
             "CLAUDE.md",
             _MALFORMED.splitlines().index("<!-- BEGIN rn-forge agentkit -->") + 1,
             "review.block-malformed",
-            "agentkit's block markers are malformed; run agentkit self doctor",
+            "agentkit's block markers are malformed; run agentkit repo doctor",
         )
     ]
-
-
-def test_s5_2_1_review_command_clean_repo(home, repo, capsys):
-    _write(repo, "AGENTS.md", "# A\n")
-    _write(repo, "CLAUDE.md", "@AGENTS.md\n")
-
-    assert run(app, ["repo", "review", "--path", str(repo)]) == ExitCode.OK
-    assert capsys.readouterr().out == "no suggestions\n"
-
-
-def test_s5_2_1_review_command_prints_suggestion(home, repo, capsys):
-    _write(repo, "CLAUDE.md", _MISSING_IMPORT)
-
-    assert run(app, ["repo", "review", "--path", str(repo)]) == ExitCode.OK
-    assert capsys.readouterr().out == (
-        "CLAUDE.md:1: review.claude-import-missing CLAUDE.md does not import @AGENTS.md\n"
-    )
-
-
-def test_s5_2_1_review_command_malformed_block_exits_ok(home, repo):
-    _write(repo, "AGENTS.md", _MALFORMED)
-    assert run(app, ["repo", "review", "--path", str(repo)]) == ExitCode.OK
-
-
-def test_s5_2_1_review_command_json(home, repo, capsys):
-    _write(repo, "CLAUDE.md", _MISSING_IMPORT)
-
-    assert run(app, ["--json", "repo", "review", "--path", str(repo)]) == ExitCode.OK
-    assert json.loads(capsys.readouterr().out) == [
-        {
-            "path": "CLAUDE.md",
-            "line": _MISSING_IMPORT.splitlines().index("# Claude") + 1,
-            "code": "review.claude-import-missing",
-            "message": "CLAUDE.md does not import @AGENTS.md",
-        }
-    ]
-
-
-def test_s5_2_1_review_command_defaults_to_machine_scope(home, capsys):
-    assert run(app, ["global", "review"]) == ExitCode.OK
-    assert capsys.readouterr().out == "no suggestions\n"

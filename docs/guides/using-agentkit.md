@@ -21,37 +21,46 @@ agentkit self doctor     # check the install, the share dir and the machine scop
 `agentkit global` acts on `~/.claude`, `~/.codex` and the share dir.
 
 ```bash
-agentkit global plan                 # per-artifact plan and findings; drift shows as findings
-agentkit global diff                 # full diffs of what sync would change; writes nothing
+agentkit global doctor          # findings by severity; writes nothing
+agentkit global doctor --diff   # plus the diff of every drifted or out-of-date file
 agentkit global sync --dry-run       # what sync would do, without writing
 agentkit global sync                 # write the changes, transactionally
 agentkit global sync --force <path>  # take back a drifted file you want agentkit to own
 ```
 
-`global plan` exits non-zero on any error finding. A file edited by hand shows
-up as a finding, and `sync` refuses while it has drifted. Pass `--force <path>`
-(repeatable) to have agentkit overwrite it.
+`global doctor` exits non-zero only when it reports an error: drift, malformed
+markers, a missing `jq`, an invalid overlay. Warnings (a file `sync` would
+change) and info rows (suggestions) never change the exit code. `sync` refuses
+while a file has drifted; pass `--force <path>` (repeatable) to have agentkit
+overwrite it.
 
 ## A repository
 
 Run these in the repository, or pass `--path <path>`.
 
 ```bash
-agentkit repo plan                     # the drift check for this repository
-agentkit repo diff                     # what sync would change
+agentkit repo doctor                   # the drift check, and suggestions for its instruction files
+agentkit repo doctor --diff            # plus the diffs
 agentkit repo sync                     # write the changes
 agentkit repo sync --path ~/code/app   # a repository you are not in
-agentkit repo review                   # suggest improvements to its instruction files
 ```
 
-`agentkit repo plan` is the drift check. `review` never writes.
+`agentkit repo doctor` is the drift check. It never writes.
+
+## Drift
+
+A hand edit or a blank line between agentkit's markers is drift: agentkit owns
+every byte between them, and `doctor` reports it as an error with
+`sync --force <path>` as the way back. Keep your own lines outside the markers.
+You may move a block anywhere in the file; the next `sync` updates it where it
+stands.
 
 ## Options
 
-- `--agent claude|codex`: limit to one agent (`sync`, `plan`, `diff`);
-  repeatable. Default all.
+- `--agent claude|codex`: limit to one agent (`sync`, `doctor`); repeatable.
+  Default all.
 - `--json`: machine-readable output. It is global, so it goes before the
-  subcommand: `agentkit --json repo plan`.
+  subcommand: `agentkit --json repo doctor`.
 
 To take back what agentkit recorded, run `agentkit global remove` or
 `agentkit repo remove`.

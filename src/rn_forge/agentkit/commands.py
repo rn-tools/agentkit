@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import shutil
 from collections.abc import Sequence
-from dataclasses import asdict
 from pathlib import Path
 
 from rn_forge.cli import CliGroup, DryRunOption, YesOption
@@ -20,9 +19,8 @@ from rn_forge.commons.generation import Change
 from rn_forge.commons.runtime.console import OutputMode, console
 from rn_forge.tooling.install import rnf_home
 
-from rn_forge.agentkit import operations
-from rn_forge.agentkit import review as reviewing
-from rn_forge.agentkit.findings import scope_findings
+from rn_forge.agentkit import doctor, operations
+from rn_forge.agentkit.doctor import finding_row, finding_text
 from rn_forge.agentkit.sources import Scope
 from rn_forge.agentkit.targets import Agent, Target, resolve_target
 
@@ -78,55 +76,18 @@ def _sync(
         console.print("{} {}", change.action, change.path, markup=False)
 
 
-def _diff(target: Target, agent: list[Agent] | None) -> None:
-    planned, diffs = operations.run_diff(target, _agents(agent))
+def _doctor(target: Target, agent: list[Agent] | None, show_diff: bool) -> None:
+    report = doctor.run_doctor(target, _agents(agent), with_diffs=show_diff)
     if console.mode is OutputMode.JSON:
-        console.emit(_rows(planned.changes))
-        return
-    for text in diffs:
-        console.print(text, markup=False)
-
-
-def _plan(target: Target, agent: list[Agent] | None) -> None:
-    agents = _agents(agent)
-    findings = scope_findings(target, agents)
-    rows: list[dict[str, str]] = []
-    if not any(f.code == "agentkit.overlay-invalid" for f in findings):
-        rows = _rows(operations.build_plan(target, agents)[0].changes)
-    if console.mode is OutputMode.JSON:
-        console.emit({"changes": rows, "findings": [f.as_dict() for f in findings]})
-    else:
-        for row in rows:
-            console.print(
-                "{} {} {}", row["action"], row["kind"], row["path"], markup=False
-            )
-        for finding in findings:
-            console.print(
-                "{} {} {}",
-                finding.severity,
-                finding.code,
-                finding.message,
-                markup=False,
-            )
-    errors = sum(f.severity is Severity.ERROR for f in findings)
+        console.emit({"findings": [finding_row(f) for f in report.findings]})
+    elif console.mode is not OutputMode.QUIET:
+        for line in [finding_text(f) for f in report.findings] or ["no findings"]:
+            console.rich.print(line, markup=False, emoji=False, soft_wrap=True)
+        for text in report.diffs:
+            console.print("{}", text, markup=False)
+    errors = sum(f.severity is Severity.ERROR for f in report.findings)
     if errors:
         raise AppException("{} error finding(s)", errors)
-
-
-def _review(target: Target) -> None:
-    suggestions = reviewing.review(target)
-    if console.mode is OutputMode.JSON:
-        console.emit([asdict(suggestion) for suggestion in suggestions])
-    elif not suggestions:
-        console.print("no suggestions", markup=False)
-    elif console.mode is not OutputMode.QUIET:
-        for suggestion in suggestions:
-            console.rich.print(
-                f"{suggestion.path}:{suggestion.line}: {suggestion.code} {suggestion.message}",
-                markup=False,
-                emoji=False,
-                soft_wrap=True,
-            )
 
 
 def _remove(target: Target, yes: bool) -> None:
@@ -164,24 +125,6 @@ def global_remove(yes: YesOption = False) -> None:
     _remove(_global_target(), yes)
 
 
-@global_app.command("plan")
-def global_plan(agent: list[Agent] | None = None) -> None:
-    """Show the per-artifact plan and the scope's findings."""
-    _plan(_global_target(), agent)
-
-
-@global_app.command("diff")
-def global_diff(agent: list[Agent] | None = None) -> None:
-    """Show what apply would change, writing nothing."""
-    _diff(_global_target(), agent)
-
-
-@global_app.command("review")
-def global_review() -> None:
-    """Suggest improvements to the scope's instruction files; never writes."""
-    _review(_global_target())
-
-
 @repo_app.command("sync")
 def repo_sync(
     path: Path | None = None,
@@ -199,19 +142,17 @@ def repo_remove(path: Path | None = None) -> None:
     _remove(_repo_target(path), False)
 
 
-@repo_app.command("plan")
-def repo_plan(path: Path | None = None, agent: list[Agent] | None = None) -> None:
-    """Show the per-artifact plan and the scope's findings."""
-    _plan(_repo_target(path), agent)
+@global_app.command("doctor")
+def global_doctor(agent: list[Agent] | None = None, diff: bool = False) -> None:
+    """Report drift, out-of-date files and suggestions; never writes."""
+    _doctor(_global_target(), agent, diff)
 
 
-@repo_app.command("diff")
-def repo_diff(path: Path | None = None, agent: list[Agent] | None = None) -> None:
-    """Show what apply would change, writing nothing."""
-    _diff(_repo_target(path), agent)
-
-
-@repo_app.command("review")
-def repo_review(path: Path | None = None) -> None:
-    """Suggest improvements to the scope's instruction files; never writes."""
-    _review(_repo_target(path))
+@repo_app.command("doctor")
+def repo_doctor(
+    path: Path | None = None,
+    agent: list[Agent] | None = None,
+    diff: bool = False,
+) -> None:
+    """Report drift, out-of-date files and suggestions; never writes."""
+    _doctor(_repo_target(path), agent, diff)

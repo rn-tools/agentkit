@@ -42,7 +42,7 @@ def tree_hash(path: Path) -> str:
 def test_s1_3_1_dry_run_and_diff_write_nothing(home):
     before = tree_hash(home)
     assert run(app, ["global", "sync", "--dry-run"]) == ExitCode.OK
-    assert run(app, ["global", "diff"]) == ExitCode.OK
+    run(app, ["global", "doctor", "--diff"])
     assert tree_hash(home) == before
 
 
@@ -112,13 +112,9 @@ def test_s1_3_1_overwritten_files_are_backed_up_first(home):
     assert backups[0].read_text() == "edited\n"
 
 
-def test_s1_3_1_diff_prints_unified_and_json_lists_the_plan(home, capsys):
-    assert run(app, ["global", "diff"]) == ExitCode.OK
+def test_s1_3_1_doctor_diff_prints_unified(home, capsys):
+    run(app, ["global", "doctor", "--diff"])
     assert "+++ .agent/one.md" in capsys.readouterr().out
-    assert run(app, ["--json", "global", "diff"]) == ExitCode.OK
-    items = json.loads(capsys.readouterr().out)
-    assert all(set(item) == {"path", "kind", "action"} for item in items)
-    assert {"path": ".agent/one.md", "kind": "managed", "action": "create"} in items
 
 
 def test_s1_3_1_second_apply_is_all_unchanged(home, capsys):

@@ -33,14 +33,14 @@ def _setup(tmp_path: Path) -> tuple[Path, Path]:
 
 def test_s7_3_3_ordinary_commands_print_no_log_lines(tmp_path):
     repo, home = _setup(tmp_path)
-    result = _run(repo, home, "repo", "review")
+    result = _run(repo, home, "repo", "doctor")
     assert result.returncode == 0
     assert result.stderr == ""
 
 
 def test_s7_3_3_log_level_flag_restores_log_lines(tmp_path):
     repo, home = _setup(tmp_path)
-    result = _run(repo, home, "--log-level", "info", "repo", "review")
+    result = _run(repo, home, "--log-level", "info", "repo", "doctor")
     assert result.returncode == 0
     assert result.stderr != ""
 
