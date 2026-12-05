@@ -105,6 +105,7 @@ nav:
               - specs/epics/E5-blocks-only-instruction-files/index.md
               - F5.1 — agentkit writes and checks only its blocks: specs/epics/E5-blocks-only-instruction-files/F5.1-blocks-only.md
               - F5.2 — `agentkit review`: specs/epics/E5-blocks-only-instruction-files/F5.2-review-command.md
+              - F5.3 — `CLAUDE.md` block survives the repository's Markdown formatter: specs/epics/E5-blocks-only-instruction-files/F5.3-claude-block-formatter-stable.md
           - E6 — Capture hand edits:
               - specs/epics/E6-capture/index.md
               - F6.1 — `agentkit capture`: specs/epics/E6-capture/F6.1-capture-command.md
