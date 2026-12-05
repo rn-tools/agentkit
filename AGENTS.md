@@ -22,8 +22,7 @@ are in [README.md](README.md). This file holds what an agent needs beyond that.
 ## Do and don't
 
 - Do: change a guard adapter in `assets/hooks/claude` and `assets/hooks/codex`
-  together.
-  Logic both share lives in `assets/hooks/_common`.
+  together. Logic both share lives in `assets/hooks/_common`.
 
 ## Story workflow
 

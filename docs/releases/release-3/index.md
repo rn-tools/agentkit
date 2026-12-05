@@ -1,12 +1,17 @@
-# Release 3 — Capture hand edits
+# Release 3 — Command surface
 
 |  |  |
 | -- | -- |
-| **Status** | planned |
+| **Status** | shipped |
+| **Start Date** | 2026-11-25 |
+| **Finish Date** | 2026-12-04 |
 
-`agentkit capture` reads the owned keys and blocks a person has edited by hand
-in a native file and writes those edits to the user overlay, so the next `apply`
-keeps them instead of refusing on drift or overwriting them.
+The lifecycle verbs move under `agentkit self` (F4.4), a usage guide covers
+routine operations (F4.5), and E7 reshapes the command surface:
+`agentkit doctor` checks self, global and repo in one run,
+`agentkit global|repo sync`, `doctor` and `remove` replace the root verbs and
+`--scope`, `repo --path` targets another repository, and `sync` points at
+suggestions, clears its staging directory and stops logging internals.
 
 ## Entry criteria
 
@@ -20,12 +25,53 @@ keeps them instead of refusing on drift or overwriting them.
 | -- | -- | -- |
 | [F4.4 — Lifecycle verbs under `self`](../../specs/epics/E4-lifecycle-and-cutover/F4.4-lifecycle-under-self.md) | E4 | Closed |
 | [F4.5 — Usage guide](../../specs/epics/E4-lifecycle-and-cutover/F4.5-usage-guide.md) | E4 | Closed |
-| [F6.1 — `agentkit capture`](../../specs/epics/E6-capture/F6.1-capture-command.md) | E6 | New |
 | [F7.1 — Scope groups](../../specs/epics/E7-command-surface/F7.1-scope-groups.md) | E7 | Closed |
 | [F7.2 — Doctor](../../specs/epics/E7-command-surface/F7.2-doctor.md) | E7 | Closed |
 | [F7.3 — Sync hygiene](../../specs/epics/E7-command-surface/F7.3-sync-hygiene.md) | E7 | Closed |
 
 <!-- END derived scope -->
+
+## Decisions
+
+- [ADR-0004](../../adr/ADR-0004.md): updated; its pointer to capturing a native
+  hand edit now links [E6](../../specs/epics/E6-capture/index.md) instead of
+  the ideas page.
+
+## Breaking changes
+
+- The root verbs `apply`, `diff`, `plan`, `review` and `remove`, and the
+  `--scope` and `--repo` options, are replaced by the `agentkit global` and
+  `agentkit repo` groups: `sync`, `doctor` and `remove`. There are no aliases.
+- `plan`, `diff` and `review` are folded into `doctor` (`--diff` shows the
+  diffs, `--json` the findings).
+- The lifecycle verbs (`install`, `upgrade`, `uninstall`, `cleanup`, `status`,
+  `doctor`) move under `agentkit self`; `self doctor` checks the install only,
+  and the machine findings appear in `global doctor`.
+- `migrate-v0` is removed.
+
+## Progress
+
+Shipped. Capture (E6, F6.1) moved to [Release 4](../release-4/index.md).
+
+## Commits
+
+`git log --oneline --grep=S4.4 --grep=S4.5 --grep=S7 --grep=E7`
+
+```text
+060c587 S7.2.2, E7 close
+4c72692 S7.3.1
+ccf8a31 S7.3.1, S7.2.2 briefs
+ce0bdc8 S7.2.1
+44fd56a S7.2.1 brief
+99bfa9d S7.1.1
+d9544ad S7.3.3
+7468e1d S7.3.3 brief
+ccad410 S7.3.2
+4bf9c21 S7.1.1, S7.3.2 briefs
+529ba59 E7 specs
+9c8624e S4.5.1
+872b7ab S4.4.1
+```
 
 ## Exit criteria
 
@@ -38,3 +84,4 @@ keeps them instead of refusing on drift or overwriting them.
 
 | Deliverable | Version | Tag | Commit | Verification |
 | -- | -- | -- | -- | -- |
+| agentkit | 0.2.0 | v0.2.0 (tagged by CI on merge to main) | COMMIT | `task validate` green (298 passed), 2026-12-04; no open Dependabot PRs |
