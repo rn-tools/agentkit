@@ -84,4 +84,4 @@ ccad410 S7.3.2
 
 | Deliverable | Version | Tag | Commit | Verification |
 | -- | -- | -- | -- | -- |
-| agentkit | 0.2.0 | v0.2.0 (tagged by CI on merge to main) | COMMIT | `task validate` green (298 passed), 2026-12-04; no open Dependabot PRs |
+| agentkit | 0.2.0 | v0.2.0 (tagged by CI on merge to main) | `0b285af` | `task validate` green (298 passed), 2026-12-04; no open Dependabot PRs |
