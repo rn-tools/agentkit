@@ -7,6 +7,7 @@ from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import ArtifactKind, StateEntry
 
+from rn_forge.agentkit import repository
 from rn_forge.agentkit.main import app
 
 KILN_AGENTS = (
@@ -14,7 +15,10 @@ KILN_AGENTS = (
     "<!-- BEGIN rn-forge kiln -->\n## Repository standard (kiln)\n\n"
     "kiln text.\n<!-- END rn-forge kiln -->\n"
 )
-M = b"<!-- BEGIN rn-forge agentkit -->\n@AGENTS.md\n<!-- END rn-forge agentkit -->\n"
+M = (
+    b"<!-- BEGIN rn-forge agentkit -->\n\n@AGENTS.md\n\n"
+    b"<!-- END rn-forge agentkit -->\n"
+)
 
 
 @pytest.fixture
@@ -55,7 +59,7 @@ def test_s5_1_1_body_is_kept_byte_for_byte(home, repo):
     assert run(app, args) == ExitCode.OK
     assert claude.read_bytes() == body + b"\n" + M
     block = ManagedBlock("rn-forge agentkit", comment="<!--")
-    assert block.extract(claude.read_text()) == "@AGENTS.md\n"
+    assert block.extract(claude.read_text()) == "\n@AGENTS.md\n\n"
     assert run(app, args) == ExitCode.OK
     assert claude.read_bytes() == body + b"\n" + M
 
@@ -103,3 +107,43 @@ def test_s5_1_1_remove_takes_block_keeps_body(home, repo):
     claude.unlink()
     assert run(app, ["repo", "sync", *scope]) == ExitCode.OK
     assert run(app, ["repo", "remove", *scope]) == ExitCode.OK
+
+
+def test_s5_3_1_block_is_mdformat_stable(home, repo):
+    mdformat = pytest.importorskip("mdformat")
+    assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
+    text = (repo / "CLAUDE.md").read_text()
+    assert mdformat.text(text, options={"wrap": 80}) == text
+
+
+def test_s5_3_1_formatted_file_plans_unchanged(home, repo, capsys):
+    mdformat = pytest.importorskip("mdformat")
+    assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
+    claude = repo / "CLAUDE.md"
+    claude.write_text(mdformat.text(claude.read_text(), options={"wrap": 80}))
+    capsys.readouterr()
+    args = ["--json", "repo", "sync", "--dry-run", "--path", str(repo)]
+    assert run(app, args) == ExitCode.OK
+    changes = json.loads(capsys.readouterr().out)
+    row = next(change for change in changes if change["path"] == "CLAUDE.md")
+    assert row["action"] == "unchanged"
+
+
+def test_s5_3_1_old_block_is_out_of_date_not_drift(home, repo, capsys, monkeypatch):
+    with monkeypatch.context() as patch:
+        patch.setattr(repository, "CLAUDE_BODY", "@AGENTS.md\n")
+        assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
+    doctor = ["--json", "repo", "doctor", "--path", str(repo)]
+    capsys.readouterr()
+    assert run(app, doctor) == ExitCode.OK
+    found = json.loads(capsys.readouterr().out)["findings"]
+    (finding,) = [f for f in found if f["path"] == "CLAUDE.md"]
+    assert finding["severity"] == "warning"
+    assert finding["code"] == "agentkit.out-of-date"
+
+    assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
+    assert (repo / "CLAUDE.md").read_bytes() == M
+    capsys.readouterr()
+    assert run(app, doctor) == ExitCode.OK
+    found = json.loads(capsys.readouterr().out)["findings"]
+    assert [f for f in found if f["path"] == "CLAUDE.md"] == []

@@ -173,6 +173,12 @@ def test_s5_2_1_body_heading_duplicates_kiln_heading(home, repo):
     ]
 
 
+def test_s5_3_1_import_found_in_new_block(home, repo):
+    _write(repo, "CLAUDE.md", BLOCK.render("", "\n@AGENTS.md\n\n"))
+    codes = [s.code for s in _suggestions(home, repo)]
+    assert "review.claude-import-missing" not in codes
+
+
 def test_s5_2_1_repeated_claude_import(home, repo):
     text = "@AGENTS.md\n\n" + BLOCK.render("", "@AGENTS.md\n")
     _write(repo, "CLAUDE.md", text)

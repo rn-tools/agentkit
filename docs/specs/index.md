@@ -12,7 +12,7 @@ sections below are derived from the epic, feature and release pages by
 | Release | Status | Features |
 | -- | -- | -- |
 | [Release 4 — Capture hand edits](../releases/release-4/index.md) | planned | 1 New |
-| [Release 3 — Command surface](../releases/release-3/index.md) | in progress | 1 New · 5 Closed |
+| [Release 3 — Command surface](../releases/release-3/index.md) | in progress | 6 Closed |
 | [Release 2 — Blocks-only instruction files](../releases/release-2/index.md) | shipped (2026-11-24) | 2 Closed |
 | [Release 1 — agentkit v1](../releases/release-1/index.md) | shipped (2026-11-21) | 12 Closed |
 
