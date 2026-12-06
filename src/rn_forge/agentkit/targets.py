@@ -78,6 +78,10 @@ def resolve_target(
         )
         top = (result.stdout or "").strip()
         if not result.succeeded or not top:
-            raise AppException("not inside a git repository: {}", cwd)
+            raise AppException(
+                "not inside a git repository: {}; use --path, or agentkit global "
+                "<verb> for your home configuration",
+                cwd,
+            )
         root = Path(top).resolve()
     return Target(scope, root, root / ".rn-forge" / "agentkit", rnf_home)

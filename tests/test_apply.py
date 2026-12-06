@@ -41,17 +41,17 @@ def tree_hash(path: Path) -> str:
 
 def test_s1_3_1_dry_run_and_diff_write_nothing(home):
     before = tree_hash(home)
-    assert run(app, ["apply", "--dry-run"]) == ExitCode.OK
-    assert run(app, ["diff"]) == ExitCode.OK
+    assert run(app, ["global", "apply", "--dry-run"]) == ExitCode.OK
+    run(app, ["global", "doctor", "--diff"])
     assert tree_hash(home) == before
 
 
 def test_s1_3_1_drift_blocks_and_writes_nothing(home, capsys):
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     (home / ".agent/one.md").write_text("edited\n")
     before = tree_hash(home)
     capsys.readouterr()
-    assert run(app, ["apply"]) == 1
+    assert run(app, ["global", "apply"]) == 1
     captured = capsys.readouterr()
     text = captured.out + captured.err
     assert ".agent/one.md" in text
@@ -60,7 +60,7 @@ def test_s1_3_1_drift_blocks_and_writes_nothing(home, capsys):
 
 
 def _drift_both(home):
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     (home / ".agent/one.md").write_text("edited\n")
     (home / ".agent/rules.md").write_text(
         "<!-- BEGIN rn-forge agentkit -->\nx\n<!-- END rn-forge agentkit -->\n"
@@ -70,11 +70,21 @@ def _drift_both(home):
 def test_s1_3_1_force_approves_only_the_named_path(home, capsys):
     _drift_both(home)
     capsys.readouterr()
-    assert run(app, ["apply", "--force", ".agent/one.md"]) == 1
+    assert run(app, ["global", "apply", "--force", ".agent/one.md"]) == 1
     captured = capsys.readouterr()
     assert ".agent/rules.md" in captured.out + captured.err
     assert (
-        run(app, ["apply", "--force", ".agent/one.md", "--force", ".agent/rules.md"])
+        run(
+            app,
+            [
+                "global",
+                "apply",
+                "--force",
+                ".agent/one.md",
+                "--force",
+                ".agent/rules.md",
+            ],
+        )
         == ExitCode.OK
     )
     assert (home / ".agent/one.md").read_text() == "one\n"
@@ -84,7 +94,17 @@ def test_s1_3_1_force_approves_only_the_named_path(home, capsys):
 def test_s1_3_1_overwritten_files_are_backed_up_first(home):
     _drift_both(home)
     assert (
-        run(app, ["apply", "--force", ".agent/one.md", "--force", ".agent/rules.md"])
+        run(
+            app,
+            [
+                "global",
+                "apply",
+                "--force",
+                ".agent/one.md",
+                "--force",
+                ".agent/rules.md",
+            ],
+        )
         == ExitCode.OK
     )
     backups = list((home / ".rn-forge/share/agentkit/backups").glob("*/.agent/one.md"))
@@ -92,25 +112,21 @@ def test_s1_3_1_overwritten_files_are_backed_up_first(home):
     assert backups[0].read_text() == "edited\n"
 
 
-def test_s1_3_1_diff_prints_unified_and_json_lists_the_plan(home, capsys):
-    assert run(app, ["diff"]) == ExitCode.OK
+def test_s1_3_1_doctor_diff_prints_unified(home, capsys):
+    run(app, ["global", "doctor", "--diff"])
     assert "+++ .agent/one.md" in capsys.readouterr().out
-    assert run(app, ["--json", "diff"]) == ExitCode.OK
-    items = json.loads(capsys.readouterr().out)
-    assert all(set(item) == {"path", "kind", "action"} for item in items)
-    assert {"path": ".agent/one.md", "kind": "managed", "action": "create"} in items
 
 
 def test_s1_3_1_second_apply_is_all_unchanged(home, capsys):
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     capsys.readouterr()
-    assert run(app, ["--json", "apply"]) == ExitCode.OK
+    assert run(app, ["--json", "global", "apply"]) == ExitCode.OK
     items = json.loads(capsys.readouterr().out)
     assert items
     assert all(item["action"] == "unchanged" for item in items)
 
 
 def test_s1_3_1_machine_state_lives_in_the_share_dir(home):
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert (home / ".rn-forge/share/agentkit/state.json").is_file()
     assert not (home / ".rn-forge/agentkit").exists()

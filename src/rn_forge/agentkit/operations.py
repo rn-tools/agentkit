@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import (
+    BLOCKING_ACTIONS,
     WRITE_ACTIONS,
     ApplyResult,
     Change,
@@ -83,7 +85,7 @@ def run_apply(
         for path in executable:
             make_executable(target.root / path)
 
-    return apply(
+    result = apply(
         target.root,
         planned,
         _KeepingStore(target.state_path, kept),
@@ -93,6 +95,9 @@ def run_apply(
         verify=verify,
         dry_run=dry_run,
     )
+    if not dry_run:
+        shutil.rmtree(target.staging_dir, ignore_errors=True)
+    return result
 
 
 def run_remove(target: Target) -> tuple[ApplyResult, list[Change]]:
@@ -109,16 +114,19 @@ def run_remove(target: Target) -> tuple[ApplyResult, list[Change]]:
         backup_dir=target.backup_dir,
         entries=entries,
     )
+    shutil.rmtree(target.staging_dir, ignore_errors=True)
     return result, left
 
 
-def run_diff(target: Target, agents: Sequence[Agent]) -> tuple[Plan, list[str]]:
-    """Return the plan and the non-empty diffs of its write changes."""
+def run_diff(
+    target: Target, agents: Sequence[Agent]
+) -> tuple[Plan, list[tuple[Change, str]]]:
+    """Return the plan and the non-empty diffs of its write and blocking changes."""
     planned, entries, _ = build_plan(target, agents)
     diffs = [
-        text
+        (change, text)
         for change in planned.changes
-        if change.action in WRITE_ACTIONS
+        if change.action in WRITE_ACTIONS | BLOCKING_ACTIONS
         and (text := diff(target.root, change, entries=entries))
     ]
     return planned, diffs

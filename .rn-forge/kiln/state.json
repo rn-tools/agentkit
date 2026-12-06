@@ -370,7 +370,7 @@
     },
     "src/rn_forge/agentkit/cli.toml": {
       "begin_marker": null,
-      "content_hash": "d268bcec33f5e9072d818b621d69ae026c7475f4d262ac7292dc94d097c2653c",
+      "content_hash": "8f4d77164523aa065eaa5c4747bec8657e30e4974a7a5501737425bebbb45c00",
       "end_marker": null,
       "key_paths": null,
       "kind": "managed",
@@ -434,7 +434,7 @@
     }
   },
   "metadata": {
-    "config_hash": "8af778a0f57f6bdcb6893f18f3e8dddacb276e689e0dc74da42f780ed957508b",
+    "config_hash": "edd248f675288b55bdd6085996dfe041f6adedb97313ca3d3570569f6c57f1fe",
     "config_provenance": {
       "archetype.python-tool.module": {
         "layer": "flags",
@@ -476,28 +476,16 @@
         "layer": "repo",
         "value": [
           {
-            "name": "apply",
-            "target": "rn_forge.agentkit.commands:apply"
+            "name": "doctor",
+            "target": "rn_forge.agentkit.commands:doctor_all"
           },
           {
-            "name": "diff",
-            "target": "rn_forge.agentkit.commands:diff"
+            "name": "global",
+            "target": "rn_forge.agentkit.commands:global_app"
           },
           {
-            "name": "plan",
-            "target": "rn_forge.agentkit.commands:plan"
-          },
-          {
-            "name": "review",
-            "target": "rn_forge.agentkit.commands:review"
-          },
-          {
-            "name": "remove",
-            "target": "rn_forge.agentkit.commands:remove"
-          },
-          {
-            "name": "migrate-v0",
-            "target": "rn_forge.agentkit.commands:migrate_v0"
+            "name": "repo",
+            "target": "rn_forge.agentkit.commands:repo_app"
           }
         ]
       },

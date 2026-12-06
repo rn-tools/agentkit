@@ -1,7 +1,7 @@
 """Findings about a scope: missing programs, vanished files, bad overlays.
 
-`plan` prints them for any scope; the lifecycle `doctor` runs the machine
-scope's through `check_machine`.
+`doctor` prints them for any scope, and `global doctor` is where the machine
+scope's appear.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from rn_forge.tooling.install import ToolHome
 
 from rn_forge.agentkit.instruction_checks import instruction_findings
 from rn_forge.agentkit.sources import Scope, SourceError, load_overlay
-from rn_forge.agentkit.targets import Agent, Target, resolve_target
+from rn_forge.agentkit.targets import Agent, Target
 
 
 def check_jq(home: ToolHome) -> list[Finding]:
@@ -89,15 +89,3 @@ def scope_findings(target: Target, agents: Sequence[Agent]) -> list[Finding]:
             )
     found.extend(instruction_findings(target))
     return found
-
-
-def check_machine(home: ToolHome) -> list[Finding]:
-    """Return the machine scope's findings, for the lifecycle `doctor`."""
-    target = resolve_target(
-        Scope.MACHINE,
-        repo=None,
-        cwd=Path.cwd(),
-        home=Path.home(),
-        rnf_home=home.root,
-    )
-    return scope_findings(target, list(Agent))

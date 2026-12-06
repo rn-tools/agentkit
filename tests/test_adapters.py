@@ -126,7 +126,7 @@ def test_s1_4_1_specs_render_to_commons_artifacts(fake):
 
 
 def test_s1_4_1_executable_is_0755_after_apply(fake):
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     mode = (fake / ".fake-claude/hook.sh").stat().st_mode
     assert stat.S_IMODE(mode) == 0o755
 
@@ -136,7 +136,7 @@ def test_s1_4_1_failing_chmod_rolls_back(fake, monkeypatch):
         raise OSError("boom")
 
     monkeypatch.setattr(operations, "make_executable", boom)
-    assert run(app, ["apply"]) == 1
+    assert run(app, ["global", "apply"]) == 1
     for name in (
         ".fake-claude/one.md",
         ".fake-claude/seed.md",
@@ -162,23 +162,23 @@ def test_s1_4_1_invalid_specs_are_rejected_at_load():
 
 
 def test_s1_4_1_agent_filter_keeps_other_agents_files(fake, capsys):
-    assert run(app, ["apply"]) == ExitCode.OK
-    assert run(app, ["apply", "--agent", "claude"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply", "--agent", "claude"]) == ExitCode.OK
     assert (fake / ".fake-codex/one.md").exists()
     state = StateStore(
         fake / ".rn-forge/share/agentkit/state.json", entry_type=StateEntry
     ).load()
     assert ".fake-codex/one.md" in state
     capsys.readouterr()
-    assert run(app, ["--json", "apply"]) == ExitCode.OK
+    assert run(app, ["--json", "global", "apply"]) == ExitCode.OK
     items = json.loads(capsys.readouterr().out)
     assert items
     assert all(item["action"] in {"unchanged", "skip"} for item in items)
 
 
 def test_s1_4_1_agent_filter_keeps_other_agents_blocks(fake):
-    assert run(app, ["apply"]) == ExitCode.OK
-    assert run(app, ["apply", "--agent", "codex"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply", "--agent", "codex"]) == ExitCode.OK
     assert "agent=claude" in (fake / ".fake-claude/rules.md").read_text()
     state = StateStore(
         fake / ".rn-forge/share/agentkit/state.json", entry_type=StateEntry

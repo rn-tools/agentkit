@@ -10,26 +10,46 @@ from __future__ import annotations
 
 import shutil
 from collections.abc import Sequence
-from dataclasses import asdict
 from pathlib import Path
 
-from rn_forge.cli import DryRunOption, YesOption
+from rn_forge.cli import CliGroup, DryRunOption, YesOption
 from rn_forge.commons.exceptions import AppException
-from rn_forge.commons.findings import Severity
-from rn_forge.commons.generation import Change
+from rn_forge.commons.findings import Finding, Severity
+from rn_forge.commons.generation import WRITE_ACTIONS, Change
 from rn_forge.commons.runtime.console import OutputMode, console
+from rn_forge.tooling.install import doctor as lifecycle_doctor
 from rn_forge.tooling.install import rnf_home
 
-from rn_forge.agentkit import cutover, operations
+from rn_forge.agentkit import doctor, operations
 from rn_forge.agentkit import review as reviewing
-from rn_forge.agentkit.findings import scope_findings
-from rn_forge.agentkit.sources import Scope
+from rn_forge.agentkit.doctor import finding_row, finding_text
+from rn_forge.agentkit.product import PRODUCT
+from rn_forge.agentkit.sources import SCOPE_WORDS, Scope
 from rn_forge.agentkit.targets import Agent, Target, resolve_target
 
+global_app = CliGroup(
+    help="Act on the home configuration: ~/.claude, ~/.codex and the share dir.",
+    no_args_is_help=True,
+)
+repo_app = CliGroup(
+    help="Act on a git repository: the working directory's, or --path.",
+    no_args_is_help=True,
+)
 
-def _target(scope: Scope, repo: Path | None) -> Target:
+
+def _global_target() -> Target:
     return resolve_target(
-        scope, repo=repo, cwd=Path.cwd(), home=Path.home(), rnf_home=rnf_home()
+        Scope.MACHINE, repo=None, cwd=Path.cwd(), home=Path.home(), rnf_home=rnf_home()
+    )
+
+
+def _repo_target(path: Path | None) -> Target:
+    return resolve_target(
+        Scope.REPO,
+        repo=None,
+        cwd=path if path is not None else Path.cwd(),
+        home=Path.home(),
+        rnf_home=rnf_home(),
     )
 
 
@@ -43,16 +63,22 @@ def _rows(changes: Sequence[Change]) -> list[dict[str, str]]:
     ]
 
 
-def apply(
-    scope: Scope = Scope.MACHINE,
-    repo: Path | None = None,
-    agent: list[Agent] | None = None,
-    force: list[str] | None = None,
-    dry_run: DryRunOption = False,
+def _suggestion_hint(target: Target) -> None:
+    count = len(reviewing.review(target))
+    if count:
+        console.print(
+            "{} suggestion(s) for the instruction files; run agentkit {} doctor",
+            count,
+            SCOPE_WORDS[target.scope],
+            markup=False,
+        )
+
+
+def _apply(
+    target: Target, agent: list[Agent] | None, force: list[str] | None, dry_run: bool
 ) -> None:
-    """Write agent configuration for the scope, transactionally."""
     result = operations.run_apply(
-        _target(scope, repo),
+        target,
         _agents(agent),
         force=force or (),
         dry_run=dry_run,
@@ -62,78 +88,41 @@ def apply(
         return
     for change in result.changes:
         console.print("{} {}", change.action, change.path, markup=False)
+    if (
+        not dry_run
+        and console.mode is not OutputMode.QUIET
+        and any(c.action in WRITE_ACTIONS for c in result.changes)
+    ):
+        _suggestion_hint(target)
 
 
-def diff(
-    scope: Scope = Scope.MACHINE,
-    repo: Path | None = None,
-    agent: list[Agent] | None = None,
-) -> None:
-    """Show what apply would change, writing nothing."""
-    planned, diffs = operations.run_diff(_target(scope, repo), _agents(agent))
-    if console.mode is OutputMode.JSON:
-        console.emit(_rows(planned.changes))
-        return
+def _say(line: str) -> None:
+    console.rich.print(line, markup=False, emoji=False, soft_wrap=True)
+
+
+def _print_findings(findings: Sequence[Finding], diffs: Sequence[str] = ()) -> None:
+    for line in [finding_text(f) for f in findings] or ["no findings"]:
+        _say(line)
     for text in diffs:
-        console.print(text, markup=False)
+        console.print("{}", text, markup=False)
 
 
-def plan(
-    scope: Scope = Scope.MACHINE,
-    repo: Path | None = None,
-    agent: list[Agent] | None = None,
-) -> None:
-    """Show the per-artifact plan and the scope's findings."""
-    target = _target(scope, repo)
-    agents = _agents(agent)
-    findings = scope_findings(target, agents)
-    rows: list[dict[str, str]] = []
-    if not any(f.code == "agentkit.overlay-invalid" for f in findings):
-        rows = _rows(operations.build_plan(target, agents)[0].changes)
+def _error_count(findings: Sequence[Finding]) -> int:
+    return sum(f.severity is Severity.ERROR for f in findings)
+
+
+def _doctor(target: Target, agent: list[Agent] | None, show_diff: bool) -> None:
+    report = doctor.run_doctor(target, _agents(agent), with_diffs=show_diff)
     if console.mode is OutputMode.JSON:
-        console.emit({"changes": rows, "findings": [f.as_dict() for f in findings]})
-    else:
-        for row in rows:
-            console.print(
-                "{} {} {}", row["action"], row["kind"], row["path"], markup=False
-            )
-        for finding in findings:
-            console.print(
-                "{} {} {}",
-                finding.severity,
-                finding.code,
-                finding.message,
-                markup=False,
-            )
-    errors = sum(f.severity is Severity.ERROR for f in findings)
+        console.emit({"findings": [finding_row(f) for f in report.findings]})
+    elif console.mode is not OutputMode.QUIET:
+        _print_findings(report.findings, report.diffs)
+    errors = _error_count(report.findings)
     if errors:
         raise AppException("{} error finding(s)", errors)
 
 
-def review(scope: Scope = Scope.MACHINE, repo: Path | None = None) -> None:
-    """Suggest improvements to the scope's instruction files; never writes."""
-    suggestions = reviewing.review(_target(scope, repo))
-    if console.mode is OutputMode.JSON:
-        console.emit([asdict(suggestion) for suggestion in suggestions])
-    elif not suggestions:
-        console.print("no suggestions", markup=False)
-    elif console.mode is not OutputMode.QUIET:
-        for suggestion in suggestions:
-            console.rich.print(
-                f"{suggestion.path}:{suggestion.line}: {suggestion.code} {suggestion.message}",
-                markup=False,
-                emoji=False,
-                soft_wrap=True,
-            )
-
-
-def remove(
-    scope: Scope = Scope.MACHINE,
-    repo: Path | None = None,
-    yes: YesOption = False,
-) -> None:
-    """Take back everything agentkit recorded in the scope."""
-    target = _target(scope, repo)
+def _remove(target: Target, yes: bool) -> None:
     result, left = operations.run_remove(target)
     if console.mode is OutputMode.JSON:
         console.emit({"changes": _rows(result.changes), "left": [c.path for c in left]})
@@ -142,7 +131,7 @@ def remove(
             console.print("{} {}", change.action, change.path, markup=False)
         for change in left:
             console.print("left in place (drift): {}", change.path, markup=False)
-    if scope is Scope.MACHINE and (
+    if target.scope is Scope.MACHINE and (
         yes
         or console.confirm(
             f"Delete {target.work_dir}, including its backups and your overlay?",
@@ -152,14 +141,87 @@ def remove(
         shutil.rmtree(target.work_dir)
 
 
-def migrate_v0() -> None:
-    """Rename a v0 state file to state.v0.json; never deletes it."""
-    archive = cutover.migrate_v0(rnf_home())
+@global_app.command("apply")
+def global_apply(
+    agent: list[Agent] | None = None,
+    force: list[str] | None = None,
+    dry_run: DryRunOption = False,
+) -> None:
+    """Write agent configuration for the scope, transactionally."""
+    _apply(_global_target(), agent, force, dry_run)
+
+
+@global_app.command("remove")
+def global_remove(yes: YesOption = False) -> None:
+    """Take back everything agentkit recorded in the scope."""
+    _remove(_global_target(), yes)
+
+
+@repo_app.command("apply")
+def repo_apply(
+    path: Path | None = None,
+    agent: list[Agent] | None = None,
+    force: list[str] | None = None,
+    dry_run: DryRunOption = False,
+) -> None:
+    """Write agent configuration for the scope, transactionally."""
+    _apply(_repo_target(path), agent, force, dry_run)
+
+
+@repo_app.command("remove")
+def repo_remove(path: Path | None = None) -> None:
+    """Take back everything agentkit recorded in the scope."""
+    _remove(_repo_target(path), False)
+
+
+@global_app.command("doctor")
+def global_doctor(agent: list[Agent] | None = None, diff: bool = False) -> None:
+    """Report drift, out-of-date files and suggestions; never writes."""
+    _doctor(_global_target(), agent, diff)
+
+
+@repo_app.command("doctor")
+def repo_doctor(
+    path: Path | None = None,
+    agent: list[Agent] | None = None,
+    diff: bool = False,
+) -> None:
+    """Report drift, out-of-date files and suggestions; never writes."""
+    _doctor(_repo_target(path), agent, diff)
+
+
+def _in_git_repository(cwd: Path) -> bool:
+    return any((p / ".git").exists() for p in (cwd, *cwd.parents))
+
+
+def doctor_all(agent: list[Agent] | None = None, diff: bool = False) -> None:
+    """Check the install, the home configuration and this repository; never writes."""
+    agents = _agents(agent)
+    sections: list[tuple[str, str | None, doctor.Report]] = [
+        ("self", None, doctor.Report(tuple(lifecycle_doctor(PRODUCT)), ())),
+        (
+            "global",
+            None,
+            doctor.run_doctor(_global_target(), agents, with_diffs=diff),
+        ),
+    ]
+    repo = _repo_target(None) if _in_git_repository(Path.cwd()) else None
+    if repo is not None:
+        report = doctor.run_doctor(repo, agents, with_diffs=diff)
+        sections.append(("repo", str(repo.root), report))
     if console.mode is OutputMode.JSON:
-        console.emit({"archived": str(archive) if archive is not None else None})
-    elif archive is None:
-        console.print("nothing to migrate")
-    else:
-        console.print(
-            "renamed {} -> {}", archive.with_name("state.json"), archive, markup=False
-        )
+        rows: list[dict[str, object]] = []
+        for name, root, report in sections:
+            row: dict[str, object] = {"name": name}
+            if root is not None:
+                row["root"] = root
+            row["findings"] = [finding_row(f) for f in report.findings]
+            rows.append(row)
+        console.emit({"sections": rows})
+    elif console.mode is not OutputMode.QUIET:
+        for name, root, report in sections:
+            _say(name if root is None else f"{name} {root}")
+            _print_findings(report.findings, report.diffs)
+    errors = sum(_error_count(report.findings) for _, _, report in sections)
+    if errors:
+        raise AppException("{} error finding(s)", errors)

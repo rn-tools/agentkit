@@ -14,7 +14,7 @@ pytestmark = pytest.mark.skipif(shutil.which("jq") is None, reason="jq is requir
 
 def test_s3_1_1_bash_guard_dialects_and_union_patterns(isolated_env) -> None:
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
 
     for command in ("rm -rf /", 'rm -rf "$HOME"', "psql -c 'TRUNCATE;'"):
         payload = {"tool_input": {"command": command}}
@@ -56,7 +56,7 @@ def test_s3_1_1_git_push_guard_parses_options_and_refs(
         capture_output=True,
         text=True,
     )
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     payload = {"tool_input": {"command": command}}
 
     claude = _run(rnf, "claude", "pre-bash-guard.sh", payload, cwd=repo)
@@ -75,7 +75,7 @@ def test_s3_1_1_protected_branch_environment_variable_and_legacy_fallback(
     isolated_env, variable: str
 ) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     env = os.environ.copy()
     env.pop("AGENTKIT_PROTECTED_BRANCHES", None)
     env.pop("CLAUDE_PROTECTED_BRANCHES", None)
@@ -91,7 +91,7 @@ def test_s3_1_1_protected_branch_environment_variable_and_legacy_fallback(
 
 def test_s3_1_1_truncate_file_utility_is_not_treated_as_sql(isolated_env) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     payload = {"tool_input": {"command": "truncate -s 0 app.log"}}
 
     for agent in ("claude", "codex"):
@@ -128,7 +128,7 @@ def test_s3_1_1_write_guard_dialects_share_sensitive_path_rules(
     isolated_env, path: str, blocked: bool
 ) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     payload = {"tool_input": {"file_path": path}}
 
     claude = _run(rnf, "claude", "pre-write-protect.sh", payload, cwd=repo)
@@ -152,7 +152,7 @@ def test_s3_1_1_prompt_secret_guard_dialects_and_union_patterns(
     isolated_env, token: str
 ) -> None:
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     payload = {"prompt": f"please use {token}"}
 
     claude = _run(rnf, "claude", "user-prompt-secret-guard.sh", payload)
@@ -168,7 +168,7 @@ def test_s3_1_1_prompt_secret_guard_regex_fallback(
     isolated_env, tmp_path: Path
 ) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     env = os.environ.copy()
     env["PATH"] = _path_without_gitleaks(tmp_path)
     payload = {"prompt": "please use sk-abcdefghijklmnop1234"}
@@ -188,7 +188,7 @@ def test_s3_1_1_missing_jq_uses_event_specific_fail_modes(
     isolated_env, tmp_path: Path
 ) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     env = os.environ.copy()
     env["PATH"] = _tool_path(tmp_path, ("bash",))
 
@@ -267,7 +267,7 @@ def test_s3_1_1_missing_guard_library_has_clear_failure(
     isolated_env, agent: str, script: str
 ) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     (rnf / "share/agentkit/_common/hooks/guard-core.sh").unlink()
     payload = (
         {"prompt": "hello"}
@@ -291,7 +291,7 @@ def test_s3_1_1_prompt_secret_guard_keeps_regex_coverage_with_gitleaks(
     isolated_env, tmp_path: Path
 ) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     env = os.environ.copy()
     env["PATH"] = _fake_gitleaks_path(tmp_path, output="no leaks found", exit_code=0)
     payload = {"prompt": "AWS key: AKIAIOSFODNN7EXAMPLE"}
@@ -312,7 +312,7 @@ def test_s3_1_1_prompt_secret_guard_keeps_regex_coverage_with_gitleaks(
 @pytest.mark.skipif(shutil.which("gitleaks") is None, reason="gitleaks not installed")
 def test_s3_1_1_prompt_secret_guard_reports_gitleaks_detection(isolated_env) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     payload = {"prompt": "use ghp_016C7e42F292c6912E7710c838347Ae178B4a"}
 
     result = _run(rnf, "claude", "user-prompt-secret-guard.sh", payload, cwd=repo)
@@ -325,7 +325,7 @@ def test_s3_1_1_prompt_secret_guard_reports_gitleaks_execution_error(
     isolated_env, tmp_path: Path
 ) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     env = os.environ.copy()
     env["PATH"] = _fake_gitleaks_path(
         tmp_path, output="fatal: invalid configuration", exit_code=1
@@ -427,7 +427,7 @@ def test_s3_1_1_guard_covers_equivalent_destructive_spellings(
 ) -> None:
     """Separated flags, long flags, and Git global options are not a bypass."""
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
 
     payload = {"tool_input": {"command": command}}
     assert _run(rnf, "claude", "pre-bash-guard.sh", payload).returncode == 2
@@ -446,7 +446,7 @@ def test_s3_1_1_guard_covers_equivalent_destructive_spellings(
 )
 def test_s3_1_1_guard_still_allows_ordinary_commands(isolated_env, command) -> None:
     _, rnf, repo = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     subprocess.run(
         ["git", "-C", repo, "init", "-b", "feature"],
         check=True,
@@ -473,7 +473,7 @@ def test_s3_1_1_command_guard_fails_closed_on_unusable_events(
 ) -> None:
     """A guard that cannot classify its input must block, not allow."""
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
 
     claude = _run_raw(rnf, "claude", "pre-bash-guard.sh", payload)
     assert claude.returncode == 2
@@ -491,7 +491,7 @@ def test_s3_1_1_write_guard_fails_closed_on_unusable_events(
     isolated_env, payload
 ) -> None:
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
 
     assert _run_raw(rnf, "claude", "pre-write-protect.sh", payload).returncode == 2
     codex = _run_raw(rnf, "codex", "pre-write-protect.sh", payload)
@@ -501,7 +501,7 @@ def test_s3_1_1_write_guard_fails_closed_on_unusable_events(
 def test_s3_1_1_write_guard_allows_events_without_a_path(isolated_env) -> None:
     """An absent path is a well-formed event, not an unusable one."""
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
 
     result = _run(rnf, "claude", "pre-write-protect.sh", {"tool_input": {}})
     assert result.returncode == 0
@@ -512,7 +512,7 @@ def test_s3_1_1_prompt_guard_warns_rather_than_blocking_on_bad_events(
 ) -> None:
     """Documented asymmetry: a malformed prompt event enables no destructive act."""
     _, rnf, _ = isolated_env
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
 
     claude = _run_raw(rnf, "claude", "user-prompt-secret-guard.sh", "not json")
     assert claude.returncode == 1

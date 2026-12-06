@@ -1,15 +1,15 @@
 [project]
 name = "agentkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Add your description here"
 authors = [
     { name = "Rohit Narayanan", email = "rohit.nn@gmail.com" },
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "rn-forge-commons[templates]>=0.10.1,<0.11",
-    "rn-forge-cli>=0.2.1,<0.3",
-    "rn-forge-tooling>=0.4.0,<0.5",
+    "rn-forge-commons[templates]>=0.10.4,<0.11",
+    "rn-forge-cli>=0.2.3,<0.3",
+    "rn-forge-tooling>=0.5.0,<0.6",
 ]
 readme = "README.md"
 
