@@ -6,7 +6,7 @@
 
 `agentkit capture` reads the owned keys and blocks a person has edited by hand
 in a native file and writes those edits to the user overlay, so the next
-`agentkit global|repo sync` keeps them instead of refusing on drift or
+`agentkit global|repo apply` keeps them instead of refusing on drift or
 overwriting them, and `agentkit global|repo doctor` reports them unchanged.
 
 ## Entry criteria

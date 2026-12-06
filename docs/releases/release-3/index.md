@@ -2,15 +2,14 @@
 
 |  |  |
 | -- | -- |
-| **Status** | shipped |
+| **Status** | in progress |
 | **Start Date** | 2026-11-25 |
-| **Finish Date** | 2026-12-05 |
 
 The lifecycle verbs move under `agentkit self` (F4.4), a usage guide covers
 routine operations (F4.5), and E7 reshapes the command surface:
 `agentkit doctor` checks self, global and repo in one run,
-`agentkit global|repo sync`, `doctor` and `remove` replace the root verbs and
-`--scope`, `repo --path` targets another repository, and `sync` points at
+`agentkit global|repo apply`, `doctor` and `remove` replace the root verbs and
+`--scope`, `repo --path` targets another repository, and `apply` points at
 suggestions, clears its staging directory and stops logging internals.
 
 ## Entry criteria
@@ -29,6 +28,7 @@ suggestions, clears its staging directory and stops logging internals.
 | [F7.1 — Scope groups](../../specs/epics/E7-command-surface/F7.1-scope-groups.md) | E7 | Closed |
 | [F7.2 — Doctor](../../specs/epics/E7-command-surface/F7.2-doctor.md) | E7 | Closed |
 | [F7.3 — Sync hygiene](../../specs/epics/E7-command-surface/F7.3-sync-hygiene.md) | E7 | Closed |
+| [F7.4 — `apply` replaces `sync`](../../specs/epics/E7-command-surface/F7.4-apply-verb.md) | E7 | New |
 
 <!-- END derived scope -->
 
@@ -42,7 +42,10 @@ suggestions, clears its staging directory and stops logging internals.
 
 - The root verbs `apply`, `diff`, `plan`, `review` and `remove`, and the
   `--scope` and `--repo` options, are replaced by the `agentkit global` and
-  `agentkit repo` groups: `sync`, `doctor` and `remove`. There are no aliases.
+  `agentkit repo` groups: `apply`, `doctor` and `remove`. There are no
+  aliases. The verb that writes a scope is `apply`; `sync` existed only on the
+  unreleased branch, so the change from 0.1.0 is `agentkit apply --scope repo`
+  to `agentkit repo apply`.
 - `plan`, `diff` and `review` are folded into `doctor` (`--diff` shows the
   diffs, `--json` the findings).
 - The lifecycle verbs (`install`, `upgrade`, `uninstall`, `cleanup`, `status`,
@@ -52,8 +55,7 @@ suggestions, clears its staging directory and stops logging internals.
 
 ## Progress
 
-Shipped. F5.3 made the repository `CLAUDE.md` block formatter-stable. Capture
-(E6, F6.1) moved to [Release 4](../release-4/index.md).
+F7.4 (`apply` replaces `sync`) is open.
 
 ## Commits
 
@@ -85,9 +87,3 @@ ccad410 S7.3.2
 - `task validate` green.
 - No Dependabot pull request is open against `main`, or each open one is listed
   here as deferred, with its reason.
-
-## Shipped
-
-| Deliverable | Version | Tag | Commit | Verification |
-| -- | -- | -- | -- | -- |
-| agentkit | 0.2.0 | v0.2.0 (tagged by CI on merge to main) | `fd33b08` | `task validate` green (302 passed), `agentkit repo doctor` no findings, 2026-12-05; no open Dependabot PRs |

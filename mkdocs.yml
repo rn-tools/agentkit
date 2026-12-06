@@ -114,6 +114,7 @@ nav:
               - F7.1 — Scope groups: specs/epics/E7-command-surface/F7.1-scope-groups.md
               - F7.2 — Doctor: specs/epics/E7-command-surface/F7.2-doctor.md
               - F7.3 — Sync hygiene: specs/epics/E7-command-surface/F7.3-sync-hygiene.md
+              - F7.4 — `apply` replaces `sync`: specs/epics/E7-command-surface/F7.4-apply-verb.md
       - Ideas:
           - specs/ideas/index.md
           - Per-repository native config: specs/ideas/per-repository-native-config.md
