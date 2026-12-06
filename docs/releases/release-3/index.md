@@ -2,8 +2,9 @@
 
 |  |  |
 | -- | -- |
-| **Status** | in progress |
+| **Status** | shipped |
 | **Start Date** | 2026-11-25 |
+| **Finish Date** | 2026-12-05 |
 
 The lifecycle verbs move under `agentkit self` (F4.4), a usage guide covers
 routine operations (F4.5), and E7 reshapes the command surface:
@@ -51,15 +52,18 @@ suggestions, clears its staging directory and stops logging internals.
 
 ## Progress
 
-F5.3 (formatter-stable `CLAUDE.md` block) is the last open feature, and
-`task validate` fails on `CLAUDE.md` until it lands. Capture (E6, F6.1) moved to
-[Release 4](../release-4/index.md).
+Shipped. F5.3 made the repository `CLAUDE.md` block formatter-stable. Capture
+(E6, F6.1) moved to [Release 4](../release-4/index.md).
 
 ## Commits
 
-`git log --oneline --grep=S4.4 --grep=S4.5 --grep=S7 --grep=E7`
+`git log --oneline --grep=S4.4 --grep=S4.5 --grep=S7 --grep=E7 --grep=F5.3 --grep=S5.3`
 
 ```text
+b0026d0 S5.3.1 sync
+094245c S5.3.1, F5.3 close
+fc91447 S5.3.1 brief
+9005e19 F5.3 spec
 060c587 S7.2.2, E7 close
 4c72692 S7.3.1
 ccf8a31 S7.3.1, S7.2.2 briefs
@@ -86,3 +90,4 @@ ccad410 S7.3.2
 
 | Deliverable | Version | Tag | Commit | Verification |
 | -- | -- | -- | -- | -- |
+| agentkit | 0.2.0 | v0.2.0 (tagged by CI on merge to main) | `fd33b08` | `task validate` green (302 passed), `agentkit repo doctor` no findings, 2026-12-05; no open Dependabot PRs |
