@@ -55,7 +55,7 @@ def _json(capsys, *args):
 @pytest.mark.parametrize("state", ["create", "unchanged", "drift", "missing"])
 def test_s1_3_2_plan_matches_apply_across_states(home, which, capsys, state):
     if state != "create":
-        assert run(app, ["global", "sync"]) == ExitCode.OK
+        assert run(app, ["global", "apply"]) == ExitCode.OK
     if state == "drift":
         (home / ".agent/one.md").write_text("edited\n")
     if state == "missing":
@@ -77,7 +77,7 @@ def test_s1_3_2_plan_matches_apply_across_states(home, which, capsys, state):
     assert codes == expected[state]
     if blocked:
         capsys.readouterr()
-        assert run(app, ["global", "sync", "--dry-run"]) == 1
+        assert run(app, ["global", "apply", "--dry-run"]) == 1
         applied = capsys.readouterr()
         assert f".agent/one.md ({state})" in applied.out + applied.err
 
@@ -98,7 +98,7 @@ def test_s1_3_2_error_finding_exits_1_warnings_exit_0(home, which, capsys):
 
 
 def test_s1_3_2_state_entry_whose_file_is_gone(home, which, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     (home / ".agent/one.md").unlink()
     code, captured = _json(capsys, "global", "doctor")
     assert code == 1

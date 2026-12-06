@@ -31,7 +31,7 @@ def _commands(registrations):
 def test_s3_1_2_rnf_home_set_prefixes_every_command(home, monkeypatch):
     rnf_home = home / "custom-rnf"
     monkeypatch.setenv("RNF_HOME", str(rnf_home))
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     prefix = str(rnf_home / "share/agentkit") + "/"
     codex_hooks = json.loads((home / CODEX).read_text())["hooks"]
     claude_hooks = json.loads((home / CLAUDE).read_text())["hooks"]
@@ -49,18 +49,18 @@ def test_s3_1_2_rnf_home_set_prefixes_every_command(home, monkeypatch):
 
 
 def test_s3_1_2_rnf_home_unset_codex_is_byte_identical(home):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert (home / CODEX).read_bytes() == SNAPSHOT.read_bytes()
 
 
 def test_s3_1_2_empty_rnf_home_is_unset(home, monkeypatch):
     monkeypatch.setenv("RNF_HOME", "")
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert (home / CODEX).read_bytes() == SNAPSHOT.read_bytes()
 
 
 def test_s3_1_2_claude_registrations(home):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     hooks = json.loads((home / CLAUDE).read_text())["hooks"]
     assert set(hooks) == {"PreToolUse", "SessionStart", "UserPromptSubmit"}
     assert [item["matcher"] for item in hooks["PreToolUse"]] == [
@@ -80,7 +80,7 @@ def test_s3_1_2_unowned_settings_keys_survive(home):
     settings = home / CLAUDE
     settings.parent.mkdir(parents=True)
     settings.write_text(json.dumps({"model": "x", "env": {"A": "1"}}))
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     actual = json.loads(settings.read_text())
     assert actual["model"] == "x"
     assert actual["env"] == {"A": "1"}
@@ -88,9 +88,9 @@ def test_s3_1_2_unowned_settings_keys_survive(home):
 
 
 def test_s3_1_2_second_apply_is_unchanged(home, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     capsys.readouterr()
-    assert run(app, ["--json", "global", "sync"]) == ExitCode.OK
+    assert run(app, ["--json", "global", "apply"]) == ExitCode.OK
     rows = json.loads(capsys.readouterr().out)
     actions = {row["path"]: row["action"] for row in rows}
     assert actions[CLAUDE] == "unchanged"

@@ -81,7 +81,7 @@ def _lines(capsys):
 
 def _warnings(word):
     return [
-        f"warning {path} agentkit.out-of-date out of date; run agentkit {word} sync"
+        f"warning {path} agentkit.out-of-date out of date; run agentkit {word} apply"
         for path in (".agent/one.md", ".agent/rules.md")
     ]
 
@@ -92,9 +92,9 @@ def _json(capsys, *args):
     return code, json.loads(capsys.readouterr().out)
 
 
-def _sync_both(repo):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
-    assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
+def _apply_both(repo):
+    assert run(app, ["global", "apply"]) == ExitCode.OK
+    assert run(app, ["repo", "apply", "--path", str(repo)]) == ExitCode.OK
 
 
 def test_s7_2_2_sections_and_headings(home, repo, which, own, monkeypatch, capsys):
@@ -109,15 +109,15 @@ def test_s7_2_2_sections_and_headings(home, repo, which, own, monkeypatch, capsy
         *_warnings("global"),
         f"repo {root}",
         *_warnings("repo"),
-        "warning CLAUDE.md agentkit.out-of-date out of date; run agentkit repo sync",
-        "warning .gitignore agentkit.out-of-date out of date; run agentkit repo sync",
+        "warning CLAUDE.md agentkit.out-of-date out of date; run agentkit repo apply",
+        "warning .gitignore agentkit.out-of-date out of date; run agentkit repo apply",
     ]
 
 
 def test_s7_2_2_clean(home, repo, which, own, monkeypatch, capsys):
     monkeypatch.chdir(repo)
     root = str(repo.resolve())
-    _sync_both(repo)
+    _apply_both(repo)
     capsys.readouterr()
     assert run(app, ["doctor"]) == ExitCode.OK
     assert capsys.readouterr().out == (
@@ -200,7 +200,7 @@ def test_s7_2_2_error_in_the_repo_section_alone(
 ):
     monkeypatch.chdir(repo)
     root = str(repo.resolve())
-    _sync_both(repo)
+    _apply_both(repo)
     (repo / ".agent/one.md").write_text("edited\n")
     capsys.readouterr()
     assert run(app, ["doctor"]) == 1

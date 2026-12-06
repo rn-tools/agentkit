@@ -56,7 +56,7 @@ def configured(home):
 
 
 def test_s1_4_2_claude_owned_keys_only(configured):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     actual = json.loads((configured / CLAUDE).read_text())
     assert actual["outputStyle"] == "concise"
     expected = json.loads((FIXTURES / "settings.json").read_text())
@@ -113,7 +113,7 @@ def test_s1_4_2_claude_owned_keys_only(configured):
 
 
 def test_s1_4_2_codex_owned_keys_only(configured):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     text = (configured / CODEX).read_text()
     assert "# Example model selection" in text
     assert "# Example project permissions" in text
@@ -137,12 +137,12 @@ def test_s1_4_2_codex_owned_keys_only(configured):
 
 
 def test_s1_4_2_first_apply_inserts_without_force(configured, capsys):
-    assert run(app, ["--json", "global", "sync", "--dry-run"]) == ExitCode.OK
+    assert run(app, ["--json", "global", "apply", "--dry-run"]) == ExitCode.OK
     rows = json.loads(capsys.readouterr().out)
     actions = {row["path"]: row["action"] for row in rows}
     assert actions[CLAUDE] == "insert"
     assert actions[CODEX] == "insert"
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
 
 
 def test_s1_4_2_overlay_owned_key_is_applied(home):
@@ -152,16 +152,16 @@ def test_s1_4_2_overlay_owned_key_is_applied(home):
         '[claude]\neffortLevel = "high"\n'
         '[codex.profiles.deep]\nmodel_reasoning_effort = "xhigh"\n'
     )
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert json.loads((home / CLAUDE).read_text())["effortLevel"] == "high"
     config = tomllib.loads((home / CODEX).read_text())
     assert config["profiles"]["deep"]["model_reasoning_effort"] == "xhigh"
 
 
 def test_s1_4_2_second_apply_is_unchanged(configured, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     capsys.readouterr()
-    assert run(app, ["--json", "global", "sync"]) == ExitCode.OK
+    assert run(app, ["--json", "global", "apply"]) == ExitCode.OK
     rows = json.loads(capsys.readouterr().out)
     actions = {row["path"]: row["action"] for row in rows}
     assert actions[CLAUDE] == "unchanged"
@@ -169,6 +169,6 @@ def test_s1_4_2_second_apply_is_unchanged(configured, capsys):
 
 
 def test_s1_4_2_agent_filter(home):
-    assert run(app, ["global", "sync", "--agent", "codex"]) == ExitCode.OK
+    assert run(app, ["global", "apply", "--agent", "codex"]) == ExitCode.OK
     assert not (home / CLAUDE).exists()
     assert (home / CODEX).is_file()

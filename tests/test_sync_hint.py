@@ -55,51 +55,51 @@ def _lines(out):
     return [line for line in out.splitlines() if line.strip()]
 
 
-def test_s7_3_1_global_sync_prints_the_hint(home, capsys):
+def test_s7_3_1_global_apply_prints_the_hint(home, capsys):
     _placeholder(home)
-    code, out = _run(capsys, "global", "sync")
+    code, out = _run(capsys, "global", "apply")
     lines = _lines(out)
     assert code == ExitCode.OK
     assert lines[-1] == "1 " + HINT.format("global")
     assert any(line == "create .agent/one.md" for line in lines[:-1])
 
 
-def test_s7_3_1_repo_sync_prints_the_hint(home, repo, capsys):
+def test_s7_3_1_repo_apply_prints_the_hint(home, repo, capsys):
     (repo / "AGENTS.md").write_text("Replace this line.\n")
-    code, out = _run(capsys, "repo", "sync", "--path", str(repo))
+    code, out = _run(capsys, "repo", "apply", "--path", str(repo))
     assert code == ExitCode.OK
     assert _lines(out)[-1] == "1 " + HINT.format("repo")
 
 
 def test_s7_3_1_hint_counts_every_suggestion(home, repo, capsys):
     (repo / "AGENTS.md").write_text("Replace this line.\nReplace this line.\n")
-    _, out = _run(capsys, "repo", "sync", "--path", str(repo))
+    _, out = _run(capsys, "repo", "apply", "--path", str(repo))
     assert _lines(out)[-1] == "2 " + HINT.format("repo")
 
 
 def test_s7_3_1_no_hint_without_suggestions(home, capsys):
-    _, out = _run(capsys, "global", "sync")
+    _, out = _run(capsys, "global", "apply")
     assert "suggestion(s)" not in out
 
 
 def test_s7_3_1_no_hint_when_nothing_was_written(home, capsys):
     _placeholder(home)
-    _run(capsys, "global", "sync")
-    _, out = _run(capsys, "global", "sync")
+    _run(capsys, "global", "apply")
+    _, out = _run(capsys, "global", "apply")
     assert "unchanged" in out
     assert "suggestion(s)" not in out
 
 
 def test_s7_3_1_no_hint_on_dry_run(home, capsys):
     _placeholder(home)
-    _, out = _run(capsys, "global", "sync", "--dry-run")
+    _, out = _run(capsys, "global", "apply", "--dry-run")
     assert "one.md" in out
     assert "suggestion(s)" not in out
 
 
 def test_s7_3_1_json_is_unchanged(home, capsys):
     _placeholder(home)
-    _, out = _run(capsys, "--json", "global", "sync")
+    _, out = _run(capsys, "--json", "global", "apply")
     rows = json.loads(out)
     assert isinstance(rows, list)
     assert all({"path", "kind", "action"} <= set(row) for row in rows)
@@ -108,5 +108,5 @@ def test_s7_3_1_json_is_unchanged(home, capsys):
 
 def test_s7_3_1_no_hint_when_quiet(home, capsys):
     _placeholder(home)
-    _, out = _run(capsys, "--quiet", "global", "sync")
+    _, out = _run(capsys, "--quiet", "global", "apply")
     assert out == ""

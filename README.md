@@ -20,9 +20,9 @@ agentkit self upgrade        # move to the latest release
 agentkit self cleanup -y     # remove old installed versions
 agentkit self doctor         # check the install only
 agentkit global doctor       # home configuration: drift, out-of-date files, suggestions
-agentkit global sync         # home configuration: write it
+agentkit global apply        # home configuration: write it
 agentkit repo doctor         # this repository: the same, the drift check
-agentkit repo sync           # this repository: write it
+agentkit repo apply          # this repository: write it
 ```
 
 The full guide is

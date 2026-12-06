@@ -69,7 +69,7 @@ def fake(home, monkeypatch):
 
 def plan_actions(capsys):
     capsys.readouterr()
-    run(app, ["--json", "global", "sync", "--dry-run"])
+    run(app, ["--json", "global", "apply", "--dry-run"])
     rows = json.loads(capsys.readouterr().out)
     return {row["path"]: row["action"] for row in rows}
 
@@ -114,7 +114,7 @@ def test_s1_2_2_insert_over_app_written_file(fake, capsys):
     }
     write_json(path, original)
     assert plan_actions(capsys)[CLAUDE] == "insert"
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     expected = {
         **original,
         "effortLevel": "high",
@@ -131,7 +131,7 @@ def test_s1_2_2_toml_comments_and_unowned_keys_survive(fake):
     path.write_text(
         '# top comment\nmodel = "o3" # model comment\n\n[projects."/x"]\n# trust comment\ntrust_level = "trusted"\n'
     )
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     text = path.read_text()
     assert "# top comment" in text
     assert "# model comment" in text
@@ -144,7 +144,7 @@ def test_s1_2_2_toml_comments_and_unowned_keys_survive(fake):
 
 
 def test_s1_2_2_unowned_key_added_after_apply_is_unchanged(fake, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     path = fake / CLAUDE
     data = json.loads(path.read_text())
     data["theme"] = "dark"
@@ -153,16 +153,16 @@ def test_s1_2_2_unowned_key_added_after_apply_is_unchanged(fake, capsys):
 
 
 def test_s1_2_2_owned_value_changed_on_disk_is_drift(fake, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     path = fake / CLAUDE
     data = json.loads(path.read_text())
     data["effortLevel"] = "low"
     write_json(path, data)
     edited = path.read_text()
     assert doctor_codes(capsys)[CLAUDE] == "agentkit.drift"
-    assert run(app, ["global", "sync"]) == 1
+    assert run(app, ["global", "apply"]) == 1
     assert path.read_text() == edited
-    assert run(app, ["global", "sync", "--force", CLAUDE]) == ExitCode.OK
+    assert run(app, ["global", "apply", "--force", CLAUDE]) == ExitCode.OK
     assert json.loads(path.read_text())["effortLevel"] == "high"
     backups = list((fake / ".rn-forge/share/agentkit/backups").glob(f"*/{CLAUDE}"))
     assert len(backups) == 1
@@ -170,7 +170,7 @@ def test_s1_2_2_owned_value_changed_on_disk_is_drift(fake, capsys):
 
 
 def test_s1_2_2_list_is_compared_whole(fake, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     path = fake / CLAUDE
     data = json.loads(path.read_text())
     data["permissions"]["deny"].append("Read(./x)")
@@ -181,12 +181,12 @@ def test_s1_2_2_list_is_compared_whole(fake, capsys):
 def test_s1_2_2_dropped_path_is_removed(fake, monkeypatch):
     path = fake / CLAUDE
     write_json(path, {"permissions": {"allow": ["Bash(ls)"]}})
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     spec = ArtifactSpec(CLAUDE, ArtifactKind.KEYS, "", keys=("effortLevel",))
     monkeypatch.setitem(
         adapters.ADAPTERS, Agent.CLAUDE, Adapter(Agent.CLAUDE, {Scope.MACHINE: (spec,)})
     )
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     data = json.loads(path.read_text())
     assert data["effortLevel"] == "high"
     assert data["permissions"]["allow"] == ["Bash(ls)"]
@@ -209,7 +209,7 @@ def test_s1_2_2_absent_config_path_is_not_rendered(fake):
 
 def test_s1_2_2_absent_file_is_created_with_owned_keys_only(fake, capsys):
     assert plan_actions(capsys) == {CLAUDE: "create", CODEX: "create"}
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert json.loads((fake / CLAUDE).read_text()) == {
         "effortLevel": "high",
         "permissions": {"deny": DENY},
@@ -223,14 +223,14 @@ def test_s1_2_2_absent_file_is_created_with_owned_keys_only(fake, capsys):
 def test_s1_2_2_remove_keeps_the_file(fake):
     path = fake / CLAUDE
     write_json(path, {"model": "opus"})
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert run(app, ["global", "remove", "--yes"]) == ExitCode.OK
     assert path.exists()
     assert json.loads(path.read_text()) == {"model": "opus"}
 
 
 def test_s1_2_2_diff_shows_owned_change(fake, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     overlay = fake / OVERLAY
     overlay.write_text(CONFIG.replace('effortLevel = "high"', 'effortLevel = "medium"'))
     capsys.readouterr()

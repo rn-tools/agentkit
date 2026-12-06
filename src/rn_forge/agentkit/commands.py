@@ -74,7 +74,7 @@ def _suggestion_hint(target: Target) -> None:
         )
 
 
-def _sync(
+def _apply(
     target: Target, agent: list[Agent] | None, force: list[str] | None, dry_run: bool
 ) -> None:
     result = operations.run_apply(
@@ -141,14 +141,14 @@ def _remove(target: Target, yes: bool) -> None:
         shutil.rmtree(target.work_dir)
 
 
-@global_app.command("sync")
-def global_sync(
+@global_app.command("apply")
+def global_apply(
     agent: list[Agent] | None = None,
     force: list[str] | None = None,
     dry_run: DryRunOption = False,
 ) -> None:
     """Write agent configuration for the scope, transactionally."""
-    _sync(_global_target(), agent, force, dry_run)
+    _apply(_global_target(), agent, force, dry_run)
 
 
 @global_app.command("remove")
@@ -157,15 +157,15 @@ def global_remove(yes: YesOption = False) -> None:
     _remove(_global_target(), yes)
 
 
-@repo_app.command("sync")
-def repo_sync(
+@repo_app.command("apply")
+def repo_apply(
     path: Path | None = None,
     agent: list[Agent] | None = None,
     force: list[str] | None = None,
     dry_run: DryRunOption = False,
 ) -> None:
     """Write agent configuration for the scope, transactionally."""
-    _sync(_repo_target(path), agent, force, dry_run)
+    _apply(_repo_target(path), agent, force, dry_run)
 
 
 @repo_app.command("remove")

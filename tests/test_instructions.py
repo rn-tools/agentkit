@@ -78,7 +78,7 @@ def test_s2_1_1_block_lands_after_an_existing_body(home):
     path = home / ".claude/CLAUDE.md"
     path.parent.mkdir(parents=True)
     path.write_text("# Mine\n\nKeep me.\n")
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     text = path.read_text()
     assert text.startswith("# Mine\n\nKeep me.\n\n<!-- BEGIN rn-forge agentkit -->\n")
     assert BLOCK.remove(text) == "# Mine\n\nKeep me.\n"
@@ -86,7 +86,7 @@ def test_s2_1_1_block_lands_after_an_existing_body(home):
 
 def test_s2_1_1_absent_file_holds_only_the_block(home):
     rules, style = texts()
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert (home / ".codex/AGENTS.md").read_text() == (
         "<!-- BEGIN rn-forge agentkit -->\n"
         + rules
@@ -97,13 +97,13 @@ def test_s2_1_1_absent_file_holds_only_the_block(home):
 
 
 def test_s2_1_1_block_edit_is_drift_body_edit_is_not(home, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     path = home / ".claude/CLAUDE.md"
     path.write_text("# Mine\n\n" + path.read_text())
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     path.write_text(path.read_text().replace("Bias to action", "Bias"))
     capsys.readouterr()
-    assert run(app, ["global", "sync"]) == 1
+    assert run(app, ["global", "apply"]) == 1
     captured = capsys.readouterr()
     text = captured.out + captured.err
     assert ".claude/CLAUDE.md" in text

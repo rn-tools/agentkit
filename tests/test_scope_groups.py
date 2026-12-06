@@ -29,42 +29,42 @@ def _state(repo):
     return repo / ".rn-forge/agentkit/state.json"
 
 
-def test_s7_1_1_repo_sync_from_a_subdirectory(home, repo, monkeypatch):
+def test_s7_1_1_repo_apply_from_a_subdirectory(home, repo, monkeypatch):
     monkeypatch.chdir(repo / "sub")
-    assert run(app, ["repo", "sync"]) == ExitCode.OK
+    assert run(app, ["repo", "apply"]) == ExitCode.OK
     assert _state(repo).is_file()
 
 
-def test_s7_1_1_repo_sync_with_path(home, repo, tmp_path, monkeypatch):
+def test_s7_1_1_repo_apply_with_path(home, repo, tmp_path, monkeypatch):
     outside = tmp_path / "outside"
     outside.mkdir()
     monkeypatch.chdir(outside)
-    assert run(app, ["repo", "sync", "--path", str(repo / "sub")]) == ExitCode.OK
+    assert run(app, ["repo", "apply", "--path", str(repo / "sub")]) == ExitCode.OK
     assert _state(repo).is_file()
 
 
 def test_s7_1_1_repo_remove_with_path(home, repo, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    assert run(app, ["repo", "sync", "--path", str(repo)]) == ExitCode.OK
+    assert run(app, ["repo", "apply", "--path", str(repo)]) == ExitCode.OK
     store = StateStore(_state(repo), entry_type=StateEntry)
     assert store.load()
     assert run(app, ["repo", "remove", "--path", str(repo)]) == ExitCode.OK
     assert store.load() == {}
 
 
-def test_s7_1_1_repo_sync_outside_a_repository(home, tmp_path, monkeypatch, capsys):
+def test_s7_1_1_repo_apply_outside_a_repository(home, tmp_path, monkeypatch, capsys):
     outside = tmp_path / "outside"
     outside.mkdir()
     monkeypatch.chdir(outside)
-    assert run(app, ["repo", "sync"]) != ExitCode.OK
+    assert run(app, ["repo", "apply"]) != ExitCode.OK
     captured = capsys.readouterr()
     text = " ".join((captured.out + captured.err).split())
     assert "use --path, or agentkit global <verb> for your home configuration" in text
 
 
-def test_s7_1_1_global_sync_and_remove(home):
+def test_s7_1_1_global_apply_and_remove(home):
     share = home / ".rn-forge/share/agentkit"
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert (share / "state.json").is_file()
     assert run(app, ["global", "remove", "--yes"]) == ExitCode.OK
     assert not share.exists()
@@ -79,8 +79,8 @@ def test_s7_1_1_global_sync_and_remove(home):
         ["review"],
         ["remove"],
         ["migrate-v0"],
-        ["global", "sync", "--scope", "repo"],
-        ["repo", "sync", "--repo", "x"],
+        ["global", "apply", "--scope", "repo"],
+        ["repo", "apply", "--repo", "x"],
     ],
 )
 def test_s7_1_1_removed_forms_are_usage_errors(home, args):
@@ -88,8 +88,18 @@ def test_s7_1_1_removed_forms_are_usage_errors(home, args):
 
 
 @pytest.mark.parametrize("group", ["global", "repo"])
-def test_s7_1_1_group_help_lists_sync_and_remove(home, group, capsys):
+def test_s7_1_1_group_help_lists_apply_and_remove(home, group, capsys):
     assert run(app, [group, "--help"]) == ExitCode.OK
     out = capsys.readouterr().out
-    assert "sync" in out
+    assert "apply" in out
     assert "remove" in out
+
+
+@pytest.mark.parametrize("group", ["global", "repo"])
+def test_s7_4_1_sync_is_no_longer_a_command(home, group, capsys):
+    assert run(app, [group, "sync"]) == ExitCode.USAGE
+    capsys.readouterr()
+    assert run(app, [group, "--help"]) == ExitCode.OK
+    out = capsys.readouterr().out
+    assert "apply" in out
+    assert "sync" not in out

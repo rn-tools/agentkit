@@ -85,5 +85,5 @@ def test_s4_2_1_doctor_reports_v0_state(home, which, state):
 
 
 def test_s4_2_1_v1_state_is_not_v0(home, which):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert all(f.code != "agentkit.v0-state" for f in _doctor(home))

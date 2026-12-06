@@ -28,7 +28,7 @@ suggestions, clears its staging directory and stops logging internals.
 | [F7.1 — Scope groups](../../specs/epics/E7-command-surface/F7.1-scope-groups.md) | E7 | Closed |
 | [F7.2 — Doctor](../../specs/epics/E7-command-surface/F7.2-doctor.md) | E7 | Closed |
 | [F7.3 — Sync hygiene](../../specs/epics/E7-command-surface/F7.3-sync-hygiene.md) | E7 | Closed |
-| [F7.4 — `apply` replaces `sync`](../../specs/epics/E7-command-surface/F7.4-apply-verb.md) | E7 | New |
+| [F7.4 — `apply` replaces `sync`](../../specs/epics/E7-command-surface/F7.4-apply-verb.md) | E7 | Closed |
 
 <!-- END derived scope -->
 

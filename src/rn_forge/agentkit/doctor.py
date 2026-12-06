@@ -34,7 +34,7 @@ class Report:
 
 def _change_finding(target: Target, change: Change) -> Finding | None:
     word = SCOPE_WORDS[target.scope]
-    force = f"run agentkit {word} sync --force {change.path}"
+    force = f"run agentkit {word} apply --force {change.path}"
     match change.action:
         case Action.DRIFT:
             code, severity = "agentkit.drift", Severity.ERROR
@@ -49,7 +49,7 @@ def _change_finding(target: Target, change: Change) -> Finding | None:
             message = f"recorded as written but gone; {force} to write it again"
         case action if action in WRITE_ACTIONS:
             code, severity = "agentkit.out-of-date", Severity.WARNING
-            message = f"out of date; run agentkit {word} sync"
+            message = f"out of date; run agentkit {word} apply"
         case _:
             return None
     return Finding(code, severity, message, path=change.path)
@@ -60,7 +60,7 @@ def _diff_block(target: Target, change: Change, text: str) -> str:
         return text
     word = SCOPE_WORDS[target.scope]
     return (
-        f"# drift: agentkit {word} sync --force {change.path} overwrites this edit\n"
+        f"# drift: agentkit {word} apply --force {change.path} overwrites this edit\n"
         + text
     )
 

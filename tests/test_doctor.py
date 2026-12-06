@@ -96,12 +96,12 @@ def test_s7_2_1_out_of_date(home, repo, which, capsys, scope):
         (finding,) = _for(found, path)
         assert finding["severity"] == "warning"
         assert finding["code"] == "agentkit.out-of-date"
-        assert finding["message"] == f"out of date; run agentkit {scope} sync"
+        assert finding["message"] == f"out of date; run agentkit {scope} apply"
         assert "line" not in finding
 
 
 def test_s7_2_1_clean(home, which, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     capsys.readouterr()
     assert run(app, ["global", "doctor"]) == ExitCode.OK
     assert capsys.readouterr().out == "no findings\n"
@@ -110,7 +110,7 @@ def test_s7_2_1_clean(home, which, capsys):
 @pytest.mark.parametrize("scope", SCOPES)
 def test_s7_2_1_drift_on_managed_file(home, repo, which, capsys, scope):
     root = _root(scope, home, repo)
-    assert run(app, _args(scope, repo, "sync")) == ExitCode.OK
+    assert run(app, _args(scope, repo, "apply")) == ExitCode.OK
     (root / ".agent/one.md").write_text("edited\n")
     code, found = _doctor(capsys, *_args(scope, repo, "doctor"))
     assert code == 1
@@ -119,7 +119,7 @@ def test_s7_2_1_drift_on_managed_file(home, repo, which, capsys, scope):
     assert finding["code"] == "agentkit.drift"
     assert finding["message"] == (
         "changed by hand since agentkit last wrote it; "
-        f"run agentkit {scope} sync --force .agent/one.md to overwrite it"
+        f"run agentkit {scope} apply --force .agent/one.md to overwrite it"
     )
 
 
@@ -127,7 +127,7 @@ def test_s7_2_1_drift_on_managed_file(home, repo, which, capsys, scope):
 @pytest.mark.parametrize("scope", SCOPES)
 def test_s7_2_1_drift_inside_block(home, repo, which, capsys, scope, inserted):
     root = _root(scope, home, repo)
-    assert run(app, _args(scope, repo, "sync")) == ExitCode.OK
+    assert run(app, _args(scope, repo, "apply")) == ExitCode.OK
     file = root / ".agent/rules.md"
     file.write_text(file.read_text().replace("rule\n", "rule\n" + inserted, 1))
     code, found = _doctor(capsys, *_args(scope, repo, "doctor"))
@@ -138,7 +138,7 @@ def test_s7_2_1_drift_inside_block(home, repo, which, capsys, scope, inserted):
 @pytest.mark.parametrize("scope", SCOPES)
 def test_s7_2_1_text_outside_block_is_not_drift(home, repo, which, capsys, scope):
     root = _root(scope, home, repo)
-    assert run(app, _args(scope, repo, "sync")) == ExitCode.OK
+    assert run(app, _args(scope, repo, "apply")) == ExitCode.OK
     file = root / ".agent/rules.md"
     file.write_text("mine\n" + file.read_text())
     code, found = _doctor(capsys, *_args(scope, repo, "doctor"))
@@ -161,7 +161,7 @@ def test_s7_2_1_conflict(home, repo, which, capsys, scope):
 @pytest.mark.parametrize("scope", SCOPES)
 def test_s7_2_1_missing(home, repo, which, capsys, scope):
     root = _root(scope, home, repo)
-    assert run(app, _args(scope, repo, "sync")) == ExitCode.OK
+    assert run(app, _args(scope, repo, "apply")) == ExitCode.OK
     (root / ".agent/one.md").unlink()
     code, found = _doctor(capsys, *_args(scope, repo, "doctor"))
     assert code == 1
@@ -224,7 +224,7 @@ def test_s7_2_1_suggestion_rows(home, repo, which, capsys):
 
 def test_s7_2_1_text_orders_errors_before_warnings(home, which, capsys):
     which.add("codex")
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     (home / ".agent/one.md").write_text("edited\n")
     capsys.readouterr()
     assert run(app, ["global", "doctor"]) == 1
@@ -253,13 +253,13 @@ def test_s7_2_1_diff_out_of_date(home, which, capsys):
 @pytest.mark.parametrize("scope", SCOPES)
 def test_s7_2_1_diff_drift(home, repo, which, capsys, scope):
     root = _root(scope, home, repo)
-    assert run(app, _args(scope, repo, "sync")) == ExitCode.OK
+    assert run(app, _args(scope, repo, "apply")) == ExitCode.OK
     (root / ".agent/one.md").write_text("edited\n")
     capsys.readouterr()
     assert run(app, _args(scope, repo, "doctor", "--diff")) == 1
     lines = capsys.readouterr().out.splitlines()
     marker = (
-        f"# drift: agentkit {scope} sync --force .agent/one.md overwrites this edit"
+        f"# drift: agentkit {scope} apply --force .agent/one.md overwrites this edit"
     )
     assert lines[lines.index(marker) + 1] == "--- .agent/one.md"
     assert "-edited" in lines
@@ -267,7 +267,7 @@ def test_s7_2_1_diff_drift(home, repo, which, capsys, scope):
 
 
 def test_s7_2_1_drift_without_diff_prints_no_diff(home, which, capsys):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     (home / ".agent/one.md").write_text("edited\n")
     capsys.readouterr()
     assert run(app, ["global", "doctor"]) == 1
@@ -282,7 +282,7 @@ def test_s7_2_1_json_ignores_diff(home, which, capsys):
 
 
 def test_s7_2_1_doctor_writes_nothing(home, which):
-    assert run(app, ["global", "sync"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     (home / ".agent/one.md").write_text("edited\n")
     before = _tree(home)
     run(app, ["global", "doctor", "--diff"])
