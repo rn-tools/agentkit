@@ -2,8 +2,9 @@
 
 |  |  |
 | -- | -- |
-| **Status** | in progress |
+| **Status** | shipped |
 | **Start Date** | 2026-11-25 |
+| **Finish Date** | 2026-12-05 |
 
 The lifecycle verbs move under `agentkit self` (F4.4), a usage guide covers
 routine operations (F4.5), and E7 reshapes the command surface:
@@ -55,13 +56,17 @@ suggestions, clears its staging directory and stops logging internals.
 
 ## Progress
 
-F7.4 (`apply` replaces `sync`) is open.
+Shipped. F5.3 made the repository `CLAUDE.md` block formatter-stable, and F7.4
+named the write verb `apply`. Capture (E6, F6.1) moved to
+[Release 4](../release-4/index.md).
 
 ## Commits
 
-`git log --oneline --grep=S4.4 --grep=S4.5 --grep=S7 --grep=E7 --grep=F5.3 --grep=S5.3`
+`git log --oneline --grep=S4.4 --grep=S4.5 --grep=S7 --grep=E7 --grep=F7.4 --grep=F5.3 --grep=S5.3`
 
 ```text
+2c0b851 S7.4.1, F7.4, E7 close
+1a8a1fc F7.4 spec, S7.4.1 brief
 b0026d0 S5.3.1 sync
 094245c S5.3.1, F5.3 close
 fc91447 S5.3.1 brief
@@ -87,3 +92,9 @@ ccad410 S7.3.2
 - `task validate` green.
 - No Dependabot pull request is open against `main`, or each open one is listed
   here as deferred, with its reason.
+
+## Shipped
+
+| Deliverable | Version | Tag | Commit | Verification |
+| -- | -- | -- | -- | -- |
+| agentkit | 0.2.0 | v0.2.0 (tagged by CI on merge to main) | `2c0b851` | `task validate` green (304 passed), `agentkit repo doctor` no findings, 2026-12-05; no open Dependabot PRs |
