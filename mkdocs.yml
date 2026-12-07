@@ -117,6 +117,11 @@ nav:
               - F7.2 — Doctor: specs/epics/E7-command-surface/F7.2-doctor.md
               - F7.3 — Sync hygiene: specs/epics/E7-command-surface/F7.3-sync-hygiene.md
               - F7.4 — `apply` replaces `sync`: specs/epics/E7-command-surface/F7.4-apply-verb.md
+          - E8 — Spec and delivery workflow:
+              - specs/epics/E8-spec-and-delivery/index.md
+              - F8.1 — Packaged subagents: specs/epics/E8-spec-and-delivery/F8.1-subagents.md
+              - F8.2 — `spec` skill: specs/epics/E8-spec-and-delivery/F8.2-spec-skill.md
+              - F8.3 — `deliver` skill: specs/epics/E8-spec-and-delivery/F8.3-deliver-skill.md
       - Ideas:
           - specs/ideas/index.md
           - Per-repository native config: specs/ideas/per-repository-native-config.md

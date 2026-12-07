@@ -21,5 +21,6 @@ Jump to:
 | [E5 — Blocks-only instruction files](E5-blocks-only-instruction-files/index.md) | Closed | 3 Closed | release-2, release-3 |
 | [E6 — Capture hand edits](E6-capture/index.md) | New | 1 New | release-4 |
 | [E7 — Command surface](E7-command-surface/index.md) | Closed | 4 Closed | release-3 |
+| [E8 — Spec and delivery workflow](E8-spec-and-delivery/index.md) | New | 3 New | release-4 |
 
 <!-- END derived epics -->
