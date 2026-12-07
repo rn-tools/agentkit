@@ -80,3 +80,37 @@ def test_s8_1_1_remove_deletes_agent(home):
     assert (home / ".claude/agents/developer.md").exists()
     assert run(app, ["global", "remove", "--yes"]) == 0
     assert not (home / ".claude/agents/developer.md").exists()
+
+
+def test_s8_1_2_po_matches_snapshot(home):
+    assert run(app, ["global", "apply"]) == 0
+    installed = home / ".claude/agents/po.md"
+    assert installed.read_bytes() == (SNAP / "po.md").read_bytes()
+
+
+def test_s8_1_2_po_front_matter(home):
+    assert run(app, ["global", "apply"]) == 0
+    text = (home / ".claude/agents/po.md").read_text()
+    assert text.startswith("---\n")
+    front = text.split("---\n")[1]
+    keys = [line.split(":", 1)[0] for line in front.splitlines() if line]
+    assert sorted(keys) == ["description", "model", "name", "tools"]
+    assert "name: po" in front.splitlines()
+    assert "model: sonnet" in front.splitlines()
+    assert "tools: Read, Grep, Glob" in front.splitlines()
+
+
+def test_s8_1_2_po_recorded_in_state(home):
+    assert run(app, ["global", "apply"]) == 0
+    assert ".claude/agents/po.md" in _state(home)
+
+
+def test_s8_1_2_disabled_po_is_removed_and_developer_stays(home):
+    assert run(app, ["global", "apply"]) == 0
+    assert (home / ".claude/agents/po.md").exists()
+    overlay(home, '[claude]\nagents.disabled = ["po"]\n')
+    assert run(app, ["global", "apply"]) == 0
+    assert not (home / ".claude/agents/po.md").exists()
+    assert ".claude/agents/po.md" not in _state(home)
+    assert (home / ".claude/agents/developer.md").exists()
+    assert ".claude/agents/developer.md" in _state(home)

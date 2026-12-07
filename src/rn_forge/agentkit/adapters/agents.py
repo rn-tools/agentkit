@@ -6,7 +6,7 @@ from rn_forge.commons.generation import ArtifactKind
 
 from rn_forge.agentkit.adapters.spec import ArtifactSpec
 
-AGENTS = ("developer",)
+AGENTS = ("developer", "po")
 
 CLAUDE: tuple[ArtifactSpec, ...] = tuple(
     ArtifactSpec(

@@ -9,7 +9,7 @@
 
 | Feature | State | Iteration | Stories |
 | -- | -- | -- | -- |
-| [F8.1 — Packaged subagents](F8.1-subagents.md) | Active | release-4 | 1 New · 1 Closed |
+| [F8.1 — Packaged subagents](F8.1-subagents.md) | Closed | release-4 | 2 Closed |
 | [F8.2 — `spec` skill](F8.2-spec-skill.md) | New | release-4 | 1 New |
 | [F8.3 — `deliver` skill](F8.3-deliver-skill.md) | New | release-4 | 2 New |
 
