@@ -17,7 +17,9 @@ Jump to:
 | [E1 — Apply engine](E1-apply-engine/index.md) | Closed | 4 Closed | release-1 |
 | [E2 — Instruction files](E2-instruction-files/index.md) | Closed | 3 Closed | release-1 |
 | [E3 — Asset pack](E3-asset-pack/index.md) | Closed | 2 Closed | release-1 |
-| [E4 — Lifecycle and cutover](E4-lifecycle-and-cutover/index.md) | Closed | 3 Closed | release-1 |
-| [E5 — Blocks-only instruction files](E5-blocks-only-instruction-files/index.md) | Closed | 2 Closed | release-2 |
+| [E4 — Lifecycle and cutover](E4-lifecycle-and-cutover/index.md) | Closed | 5 Closed | release-1, release-3 |
+| [E5 — Blocks-only instruction files](E5-blocks-only-instruction-files/index.md) | Closed | 3 Closed | release-2, release-3 |
+| [E6 — Capture hand edits](E6-capture/index.md) | New | 1 New | release-4 |
+| [E7 — Command surface](E7-command-surface/index.md) | Closed | 4 Closed | release-3 |
 
 <!-- END derived epics -->

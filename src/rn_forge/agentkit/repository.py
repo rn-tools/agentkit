@@ -18,7 +18,7 @@ from rn_forge.agentkit.sources import Scope, SourceError
 from rn_forge.agentkit.targets import Target
 
 AGENTS_BLOCK = ManagedBlock("rn-forge agentkit", comment="<!--")
-CLAUDE_BODY = "@AGENTS.md\n"
+CLAUDE_BODY = "\n@AGENTS.md\n\n"
 GITIGNORE_BLOCK = ManagedBlock("rn-forge agentkit")
 GITIGNORE_BODY = (
     ".rn-forge/agentkit/backups/\n"

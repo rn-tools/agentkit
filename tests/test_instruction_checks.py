@@ -4,13 +4,11 @@ import subprocess
 import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
-from rn_forge.tooling.install import ToolHome, doctor
 
 from rn_forge.agentkit import adapters
 from rn_forge.agentkit import findings as findings_module
 from rn_forge.agentkit.adapters.instructions import BLOCK
 from rn_forge.agentkit.main import app
-from rn_forge.agentkit.product import PRODUCT
 
 
 @pytest.fixture
@@ -21,7 +19,7 @@ def home(tmp_path, monkeypatch):
     monkeypatch.setenv("RNF_HOME", str(home / ".rn-forge"))
     monkeypatch.setattr(adapters, "render", lambda target, agents, sources: [])
     monkeypatch.setattr(
-        findings_module.shutil, "which", lambda name: f"/usr/bin/{name}"
+        findings_module.SubprocessRunner, "which", lambda _self, name: True
     )
     return home
 
@@ -41,9 +39,9 @@ def _write(root, path, text):
 
 
 def _plan_findings(capsys, repo=None):
-    args = ["--json", "plan"]
+    args = ["--json", "global", "doctor"]
     if repo is not None:
-        args.extend(["--scope", "repo", "--repo", str(repo)])
+        args = ["--json", "repo", "doctor", "--path", str(repo)]
     capsys.readouterr()
     code = run(app, args)
     output = capsys.readouterr().out
@@ -56,6 +54,9 @@ def _plan_findings(capsys, repo=None):
         not in {
             "agentkit.agent-missing",
             "agentkit.jq-missing",
+            "agentkit.out-of-date",
+            "agentkit.drift",
+            "agentkit.conflict",
             "agentkit.gitleaks-missing",
         }
     ]
@@ -108,17 +109,14 @@ def test_s5_1_2_body_edits_are_silent(home, repo, capsys, scope, path, content):
     root = repo if scope == "repo" else home
     _write(root, path, content)
 
-    code, findings = _plan_findings(capsys, repo if scope == "repo" else None)
+    _, findings = _plan_findings(capsys, repo if scope == "repo" else None)
 
-    assert code == ExitCode.OK
     assert findings == []
 
 
-def test_s5_1_2_doctor_is_silent_on_body_edit(home):
+def test_s5_1_2_global_doctor_is_silent_on_body_edit(home, capsys):
     _write(home, ".claude/CLAUDE.md", _DUPLICATE_HEADING)
 
-    found = doctor(PRODUCT, home=ToolHome("agentkit", home / ".rn-forge"))
+    _, findings = _plan_findings(capsys)
 
-    assert [
-        f for f in found if f.code.startswith(("agentkit.heading", "agentkit.block"))
-    ] == []
+    assert findings == []

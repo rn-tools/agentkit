@@ -55,7 +55,7 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
-# The nav below is derived by `kiln docs-generate` from docs/_areas.yml and
+# The nav below is derived by `task docs:generate` from docs/_areas.yml and
 # the tree — do not hand-edit between the markers; run `task docs:generate`
 # after adding a page. `task lint` fails on a stale nav.
 nav:
@@ -65,11 +65,14 @@ nav:
       - architecture/index.md
   - Guides:
       - guides/index.md
+      - Using agentkit: guides/using-agentkit.md
       - Development: guides/development.md
   - Runbooks:
       - runbooks/index.md
       - Cut over from agentkit v0: runbooks/cutover-from-v0.md
       - Recovering from drift: runbooks/recovering-from-drift.md
+      - Releasing — this repository's steps: runbooks/releasing-repo.md
+      - Releasing: runbooks/releasing.md
   - Reference:
       - reference/index.md
       - Python API: reference/python-api.md
@@ -98,10 +101,22 @@ nav:
               - F4.1 — Product and install: specs/epics/E4-lifecycle-and-cutover/F4.1-product-and-install.md
               - F4.2 — Machine cutover: specs/epics/E4-lifecycle-and-cutover/F4.2-machine-cutover.md
               - F4.3 — Repository rollout: specs/epics/E4-lifecycle-and-cutover/F4.3-repository-rollout.md
+              - F4.4 — Lifecycle verbs under `self`: specs/epics/E4-lifecycle-and-cutover/F4.4-lifecycle-under-self.md
+              - F4.5 — Usage guide: specs/epics/E4-lifecycle-and-cutover/F4.5-usage-guide.md
           - E5 — Blocks-only instruction files:
               - specs/epics/E5-blocks-only-instruction-files/index.md
               - F5.1 — agentkit writes and checks only its blocks: specs/epics/E5-blocks-only-instruction-files/F5.1-blocks-only.md
               - F5.2 — `agentkit review`: specs/epics/E5-blocks-only-instruction-files/F5.2-review-command.md
+              - F5.3 — `CLAUDE.md` block survives the repository's Markdown formatter: specs/epics/E5-blocks-only-instruction-files/F5.3-claude-block-formatter-stable.md
+          - E6 — Capture hand edits:
+              - specs/epics/E6-capture/index.md
+              - F6.1 — `agentkit capture`: specs/epics/E6-capture/F6.1-capture-command.md
+          - E7 — Command surface:
+              - specs/epics/E7-command-surface/index.md
+              - F7.1 — Scope groups: specs/epics/E7-command-surface/F7.1-scope-groups.md
+              - F7.2 — Doctor: specs/epics/E7-command-surface/F7.2-doctor.md
+              - F7.3 — Sync hygiene: specs/epics/E7-command-surface/F7.3-sync-hygiene.md
+              - F7.4 — `apply` replaces `sync`: specs/epics/E7-command-surface/F7.4-apply-verb.md
       - Ideas:
           - specs/ideas/index.md
           - Per-repository native config: specs/ideas/per-repository-native-config.md

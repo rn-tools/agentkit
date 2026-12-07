@@ -1,6 +1,9 @@
 # agentkit
 
-What this repository is, in a paragraph.
+agentkit writes and keeps the Claude Code and Codex configuration — instruction
+blocks, settings, hooks and skills — for the machine and for each repository,
+from packaged defaults plus user and repository overlays. It reports drift when
+a file is edited by hand.
 
 ## Working here
 
@@ -9,11 +12,27 @@ What this repository is, in a paragraph.
   `.rn-forge/kiln/config.toml` and run `task kiln:apply`, never the file. The
   standard is [.rn-forge/kiln/standard.md](.rn-forge/kiln/standard.md).
 
+## Using agentkit
+
+```bash
+agentkit doctor              # self, global and this repository, one section each
+agentkit self upgrade        # move to the latest release
+agentkit self cleanup -y     # remove old installed versions
+agentkit self doctor         # check the install only
+agentkit global doctor       # home configuration: drift, out-of-date files, suggestions
+agentkit global apply        # home configuration: write it
+agentkit repo doctor         # this repository: the same, the drift check
+agentkit repo apply          # this repository: write it
+```
+
+The full guide is
+[docs/guides/using-agentkit.md](docs/guides/using-agentkit.md).
+
 ## Uninstall
 
-Run `agentkit remove --scope machine`, and `agentkit remove --scope repo` in
-each repository that used agentkit, before the lifecycle `agentkit uninstall`.
-`uninstall` alone leaves the configuration agentkit wrote.
+Run `agentkit global remove`, and `agentkit repo remove` in each repository that
+used agentkit, before the lifecycle `agentkit self uninstall`. `uninstall` alone
+leaves the configuration agentkit wrote.
 
 ## Conventions
 

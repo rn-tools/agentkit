@@ -1,5 +1,3 @@
-import json
-
 import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.findings import Severity
@@ -42,9 +40,9 @@ def home(tmp_path, monkeypatch):
 def which(monkeypatch):
     missing: set[str] = set()
     monkeypatch.setattr(
-        findings_module.shutil,
+        findings_module.SubprocessRunner,
         "which",
-        lambda name: None if name in missing else f"/usr/bin/{name}",
+        lambda _self, name: name not in missing,
     )
     return missing
 
@@ -83,53 +81,9 @@ def test_s4_2_1_doctor_reports_v0_state(home, which, state):
     findings = [f for f in _doctor(home) if f.code == "agentkit.v0-state"]
     assert len(findings) == 1
     assert findings[0].severity is Severity.ERROR
-    assert "migrate-v0" in findings[0].message
     assert "step 4" in findings[0].message
 
 
 def test_s4_2_1_v1_state_is_not_v0(home, which):
-    assert run(app, ["apply"]) == ExitCode.OK
+    assert run(app, ["global", "apply"]) == ExitCode.OK
     assert all(f.code != "agentkit.v0-state" for f in _doctor(home))
-
-
-def test_s4_2_1_migrate_renames_and_keeps(home, which, state, capsys):
-    _write_v0(state)
-    assert run(app, ["migrate-v0"]) == ExitCode.OK
-    captured = capsys.readouterr()
-    assert not state.exists()
-    assert state.with_name("state.v0.json").read_bytes() == V0
-    assert "renamed" in captured.out
-
-
-def test_s4_2_1_migrate_twice_is_a_no_op(home, which, state, capsys):
-    _write_v0(state)
-    assert run(app, ["migrate-v0"]) == ExitCode.OK
-    archive = state.with_name("state.v0.json")
-    original = archive.read_bytes()
-    capsys.readouterr()
-    assert run(app, ["migrate-v0"]) == ExitCode.OK
-    assert "nothing to migrate" in capsys.readouterr().out
-    assert archive.read_bytes() == original == V0
-
-
-def test_s4_2_1_migrate_with_no_state_is_a_no_op(home, which, state):
-    assert run(app, ["migrate-v0"]) == ExitCode.OK
-    assert not state.exists()
-    assert not state.with_name("state.v0.json").exists()
-
-
-def test_s4_2_1_migrate_refuses_when_archive_exists(home, which, state):
-    _write_v0(state)
-    archive = state.with_name("state.v0.json")
-    archive.write_text("different archive")
-    assert run(app, ["migrate-v0"]) == 1
-    assert state.read_bytes() == V0
-    assert archive.read_text() == "different archive"
-
-
-def test_s4_2_1_migrate_json_output(home, which, state, capsys):
-    _write_v0(state)
-    assert run(app, ["--json", "migrate-v0"]) == ExitCode.OK
-    assert json.loads(capsys.readouterr().out) == {
-        "archived": str(state.with_name("state.v0.json"))
-    }

@@ -49,6 +49,7 @@ def test_s1_3_1_repo_scope_outside_git_fails(tmp_path):
             rnf_home=tmp_path / "rnf",
         )
     assert str(outside) in str(info.value)
+    assert "use --path" in str(info.value)
 
 
 def test_s1_3_1_machine_target_paths(tmp_path):

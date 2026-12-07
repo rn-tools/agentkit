@@ -13,9 +13,14 @@ def test_version_flag_prints_the_package_version(monkeypatch, capsys):
 
 
 def test_the_declared_app_exposes_the_declared_commands(capsys):
-    assert run(app, ["apply", "--help"]) == ExitCode.OK
-    assert "--scope" in re.sub(r"\x1b\[[0-9;]*m", "", capsys.readouterr().out)
-    assert run(app, ["diff", "--help"]) == ExitCode.OK
+    assert run(app, ["global", "apply", "--help"]) == ExitCode.OK
+    assert "--dry-run" in re.sub(r"\x1b\[[0-9;]*m", "", capsys.readouterr().out)
+    assert run(app, ["global", "doctor", "--help"]) == ExitCode.OK
+    assert "--diff" in re.sub(r"\x1b\[[0-9;]*m", "", capsys.readouterr().out)
+    assert run(app, ["repo", "doctor", "--help"]) == ExitCode.OK
+    text = re.sub(r"\x1b\[[0-9;]*m", "", capsys.readouterr().out)
+    assert "--path" in text
+    assert "--diff" in text
 
 
 def test_an_unknown_command_is_a_usage_error():
@@ -23,4 +28,4 @@ def test_an_unknown_command_is_a_usage_error():
 
 
 def test_a_missing_argument_is_a_usage_error():
-    assert run(app, ["apply", "--scope"]) == ExitCode.USAGE
+    assert run(app, ["repo", "apply", "--path"]) == ExitCode.USAGE

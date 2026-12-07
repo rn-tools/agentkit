@@ -38,7 +38,7 @@ def repo(tmp_path):
 
 
 def apply_args(repo):
-    return ["apply", "--scope", "repo", "--repo", str(repo)]
+    return ["repo", "apply", "--path", str(repo)]
 
 
 def test_s2_2_3_absent_gitignore_is_created_with_the_block(home, repo):

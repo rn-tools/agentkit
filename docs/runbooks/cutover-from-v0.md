@@ -1,5 +1,7 @@
 # Cut over from agentkit v0
 
+This runbook applies to agentkit before E7; `migrate-v0` was removed in E7.
+
 Use this procedure to move this machine to v1. Start a dedicated subshell with
 `bash` in the repository checkout and run every block in it, so an `exit` in a
 block leaves only the subshell and not your interactive shell. Steps that need
@@ -73,7 +75,7 @@ single project directory and requires its version alongside the archive.
 ```bash
 env -u VIRTUAL_ENV task build
 version=$(env -u VIRTUAL_ENV task version)
-.venv/bin/agentkit install --version "$version" --archive "dist/agentkit-${version}.tar.gz"
+.venv/bin/agentkit self install --version "$version" --archive "dist/agentkit-${version}.tar.gz"
 export PATH="$HOME/.rn-forge/bin:$PATH"
 command -v agentkit
 ~/.rn-forge/bin/agentkit --version
@@ -95,7 +97,7 @@ backup=$(cat ~/.rn-forge/backup/cutover-v0-current)
 agentkit migrate-v0
 cmp "$backup/.rn-forge/share/agentkit/state.json" ~/.rn-forge/share/agentkit/state.v0.json
 agentkit migrate-v0
-agentkit doctor
+agentkit self doctor
 ```
 
 The second run prints `nothing to migrate`. The `agentkit.v0-state` finding
@@ -267,7 +269,7 @@ test ! -e ~/.rn-forge/agentkit-v0
 ## Done when
 
 ```bash
-agentkit doctor
+agentkit self doctor
 agentkit apply
 ```
 

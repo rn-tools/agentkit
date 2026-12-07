@@ -4,7 +4,7 @@
 | -- | -- |
 | **State** | Closed |
 | **Start Date** | 2026-11-22 |
-| **Closed Date** | 2026-11-23 |
+| **Closed Date** | 2026-12-05 |
 
 <!-- BEGIN derived features -->
 
@@ -12,6 +12,7 @@
 | -- | -- | -- | -- |
 | [F5.1 — agentkit writes and checks only its blocks](F5.1-blocks-only.md) | Closed | release-2 | 2 Closed |
 | [F5.2 — `agentkit review`](F5.2-review-command.md) | Closed | release-2 | 2 Closed |
+| [F5.3 — `CLAUDE.md` block survives the repository's Markdown formatter](F5.3-claude-block-formatter-stable.md) | Closed | release-3 | 1 Closed |
 
 <!-- END derived features -->
 

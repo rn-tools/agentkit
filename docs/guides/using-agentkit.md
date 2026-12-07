@@ -1,0 +1,74 @@
+# Using agentkit
+
+agentkit writes and keeps the Claude Code and Codex configuration for the
+machine and for each repository. First install is in the
+[cutover runbook](../runbooks/cutover-from-v0.md#3-install); this page covers
+what you run afterwards.
+
+## Keep agentkit current
+
+```bash
+agentkit self status     # the running version and what is installed
+agentkit self upgrade    # the latest release, or the recorded ref's current commit
+agentkit self cleanup -y # remove every installed version except the active one
+agentkit self doctor     # check the install and the share dir
+agentkit doctor          # self, global and, in a repository, repo
+```
+
+`self doctor` checks the install only: the version, the share dir and leftover
+v0 state. Machine findings (a missing `jq`, `gitleaks` or agent) are in
+`agentkit global doctor`. `agentkit doctor` runs `self`, `global` and, when you
+are inside a git repository, `repo`, with a heading per section, and exits
+non-zero if any section has an error. `--diff` and `--agent` pass through to the
+global and repo sections.
+
+## Home configuration
+
+`agentkit global` acts on `~/.claude`, `~/.codex` and the share dir.
+
+```bash
+agentkit global doctor          # findings by severity; writes nothing
+agentkit global doctor --diff   # plus the diff of every drifted or out-of-date file
+agentkit global apply --dry-run       # what apply would do, without writing
+agentkit global apply                 # write the changes, transactionally
+agentkit global apply --force <path>  # take back a drifted file you want agentkit to own
+```
+
+`global doctor` exits non-zero only when it reports an error: drift, malformed
+markers, a missing `jq`, an invalid overlay. Warnings (a file `apply` would
+change) and info rows (suggestions) never change the exit code. `apply` refuses
+while a file has drifted; pass `--force <path>` (repeatable) to have agentkit
+overwrite it. After an `apply` that wrote something, agentkit prints how many
+suggestions its review has for your instruction files and points at `doctor`; it
+never edits outside its markers.
+
+## A repository
+
+Run these in the repository, or pass `--path <path>`.
+
+```bash
+agentkit repo doctor                   # the drift check, and suggestions for its instruction files
+agentkit repo doctor --diff            # plus the diffs
+agentkit repo apply                     # write the changes
+agentkit repo apply --path ~/code/app   # a repository you are not in
+```
+
+`agentkit repo doctor` is the drift check. It never writes.
+
+## Drift
+
+A hand edit or a blank line between agentkit's markers is drift: agentkit owns
+every byte between them, and `doctor` reports it as an error with
+`apply --force <path>` as the way back. Keep your own lines outside the markers.
+You may move a block anywhere in the file; the next `apply` updates it where it
+stands.
+
+## Options
+
+- `--agent claude|codex`: limit to one agent (`apply`, `doctor`); repeatable.
+  Default all.
+- `--json`: machine-readable output. It is global, so it goes before the
+  subcommand: `agentkit --json repo doctor`.
+
+To take back what agentkit recorded, run `agentkit global remove` or
+`agentkit repo remove`.

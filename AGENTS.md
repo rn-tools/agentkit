@@ -5,26 +5,30 @@ are in [README.md](README.md). This file holds what an agent needs beyond that.
 
 ## Rules
 
-- Replace this line with a rule every agent must follow in this repository.
+- A commit message is the story id and nothing else: `S7.2.1`. A fix is the id
+  plus one or two words; a brief is `S7.2.1 brief`. Detail goes in the story.
+- Messages the user sees name the current verbs, `agentkit global <verb>` and
+  `agentkit repo <verb>`.
 
 ## Guardrails
 
-- Replace this line with something an agent must not do without asking.
+- Never run `agentkit global apply` or `agentkit repo apply` from this
+  checkout's `.venv` against the real `~/.claude`, `~/.codex` or share dir.
+  Tests use a temporary `HOME` or `--path`.
+- Ask before changing `src/rn_forge/agentkit/assets/` or `defaults/`. They ship
+  to every machine and report as out of date in every install's `doctor`, so
+  the story must say so.
 
 ## Do and don't
 
-- Do: replace this line.
-- Don't: replace this line.
-
-## Examples
-
-Replace this section with one worked example of a change made the way this
-repository wants it.
+- Do: change a guard adapter in `assets/hooks/claude` and `assets/hooks/codex`
+  together. Logic both share lives in `assets/hooks/_common`.
 
 ## Story workflow
 
-Replace this section with how a story is picked up, built, checked and handed
-back in this repository.
+A story's spec is in `docs/specs/epics/<epic>/F*.md`. Its brief is committed as
+`<id> brief`, the story is built in a worktree, and the merge that closes it
+flips the story to `Closed` and deletes the brief in one commit, `<id>`.
 
 <!-- BEGIN rn-forge kiln -->
 
