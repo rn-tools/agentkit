@@ -1,10 +1,10 @@
 """Detect a v0 installation and its state file."""
 
-import json
 import re
 from pathlib import Path
 
 from rn_forge.commons.findings import Finding, Severity
+from rn_forge.commons.fs.documents import JsonUtils
 from rn_forge.tooling.install import ToolHome
 
 
@@ -17,7 +17,7 @@ def is_v0_state(path: Path) -> bool:
     if not path.is_file():
         return False
     try:
-        document = json.loads(path.read_text(encoding="utf-8"))
+        document = JsonUtils.load(path.read_text(encoding="utf-8"))
     except ValueError, FileNotFoundError:
         return False
     return isinstance(document, dict) and "schema_version" not in document

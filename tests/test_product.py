@@ -20,7 +20,9 @@ def test_the_one_artifact_is_the_command_on_path():
 
 
 def test_s4_1_1_missing_jq_is_an_error(tmp_path, monkeypatch):
-    monkeypatch.setattr(findings_module.shutil, "which", lambda name: None)
+    monkeypatch.setattr(
+        findings_module.SubprocessRunner, "which", lambda _self, name: False
+    )
     (finding,) = check_jq(ToolHome("agentkit", tmp_path / "home"))
     assert finding.code == "agentkit.jq-missing"
     assert finding.severity is Severity.ERROR
@@ -28,7 +30,9 @@ def test_s4_1_1_missing_jq_is_an_error(tmp_path, monkeypatch):
 
 
 def test_s4_1_1_jq_present_is_clean(tmp_path, monkeypatch):
-    monkeypatch.setattr(findings_module.shutil, "which", lambda name: "/usr/bin/jq")
+    monkeypatch.setattr(
+        findings_module.SubprocessRunner, "which", lambda _self, name: True
+    )
     assert check_jq(ToolHome("agentkit", tmp_path / "home")) == []
 
 

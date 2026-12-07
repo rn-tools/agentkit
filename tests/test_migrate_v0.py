@@ -40,9 +40,9 @@ def home(tmp_path, monkeypatch):
 def which(monkeypatch):
     missing: set[str] = set()
     monkeypatch.setattr(
-        findings_module.shutil,
+        findings_module.SubprocessRunner,
         "which",
-        lambda name: None if name in missing else f"/usr/bin/{name}",
+        lambda _self, name: name not in missing,
     )
     return missing
 

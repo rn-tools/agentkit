@@ -49,12 +49,12 @@ def repo(tmp_path):
 
 @pytest.fixture
 def which(monkeypatch):
-    """Stub `shutil.which`; the returned set holds the missing programs."""
+    """Stub `SubprocessRunner.which`; the returned set holds the missing programs."""
     missing: set[str] = set()
     monkeypatch.setattr(
-        findings_module.shutil,
+        findings_module.SubprocessRunner,
         "which",
-        lambda name: None if name in missing else f"/usr/bin/{name}",
+        lambda _self, name: name not in missing,
     )
     return missing
 

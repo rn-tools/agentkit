@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import shutil
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
+from rn_forge.commons.fs.paths import PathUtils
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import (
     BLOCKING_ACTIONS,
@@ -96,7 +96,7 @@ def run_apply(
         dry_run=dry_run,
     )
     if not dry_run:
-        shutil.rmtree(target.staging_dir, ignore_errors=True)
+        PathUtils.delete(target.staging_dir)
     return result
 
 
@@ -114,7 +114,7 @@ def run_remove(target: Target) -> tuple[ApplyResult, list[Change]]:
         backup_dir=target.backup_dir,
         entries=entries,
     )
-    shutil.rmtree(target.staging_dir, ignore_errors=True)
+    PathUtils.delete(target.staging_dir)
     return result, left
 
 

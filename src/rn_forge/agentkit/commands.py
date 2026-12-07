@@ -8,13 +8,13 @@ error-to-exit-code mapping — is built from the `[cli]` table in
 
 from __future__ import annotations
 
-import shutil
 from collections.abc import Sequence
 from pathlib import Path
 
 from rn_forge.cli import CliGroup, DryRunOption, YesOption
 from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.findings import Finding, Severity
+from rn_forge.commons.fs.paths import PathUtils
 from rn_forge.commons.generation import WRITE_ACTIONS, Change
 from rn_forge.commons.runtime.console import OutputMode, console
 from rn_forge.tooling.install import doctor as lifecycle_doctor
@@ -138,7 +138,7 @@ def _remove(target: Target, yes: bool) -> None:
             default=False,
         )
     ):
-        shutil.rmtree(target.work_dir)
+        PathUtils.delete(target.work_dir)
 
 
 @global_app.command("apply")

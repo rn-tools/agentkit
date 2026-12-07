@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Iterable, Mapping, Sequence
 from importlib.resources import files
 from pathlib import Path
 from typing import cast
 
 from rn_forge.commons.exceptions import AppException
+from rn_forge.commons.fs.documents import JsonUtils
 from rn_forge.commons.generation import Artifact, ArtifactKind
 from rn_forge.commons.lang.collections import DictUtils, MergeResult
 from rn_forge.commons.text.templates import TemplateEngine
@@ -70,7 +70,7 @@ def _emit(
     if spec.kind is ArtifactKind.KEYS:
         config = cast("Mapping[str, object]", context["config"])
         document: Mapping[str, object] = (
-            json.loads(_render_source(spec, context)) if spec.source else {}
+            JsonUtils.load(_render_source(spec, context)) if spec.source else {}
         )
         values: dict[str, object] = {}
         for path in spec.keys:

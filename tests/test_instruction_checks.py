@@ -19,7 +19,7 @@ def home(tmp_path, monkeypatch):
     monkeypatch.setenv("RNF_HOME", str(home / ".rn-forge"))
     monkeypatch.setattr(adapters, "render", lambda target, agents, sources: [])
     monkeypatch.setattr(
-        findings_module.shutil, "which", lambda name: f"/usr/bin/{name}"
+        findings_module.SubprocessRunner, "which", lambda _self, name: True
     )
     return home
 
