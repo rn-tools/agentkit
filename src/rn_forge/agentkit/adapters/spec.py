@@ -37,6 +37,8 @@ class ArtifactSpec:
         executable: Make the file mode 0755 after apply; managed files only.
         skill: The skill name, if this artifact installs a skill; the overlay's
             ``skills.disabled`` can then turn it off.
+        subagent: The subagent name, if this artifact installs a Claude
+            subagent; the overlay's ``agents.disabled`` can then turn it off.
         base: What *path* is relative to.
         keys: Dotted key paths the artifact owns, for ``ArtifactKind.KEYS``
             only. Values come from the rendered source document when present at
@@ -54,6 +56,7 @@ class ArtifactSpec:
     block: ManagedBlock | None = None
     executable: bool = False
     skill: str | None = None
+    subagent: str | None = None
     base: Base = Base.ROOT
     keys: tuple[str, ...] = ()
 

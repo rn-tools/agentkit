@@ -87,13 +87,36 @@ def _emit(
     return Artifact(_destination(target, spec), spec.kind, content, block=spec.block)
 
 
+def _disabled(agent: Agent, sources: MergeResult, table: str, noun: str) -> list[str]:
+    """Return the names in ``<agent>.<table>.disabled``, which must be a string list.
+
+    Raises:
+        SourceError: The value is not a list of strings.
+    """
+    disabled: object = (
+        sources.config.get(agent.value, {}).get(table, {}).get("disabled", [])
+    )
+    if not isinstance(disabled, list) or not all(
+        isinstance(item, str) for item in cast("list[object]", disabled)
+    ):
+        raise SourceError(
+            "[{}] {}.disabled: expected a list of {} names, got {!r}",
+            agent.value,
+            table,
+            noun,
+            disabled,
+        )
+    return cast("list[str]", disabled)
+
+
 def render(
     target: Target, agents: Sequence[Agent], sources: MergeResult
 ) -> list[Artifact]:
     """Render the artifacts the adapters of *agents* declare for the target scope.
 
     Raises:
-        SourceError: An agent's ``skills.disabled`` is not a list of strings.
+        SourceError: An agent's ``skills.disabled`` or ``agents.disabled`` is
+            not a list of strings.
     """
     artifacts: list[Artifact] = []
     for agent in agents:
@@ -103,21 +126,13 @@ def render(
             "scope": target.scope.value,
             "config": sources.config.get(agent.value, {}),
         }
-        disabled: object = (
-            sources.config.get(agent.value, {}).get("skills", {}).get("disabled", [])
-        )
-        if not isinstance(disabled, list) or not all(
-            isinstance(item, str) for item in cast("list[object]", disabled)
-        ):
-            raise SourceError(
-                "[{}] skills.disabled: expected a list of skill names, got {!r}",
-                agent.value,
-                disabled,
-            )
+        skills_off = _disabled(agent, sources, "skills", "skill")
+        agents_off = _disabled(agent, sources, "agents", "agent")
         artifacts.extend(
             artifact
             for spec in _specs(target.scope, [agent])
-            if spec.skill not in cast("list[str]", disabled)
+            if spec.skill not in skills_off
+            if spec.subagent not in agents_off
             if (artifact := _emit(target, spec, context)) is not None
         )
     if agents:
