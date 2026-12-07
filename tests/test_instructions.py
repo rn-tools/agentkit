@@ -108,3 +108,16 @@ def test_s2_1_1_block_edit_is_drift_body_edit_is_not(home, capsys):
     text = captured.out + captured.err
     assert ".claude/CLAUDE.md" in text
     assert "drift" in text
+
+
+def test_s8_2_1_rules_bullet_is_rendered(home):
+    bullet = (
+        "- To write or elaborate epics, features, stories or briefs, use the `spec`\n"
+        "  skill.\n"
+    )
+    assert bullet in (ASSETS_DIR / "rules.md").read_text()
+    files = rendered(home)
+    for path in (".claude/CLAUDE.md", ".codex/AGENTS.md"):
+        text = files[path]
+        assert text.count(bullet) == 1
+        assert text.index(bullet) < text.index("To implement stories")

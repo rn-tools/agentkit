@@ -7,6 +7,8 @@
 - If you are weighing a choice, give a recommendation, not an exhaustive survey.
 - For large tasks with independent parts, split the work across sub-agents and
   keep going while they run; intervene only if one goes off track.
+- To write or elaborate epics, features, stories or briefs, use the `spec`
+  skill.
 - To implement stories that have briefs, use the `dev-team-orchestration`
   skill: an implementer the user chooses (Codex, Sonnet or another model)
   builds each story in its own worktree; you review, close and merge.

@@ -64,3 +64,36 @@ def test_s3_2_1_disabled_must_be_a_list(home, capsys):
     assert run(app, ["global", "apply"]) == 1
     captured = capsys.readouterr()
     assert "skills.disabled" in captured.out + captured.err
+
+
+def test_s8_2_1_spec_copies_match_snapshot(home):
+    assert run(app, ["global", "apply"]) == 0
+    expected = (SNAP / "spec" / "SKILL.md").read_bytes()
+    for agent in (".claude", ".codex"):
+        installed = home / agent / "skills/spec/SKILL.md"
+        assert installed.read_bytes() == expected
+
+
+def test_s8_2_1_spec_front_matter(home):
+    assert run(app, ["global", "apply"]) == 0
+    text = (home / ".claude/skills/spec/SKILL.md").read_text()
+    front = text.split("---\n")[1]
+    keys = [line.split(":", 1)[0] for line in front.splitlines() if line]
+    assert sorted(keys) == ["description", "name"]
+    assert "name: spec" in front.splitlines()
+    assert "allowed-tools" not in text
+
+
+def test_s8_2_1_disabled_spec_is_removed_on_apply(home):
+    assert run(app, ["global", "apply"]) == 0
+    assert (home / ".claude/skills/spec/SKILL.md").exists()
+    assert (home / ".codex/skills/spec/SKILL.md").exists()
+    overlay(home, '[codex]\nskills.disabled = ["spec"]\n')
+    assert run(app, ["global", "apply"]) == 0
+    assert not (home / ".codex/skills/spec/SKILL.md").exists()
+    assert (home / ".claude/skills/spec/SKILL.md").exists()
+    assert (home / ".codex/skills/dev-team-orchestration/SKILL.md").exists()
+    state = StateStore(
+        home / ".rn-forge/share/agentkit/state.json", entry_type=StateEntry
+    ).load()
+    assert ".codex/skills/spec/SKILL.md" not in state
