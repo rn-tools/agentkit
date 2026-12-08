@@ -20,7 +20,7 @@ from rn_forge.commons.runtime.console import OutputMode, console
 from rn_forge.tooling.install import doctor as lifecycle_doctor
 from rn_forge.tooling.install import rnf_home
 
-from rn_forge.agentkit import doctor, operations
+from rn_forge.agentkit import capture, doctor, operations
 from rn_forge.agentkit import review as reviewing
 from rn_forge.agentkit.doctor import finding_row, finding_text
 from rn_forge.agentkit.product import PRODUCT
@@ -141,6 +141,18 @@ def _remove(target: Target, yes: bool) -> None:
         PathUtils.delete(target.work_dir)
 
 
+def _capture(target: Target, agent: list[Agent] | None, dry_run: bool) -> None:
+    rows = capture.run_capture(target, _agents(agent), dry_run=dry_run)
+    if console.mode is OutputMode.JSON:
+        console.emit([row.data for row in rows])
+    else:
+        for row in rows:
+            console.print("{}", row.text, markup=False)
+    missed = sum(not row.capturable for row in rows)
+    if missed:
+        raise AppException("{} item(s) not capturable", missed)
+
+
 @global_app.command("apply")
 def global_apply(
     agent: list[Agent] | None = None,
@@ -155,6 +167,14 @@ def global_apply(
 def global_remove(yes: YesOption = False) -> None:
     """Take back everything agentkit recorded in the scope."""
     _remove(_global_target(), yes)
+
+
+@global_app.command("capture")
+def global_capture(
+    agent: list[Agent] | None = None, dry_run: DryRunOption = False
+) -> None:
+    """Keep hand edits to owned settings and deleted skills as overlay entries."""
+    _capture(_global_target(), agent, dry_run)
 
 
 @repo_app.command("apply")

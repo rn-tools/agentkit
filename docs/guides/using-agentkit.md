@@ -42,6 +42,27 @@ overwrite it. After an `apply` that wrote something, agentkit prints how many
 suggestions its review has for your instruction files and points at `doctor`; it
 never edits outside its markers.
 
+`agentkit global capture` keeps two kinds of hand edit instead of overwriting
+them. A changed value of a settings key agentkit owns, such as `effortLevel` in
+`~/.claude/settings.json`, becomes an entry in your overlay; a skill or subagent
+you deleted is added to that agent's `skills.disabled` or `agents.disabled`.
+Capture then records agentkit's state for what it took, so `global doctor`
+reports nothing for it and a plain `global apply` leaves the file as it is.
+
+```bash
+agentkit global capture --dry-run   # the rows it would write, nothing written
+agentkit global capture             # write the overlay and the state
+```
+
+Each row is `captured claude.effortLevel`, `disabled claude skill deliver` or
+`not capturable <path> (<action>)`. Capture never writes under `~/.claude` or
+`~/.codex`, and it rewrites your overlay without its comments. A list value such
+as `permissions.deny` is captured whole, so later additions to the packaged list
+no longer reach it. Claude's `hooks`, instruction blocks, managed files and
+conflicts cannot be expressed in an overlay: capture lists them as not
+capturable, captures nothing from that settings file, and exits 1; `doctor`
+shows the way back, `apply --force <path>`.
+
 ## A repository
 
 Run these in the repository, or pass `--path <path>`.
@@ -65,8 +86,8 @@ stands.
 
 ## Options
 
-- `--agent claude|codex`: limit to one agent (`apply`, `doctor`); repeatable.
-  Default all.
+- `--agent claude|codex`: limit to one agent (`apply`, `capture`, `doctor`);
+  repeatable. Default all.
 - `--json`: machine-readable output. It is global, so it goes before the
   subcommand: `agentkit --json repo doctor`.
 
