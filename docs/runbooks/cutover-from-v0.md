@@ -140,9 +140,9 @@ conflicts=(
   .rn-forge/share/agentkit/codex/hooks/pre-write-protect.sh
   .rn-forge/share/agentkit/codex/hooks/user-prompt-secret-guard.sh
   .claude/output-styles/concise.md
-  .claude/skills/dev-team-orchestration/SKILL.md
+  .claude/skills/deliver/SKILL.md
   .claude/skills/sonar-cleanup/SKILL.md
-  .codex/skills/dev-team-orchestration/SKILL.md
+  .codex/skills/deliver/SKILL.md
   .codex/skills/sonar-cleanup/SKILL.md
 )
 force=()

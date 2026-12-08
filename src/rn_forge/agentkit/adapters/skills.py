@@ -6,7 +6,7 @@ from rn_forge.commons.generation import ArtifactKind
 
 from rn_forge.agentkit.adapters.spec import ArtifactSpec
 
-SKILLS = ("dev-team-orchestration", "sonar-cleanup", "spec")
+SKILLS = ("deliver", "sonar-cleanup", "spec")
 
 CLAUDE: tuple[ArtifactSpec, ...] = tuple(
     ArtifactSpec(

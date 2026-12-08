@@ -2,13 +2,14 @@ from pathlib import Path
 
 import pytest
 from rn_forge.cli import run
+from rn_forge.commons.fs.hashing import ContentHash
 from rn_forge.commons.fs.state import StateStore
-from rn_forge.commons.generation import StateEntry
+from rn_forge.commons.generation import ArtifactKind, StateEntry
 
 from rn_forge.agentkit.main import app
 
 SNAP = Path(__file__).parent / "snapshots" / "skills"
-NAMES = ("dev-team-orchestration", "sonar-cleanup")
+NAMES = ("deliver", "sonar-cleanup")
 
 
 @pytest.fixture
@@ -51,7 +52,7 @@ def test_s3_2_1_disabled_skill_is_removed_on_apply(home):
     overlay(home, '[codex]\nskills.disabled = ["sonar-cleanup"]\n')
     assert run(app, ["global", "apply"]) == 0
     assert not (home / ".codex/skills/sonar-cleanup/SKILL.md").exists()
-    assert (home / ".codex/skills/dev-team-orchestration/SKILL.md").exists()
+    assert (home / ".codex/skills/deliver/SKILL.md").exists()
     assert (home / ".claude/skills/sonar-cleanup/SKILL.md").exists()
     state = StateStore(
         home / ".rn-forge/share/agentkit/state.json", entry_type=StateEntry
@@ -92,8 +93,47 @@ def test_s8_2_1_disabled_spec_is_removed_on_apply(home):
     assert run(app, ["global", "apply"]) == 0
     assert not (home / ".codex/skills/spec/SKILL.md").exists()
     assert (home / ".claude/skills/spec/SKILL.md").exists()
-    assert (home / ".codex/skills/dev-team-orchestration/SKILL.md").exists()
+    assert (home / ".codex/skills/deliver/SKILL.md").exists()
     state = StateStore(
         home / ".rn-forge/share/agentkit/state.json", entry_type=StateEntry
     ).load()
     assert ".codex/skills/spec/SKILL.md" not in state
+
+
+def test_s8_3_1_deliver_copies_match_snapshot(home):
+    assert run(app, ["global", "apply"]) == 0
+    snap = SNAP / "deliver" / "SKILL.md"
+    text = snap.read_text()
+    assert "name: deliver" in text.split("---\n")[1].splitlines()
+    for agent in (".claude", ".codex"):
+        assert (home / agent / "skills/deliver/SKILL.md").read_text() == text
+
+
+def test_s8_3_1_apply_removes_the_old_skill(home):
+    assert run(app, ["global", "apply"]) == 0
+    store = StateStore(
+        home / ".rn-forge/share/agentkit/state.json", entry_type=StateEntry
+    )
+    rels = []
+    for agent in (".claude", ".codex"):
+        rel = f"{agent}/skills/dev-team-orchestration/SKILL.md"
+        path = home / rel
+        path.parent.mkdir(parents=True)
+        path.write_text("old\n")
+        store.record_many(
+            {
+                rel: StateEntry(
+                    path=rel,
+                    kind=ArtifactKind.MANAGED,
+                    content_hash=ContentHash.of("old\n"),
+                )
+            }
+        )
+        rels.append(rel)
+    assert run(app, ["global", "apply"]) == 0
+    state = store.load()
+    text = (SNAP / "deliver" / "SKILL.md").read_text()
+    for agent, rel in zip((".claude", ".codex"), rels, strict=True):
+        assert not (home / rel).exists()
+        assert rel not in state
+        assert (home / agent / "skills/deliver/SKILL.md").read_text() == text

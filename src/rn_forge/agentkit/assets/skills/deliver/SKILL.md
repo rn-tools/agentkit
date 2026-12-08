@@ -1,9 +1,9 @@
 ---
-name: dev-team-orchestration
+name: deliver
 description: Orchestrate implementation of briefed stories by a chosen implementer (Codex, a Sonnet subagent, or another model's CLI), each in its own git worktree, with Claude as reviewer who code-reviews, closes and merges one story at a time. Use when the user asks to implement a set of stories or a wave of an epic through other agents, hand stories to Codex/Sonnet, or "orchestrate the implementation".
 ---
 
-# Dev team orchestration
+# Deliver
 
 Claude is the lead: it schedules stories, starts implementers, reviews their
 diffs, closes each story and merges it. Implementers write the code and run the

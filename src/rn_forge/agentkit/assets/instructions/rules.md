@@ -9,9 +9,9 @@
   keep going while they run; intervene only if one goes off track.
 - To write or elaborate epics, features, stories or briefs, use the `spec`
   skill.
-- To implement stories that have briefs, use the `dev-team-orchestration`
-  skill: an implementer the user chooses (Codex, Sonnet or another model)
-  builds each story in its own worktree; you review, close and merge.
+- To implement stories that have briefs, use the `deliver` skill: an implementer
+  the user chooses (Codex, Sonnet or another model) builds each story in its own
+  worktree; you review, close and merge.
 
 ## Model routing and token economy
 

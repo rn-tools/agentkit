@@ -25,7 +25,7 @@ and the `developer` and `po` subagents.
 | [F6.1 — `agentkit capture`](../../specs/epics/E6-capture/F6.1-capture-command.md) | E6 | New |
 | [F8.1 — Packaged subagents](../../specs/epics/E8-spec-and-delivery/F8.1-subagents.md) | E8 | Closed |
 | [F8.2 — `spec` skill](../../specs/epics/E8-spec-and-delivery/F8.2-spec-skill.md) | E8 | Closed |
-| [F8.3 — `deliver` skill](../../specs/epics/E8-spec-and-delivery/F8.3-deliver-skill.md) | E8 | New |
+| [F8.3 — `deliver` skill](../../specs/epics/E8-spec-and-delivery/F8.3-deliver-skill.md) | E8 | Active |
 
 <!-- END derived scope -->
 

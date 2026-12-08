@@ -121,3 +121,15 @@ def test_s8_2_1_rules_bullet_is_rendered(home):
         text = files[path]
         assert text.count(bullet) == 1
         assert text.index(bullet) < text.index("To implement stories")
+
+
+def test_s8_3_1_rules_name_deliver(home):
+    out = rendered(home)
+    for text in (
+        (ASSETS_DIR / "rules.md").read_text(),
+        out[".claude/CLAUDE.md"],
+        out[".codex/AGENTS.md"],
+    ):
+        flat = " ".join(text.split())
+        assert "use the `deliver` skill:" in flat
+        assert "dev-team-orchestration" not in flat
