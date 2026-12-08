@@ -2,13 +2,14 @@
 
 |  |  |
 | -- | -- |
-| **State** | New |
+| **State** | Active |
+| **Start Date** | 2026-12-08 |
 
 <!-- BEGIN derived features -->
 
 | Feature | State | Iteration | Stories |
 | -- | -- | -- | -- |
-| [F6.1 — `agentkit capture`](F6.1-capture-command.md) | New | release-4 | 2 New |
+| [F6.1 — `agentkit capture`](F6.1-capture-command.md) | Active | release-4 | 1 New · 1 Closed |
 
 <!-- END derived features -->
 
