@@ -137,3 +137,38 @@ def test_s8_3_1_apply_removes_the_old_skill(home):
         assert not (home / rel).exists()
         assert rel not in state
         assert (home / agent / "skills/deliver/SKILL.md").read_text() == text
+
+
+def _deliver_parts() -> tuple[str, str]:
+    text = (SNAP / "deliver" / "SKILL.md").read_text()
+    _, front, body = text.split("---\n", 2)
+    return front, " ".join(body.split())
+
+
+def test_s8_3_2_front_matter():
+    front, _ = _deliver_parts()
+    keys = [line.split(":", 1)[0] for line in front.splitlines() if line]
+    assert sorted(keys) == ["description", "name"]
+    assert "name: deliver" in front.splitlines()
+    assert "orchestrate the implementation" in front
+    assert "hand stories to Codex/Sonnet" in front
+    assert "release" in front.lower()
+
+
+def test_s8_3_2_body_names_release_mode_terms():
+    _, flat = _deliver_parts()
+    terms = [
+        "`developer`",
+        "`po`",
+        "`spec`",
+        ".plan.md",
+        ".run-log.md",
+        "wip/",
+        "resume",
+    ]
+    assert [t for t in terms if t not in flat] == []
+
+
+def test_s8_3_2_restated_brief_rules_are_gone():
+    _, flat = _deliver_parts()
+    assert "Goal, Settled, Current behaviour" not in flat
