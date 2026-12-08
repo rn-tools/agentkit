@@ -9,6 +9,9 @@ in a native file and writes those edits to the user overlay, so the next
 `agentkit global|repo apply` keeps them instead of refusing on drift or
 overwriting them, and `agentkit global|repo doctor` reports them unchanged.
 
+On a terminal, `apply` asks before overwriting a file changed by hand, and
+`--force-all` approves every such change.
+
 It also ships the spec and delivery workflow: the `spec` and `deliver` skills,
 and the `developer` and `po` subagents.
 
@@ -23,6 +26,7 @@ and the `developer` and `po` subagents.
 | Feature | Epic | State |
 | -- | -- | -- |
 | [F6.1 — `agentkit capture`](../../specs/epics/E6-capture/F6.1-capture-command.md) | E6 | New |
+| [F7.5 — `apply` asks what to overwrite](../../specs/epics/E7-command-surface/F7.5-apply-asks-what-to-overwrite.md) | E7 | New |
 | [F8.1 — Packaged subagents](../../specs/epics/E8-spec-and-delivery/F8.1-subagents.md) | E8 | Closed |
 | [F8.2 — `spec` skill](../../specs/epics/E8-spec-and-delivery/F8.2-spec-skill.md) | E8 | Closed |
 | [F8.3 — `deliver` skill](../../specs/epics/E8-spec-and-delivery/F8.3-deliver-skill.md) | E8 | Active |
