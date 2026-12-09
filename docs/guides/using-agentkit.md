@@ -1,9 +1,9 @@
 # Using agentkit
 
 agentkit writes and keeps the Claude Code and Codex configuration for the
-machine and for each repository. First install is in the
-[cutover runbook](../runbooks/cutover-from-v0.md#3-install); this page covers
-what you run afterwards.
+machine and for each repository. First install is in the README's
+[Install section](https://github.com/rn-tools/agentkit#install); this page
+covers what you run afterwards.
 
 ## Keep agentkit current
 
