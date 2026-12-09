@@ -15,3 +15,4 @@ epic or feature and deletes both; a dropped idea's row and page are deleted too.
 | Codex allow rules | managing `~/.codex/rules/default.rules` prefix rules alongside Claude allow lists | agentkit v0 review, 2026-11-14 |
 | More packaged skills | `python-simplify` and `gh-fix` from the old pack, which the owner removed from the machine | agentkit v0 review, 2026-11-14 |
 | `agentkit upgrade <agent>` | upgrading the agents agentkit configures (Codex, Claude Code), with an explicit target or `--all`, beside `agentkit self upgrade` | owner, 2026-12-03 |
+| PyPI distribution | publish as `rn-tools-agentkit` under the `rohitnarayanan` PyPI account, for `uvx rn-tools-agentkit self install` and discovery. `self upgrade` reads GitHub Releases, so PyPI is either a second channel that must stay in step or needs a PyPI release source in rn-forge-tooling. Worth it once agentkit has users beyond the owner's machines | owner, 2026-12-09 |
