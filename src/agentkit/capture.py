@@ -12,10 +12,10 @@ from rn_forge.commons.generation import Action, ArtifactKind, Change, StateEntry
 from rn_forge.commons.generation.artifacts import disk_key_values
 from rn_forge.commons.lang.collections import DictUtils, MergeResult
 
-from rn_forge.agentkit import adapters, operations
-from rn_forge.agentkit.adapters.spec import ArtifactSpec
-from rn_forge.agentkit.sources import Scope, load_overlay, load_sources
-from rn_forge.agentkit.targets import Agent, Target
+from agentkit import adapters, operations
+from agentkit.adapters.spec import ArtifactSpec
+from agentkit.sources import Scope, load_overlay, load_sources
+from agentkit.targets import Agent, Target
 
 __all__ = ["Row", "run_capture"]
 

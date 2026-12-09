@@ -20,12 +20,12 @@ from rn_forge.commons.runtime.console import OutputMode, console
 from rn_forge.tooling.install import doctor as lifecycle_doctor
 from rn_forge.tooling.install import rnf_home
 
-from rn_forge.agentkit import capture, doctor, operations
-from rn_forge.agentkit import review as reviewing
-from rn_forge.agentkit.doctor import finding_row, finding_text
-from rn_forge.agentkit.product import PRODUCT
-from rn_forge.agentkit.sources import SCOPE_WORDS, Scope
-from rn_forge.agentkit.targets import Agent, Target, resolve_target
+from agentkit import capture, doctor, operations
+from agentkit import review as reviewing
+from agentkit.doctor import finding_row, finding_text
+from agentkit.product import PRODUCT
+from agentkit.sources import SCOPE_WORDS, Scope
+from agentkit.targets import Agent, Target, resolve_target
 
 global_app = CliGroup(
     help="Act on the home configuration: ~/.claude, ~/.codex and the share dir.",

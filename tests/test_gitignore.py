@@ -5,7 +5,7 @@ import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
 
-from rn_forge.agentkit.main import app
+from agentkit.main import app
 
 BLOCK = (
     "# BEGIN rn-forge agentkit\n"

@@ -90,7 +90,7 @@
     },
     ".importlinter#rn-forge kiln": {
       "begin_marker": "# BEGIN rn-forge kiln",
-      "content_hash": "bad47f8b2e4ea8fbd454f4eaac93243146e0497807667eb2faefadd9be70d9a0",
+      "content_hash": "14b74ac24519b0e979c27782cd488c199958728a95b067b88546b111713e766f",
       "end_marker": "# END rn-forge kiln",
       "key_paths": null,
       "kind": "block",
@@ -384,13 +384,13 @@
       "kind": "managed",
       "path": "sonar-project.properties"
     },
-    "src/rn_forge/agentkit/cli.toml": {
+    "src/agentkit/cli.toml": {
       "begin_marker": null,
-      "content_hash": "3225ff4eacf424cc8deb6039cfb7f98588b27321954ff450d05cb2a67a1ecb2d",
+      "content_hash": "4390a347bc563ccc4df28c42057cf67b6d5628f10e88e2f0d653b9f1575c6366",
       "end_marker": null,
       "key_paths": null,
       "kind": "managed",
-      "path": "src/rn_forge/agentkit/cli.toml"
+      "path": "src/agentkit/cli.toml"
     },
     "tasks/ci.yml": {
       "begin_marker": null,
@@ -418,7 +418,7 @@
     },
     "tasks/python.yml": {
       "begin_marker": null,
-      "content_hash": "0599a40f0fb195f84d41d365577b2356055fb4d4829f6af2891c28cc6adf6b2d",
+      "content_hash": "f960d13d1e25b73e5f5f7043cc6858086d1da8781506cefb11f603e29eba93ba",
       "end_marker": null,
       "key_paths": null,
       "kind": "managed",
@@ -450,7 +450,7 @@
     }
   },
   "metadata": {
-    "config_hash": "619cc6bd9d41f981af4f3466f64eda2c556a8ab207b722040fd493d0e0c645e8",
+    "config_hash": "9936fd35c23b4669f33c7b5b1df0106af4f8329d15631b7c5e0ae69056aaf4ff",
     "config_provenance": {
       "archetype.python-tool.module": {
         "layer": "flags",
@@ -501,15 +501,15 @@
         "value": [
           {
             "name": "doctor",
-            "target": "rn_forge.agentkit.commands:doctor_all"
+            "target": "agentkit.commands:doctor_all"
           },
           {
             "name": "global",
-            "target": "rn_forge.agentkit.commands:global_app"
+            "target": "agentkit.commands:global_app"
           },
           {
             "name": "repo",
-            "target": "rn_forge.agentkit.commands:repo_app"
+            "target": "agentkit.commands:repo_app"
           }
         ]
       },
@@ -550,8 +550,8 @@
         "value": "self"
       },
       "lifecycle.product": {
-        "layer": "flags",
-        "value": "rn_forge.agentkit.product:PRODUCT"
+        "layer": "repo",
+        "value": "agentkit.product:PRODUCT"
       },
       "repository.archetype": {
         "layer": "flags",

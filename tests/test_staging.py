@@ -1,9 +1,9 @@
 import pytest
 from rn_forge.commons.exceptions import AppException
 
-from rn_forge.agentkit import operations
-from rn_forge.agentkit.operations import run_apply, run_remove
-from rn_forge.agentkit.targets import Agent, Scope, resolve_target
+from agentkit import operations
+from agentkit.operations import run_apply, run_remove
+from agentkit.targets import Agent, Scope, resolve_target
 
 
 @pytest.fixture

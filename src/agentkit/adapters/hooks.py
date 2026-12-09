@@ -7,7 +7,7 @@ from pathlib import Path
 
 from rn_forge.commons.generation import ArtifactKind
 
-from rn_forge.agentkit.adapters.spec import ArtifactSpec, Base
+from agentkit.adapters.spec import ArtifactSpec, Base
 
 
 def share_prefix() -> str:

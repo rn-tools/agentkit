@@ -3,7 +3,7 @@ from importlib.metadata import version
 
 from rn_forge.cli import ExitCode, run
 
-from rn_forge.agentkit.main import app, main
+from agentkit.main import app, main
 
 
 def test_version_flag_prints_the_package_version(monkeypatch, capsys):

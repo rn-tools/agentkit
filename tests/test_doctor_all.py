@@ -12,11 +12,11 @@ from rn_forge.commons.generation import Artifact, ArtifactKind
 from rn_forge.tooling.install import ToolHome
 from rn_forge.tooling.install import doctor as lifecycle_doctor
 
-from rn_forge.agentkit import adapters, commands
-from rn_forge.agentkit import findings as findings_module
-from rn_forge.agentkit.cutover import check_v0
-from rn_forge.agentkit.main import DECLARATION, app
-from rn_forge.agentkit.product import PRODUCT, check_share_dir
+from agentkit import adapters, commands
+from agentkit import findings as findings_module
+from agentkit.cutover import check_v0
+from agentkit.main import DECLARATION, app
+from agentkit.product import PRODUCT, check_share_dir
 
 ARTIFACTS = [
     Artifact(".agent/one.md", ArtifactKind.MANAGED, "one\n"),

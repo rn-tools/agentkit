@@ -7,9 +7,9 @@ from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import Artifact, ArtifactKind, StateEntry
 
-from rn_forge.agentkit import adapters
-from rn_forge.agentkit import commands as commands_module
-from rn_forge.agentkit.main import app
+from agentkit import adapters
+from agentkit import commands as commands_module
+from agentkit.main import app
 
 ARTIFACTS = [
     Artifact(".agent/one.md", ArtifactKind.MANAGED, "one\n"),

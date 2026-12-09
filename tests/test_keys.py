@@ -6,11 +6,11 @@ from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import ArtifactKind, StateEntry
 
-from rn_forge.agentkit import adapters
-from rn_forge.agentkit.adapters import Adapter, ArtifactSpec
-from rn_forge.agentkit.main import app
-from rn_forge.agentkit.sources import Scope, load_sources
-from rn_forge.agentkit.targets import Agent, resolve_target
+from agentkit import adapters
+from agentkit.adapters import Adapter, ArtifactSpec
+from agentkit.main import app
+from agentkit.sources import Scope, load_sources
+from agentkit.targets import Agent, resolve_target
 
 CLAUDE = ".fake-claude/settings.json"
 CODEX = ".fake-codex/config.toml"
@@ -43,7 +43,7 @@ def home(tmp_path, monkeypatch):
 @pytest.fixture
 def fake(home, monkeypatch):
     monkeypatch.setattr(
-        "rn_forge.agentkit.sources.load_packaged",
+        "agentkit.sources.load_packaged",
         lambda: {"claude": {}, "codex": {}},
     )
     claude = ArtifactSpec(

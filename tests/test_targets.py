@@ -4,8 +4,8 @@ import pytest
 from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.runtime.subprocess import Process
 
-from rn_forge.agentkit.sources import Scope
-from rn_forge.agentkit.targets import resolve_target
+from agentkit.sources import Scope
+from agentkit.targets import resolve_target
 
 
 def test_s1_3_1_repo_scope_uses_the_git_top_level(tmp_path):

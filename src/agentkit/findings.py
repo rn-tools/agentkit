@@ -16,9 +16,9 @@ from rn_forge.commons.generation import StateEntry
 from rn_forge.commons.runtime.commands import SubprocessRunner
 from rn_forge.tooling.install import ToolHome
 
-from rn_forge.agentkit.instruction_checks import instruction_findings
-from rn_forge.agentkit.sources import Scope, SourceError, load_overlay
-from rn_forge.agentkit.targets import Agent, Target
+from agentkit.instruction_checks import instruction_findings
+from agentkit.sources import Scope, SourceError, load_overlay
+from agentkit.targets import Agent, Target
 
 
 def check_jq(home: ToolHome) -> list[Finding]:

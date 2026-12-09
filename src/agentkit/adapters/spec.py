@@ -10,8 +10,8 @@ from pathlib import PurePosixPath
 from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.generation import ArtifactKind
 
-from rn_forge.agentkit.sources import Scope
-from rn_forge.agentkit.targets import Agent
+from agentkit.sources import Scope
+from agentkit.targets import Agent
 
 
 class Base(StrEnum):

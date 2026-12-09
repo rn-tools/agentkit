@@ -19,9 +19,9 @@ from rn_forge.commons.generation import (
     plan,
 )
 
-from rn_forge.agentkit import adapters, repository
-from rn_forge.agentkit.sources import load_sources
-from rn_forge.agentkit.targets import Agent, Target
+from agentkit import adapters, repository
+from agentkit.sources import load_sources
+from agentkit.targets import Agent, Target
 
 
 def _store(target: Target) -> StateStore[StateEntry]:

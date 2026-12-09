@@ -5,10 +5,10 @@ import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
 
-from rn_forge.agentkit import adapters
-from rn_forge.agentkit import findings as findings_module
-from rn_forge.agentkit.adapters.instructions import BLOCK
-from rn_forge.agentkit.main import app
+from agentkit import adapters
+from agentkit import findings as findings_module
+from agentkit.adapters.instructions import BLOCK
+from agentkit.main import app
 
 
 @pytest.fixture

@@ -8,9 +8,9 @@ from dataclasses import dataclass
 from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.fs.blocks import ManagedBlock
 
-from rn_forge.agentkit.adapters.instructions import BLOCK
-from rn_forge.agentkit.sources import SCOPE_WORDS, Scope
-from rn_forge.agentkit.targets import Target
+from agentkit.adapters.instructions import BLOCK
+from agentkit.sources import SCOPE_WORDS, Scope
+from agentkit.targets import Target
 
 PATHS = {
     Scope.MACHINE: (".claude/CLAUDE.md", ".codex/AGENTS.md"),

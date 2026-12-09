@@ -4,10 +4,10 @@ from rn_forge.commons.findings import Severity
 from rn_forge.commons.generation import Artifact, ArtifactKind
 from rn_forge.tooling.install import ToolHome, doctor
 
-from rn_forge.agentkit import adapters
-from rn_forge.agentkit import findings as findings_module
-from rn_forge.agentkit.main import app
-from rn_forge.agentkit.product import PRODUCT
+from agentkit import adapters
+from agentkit import findings as findings_module
+from agentkit.main import app
+from agentkit.product import PRODUCT
 
 V0 = rb"""{
   "/abs/home/.claude/CLAUDE.md": {

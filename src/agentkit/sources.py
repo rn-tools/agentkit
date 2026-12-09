@@ -53,7 +53,7 @@ def repo_overlay_path(repo_root: Path) -> Path:
 
 def load_packaged() -> dict[str, Any]:
     """Read the packaged defaults, one table per agent."""
-    root = files("rn_forge.agentkit")
+    root = files("agentkit")
     return {
         agent: DocumentUtils.read(root.joinpath("defaults", f"{agent}.toml"))
         for agent in AGENTS

@@ -5,7 +5,7 @@ from rn_forge.cli import run
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import StateEntry
 
-from rn_forge.agentkit.main import app
+from agentkit.main import app
 
 SNAP = Path(__file__).parent / "snapshots" / "agents"
 

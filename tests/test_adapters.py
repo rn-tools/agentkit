@@ -7,11 +7,11 @@ from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import Artifact, ArtifactKind, StateEntry
 
-from rn_forge.agentkit import adapters, operations
-from rn_forge.agentkit.adapters import Adapter, ArtifactSpec
-from rn_forge.agentkit.main import app
-from rn_forge.agentkit.sources import Scope, load_sources
-from rn_forge.agentkit.targets import Agent, resolve_target
+from agentkit import adapters, operations
+from agentkit.adapters import Adapter, ArtifactSpec
+from agentkit.main import app
+from agentkit.sources import Scope, load_sources
+from agentkit.targets import Agent, resolve_target
 
 BLOCK = ManagedBlock("rn-forge agentkit", comment="<!--")
 CLAUDE_SPECS = (

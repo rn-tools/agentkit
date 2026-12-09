@@ -6,16 +6,16 @@ default_log_level = "warning"
 
 [[cli.commands]]
 name = "doctor"
-target = "rn_forge.agentkit.commands:doctor_all"
+target = "agentkit.commands:doctor_all"
 
 [[cli.commands]]
 name = "global"
-target = "rn_forge.agentkit.commands:global_app"
+target = "agentkit.commands:global_app"
 
 [[cli.commands]]
 name = "repo"
-target = "rn_forge.agentkit.commands:repo_app"
+target = "agentkit.commands:repo_app"
 
 [lifecycle]
-product = "rn_forge.agentkit.product:PRODUCT"
+product = "agentkit.product:PRODUCT"
 namespace = "self"

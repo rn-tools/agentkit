@@ -14,8 +14,8 @@ from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.generation import Artifact, ArtifactKind
 from rn_forge.commons.lang.collections import MergeResult
 
-from rn_forge.agentkit.sources import Scope, SourceError
-from rn_forge.agentkit.targets import Target
+from agentkit.sources import Scope, SourceError
+from agentkit.targets import Target
 
 AGENTS_BLOCK = ManagedBlock("rn-forge agentkit", comment="<!--")
 CLAUDE_BODY = "\n@AGENTS.md\n\n"

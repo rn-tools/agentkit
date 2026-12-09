@@ -13,10 +13,10 @@ from rn_forge.commons.generation import Artifact, ArtifactKind
 from rn_forge.commons.lang.collections import DictUtils, MergeResult
 from rn_forge.commons.text.templates import TemplateEngine
 
-from rn_forge.agentkit.adapters import claude, codex, hooks
-from rn_forge.agentkit.adapters.spec import Adapter, ArtifactSpec, Base
-from rn_forge.agentkit.sources import Scope, SourceError
-from rn_forge.agentkit.targets import Agent, Target
+from agentkit.adapters import claude, codex, hooks
+from agentkit.adapters.spec import Adapter, ArtifactSpec, Base
+from agentkit.sources import Scope, SourceError
+from agentkit.targets import Agent, Target
 
 __all__ = [
     "ADAPTERS",
@@ -31,7 +31,7 @@ __all__ = [
 ]
 
 _ABSENT = object()
-ASSETS = Path(str(files("rn_forge.agentkit").joinpath("assets")))
+ASSETS = Path(str(files("agentkit").joinpath("assets")))
 ADAPTERS: dict[Agent, Adapter] = {
     Agent.CLAUDE: claude.ADAPTER,
     Agent.CODEX: codex.ADAPTER,

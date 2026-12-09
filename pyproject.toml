@@ -14,7 +14,7 @@ dependencies = [
 readme = "README.md"
 
 [project.scripts]
-agentkit = "rn_forge.agentkit.main:main"
+agentkit = "agentkit.main:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
@@ -129,7 +129,7 @@ msg = "use rn_forge.cli.app.CliGroup (rn-forge-cli >= 0.2.3)"
 no-sources = true
 
 [tool.uv.build-backend]
-module-name = "rn_forge.agentkit"
+module-name = "agentkit"
 source-exclude = ["**/.DS_Store"]
 
 [dependency-groups]

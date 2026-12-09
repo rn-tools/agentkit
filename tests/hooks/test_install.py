@@ -2,7 +2,7 @@ import stat
 
 from rn_forge.cli import ExitCode, run
 
-from rn_forge.agentkit.main import app
+from agentkit.main import app
 
 CLAUDE = (
     "pre-bash-guard",

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from rn_forge.commons.generation import ArtifactKind
 
-from rn_forge.agentkit.adapters.spec import ArtifactSpec
+from agentkit.adapters.spec import ArtifactSpec
 
 CLAUDE: tuple[ArtifactSpec, ...] = (
     ArtifactSpec(

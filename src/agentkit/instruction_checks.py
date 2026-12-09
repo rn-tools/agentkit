@@ -5,9 +5,9 @@ from __future__ import annotations
 from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.findings import Finding, Severity
 
-from rn_forge.agentkit.adapters.instructions import BLOCK
-from rn_forge.agentkit.review import PATHS
-from rn_forge.agentkit.targets import Target
+from agentkit.adapters.instructions import BLOCK
+from agentkit.review import PATHS
+from agentkit.targets import Target
 
 
 def instruction_findings(target: Target) -> list[Finding]:

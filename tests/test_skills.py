@@ -6,7 +6,7 @@ from rn_forge.commons.fs.hashing import ContentHash
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import ArtifactKind, StateEntry
 
-from rn_forge.agentkit.main import app
+from agentkit.main import app
 
 SNAP = Path(__file__).parent / "snapshots" / "skills"
 NAMES = ("deliver", "sonar-cleanup")

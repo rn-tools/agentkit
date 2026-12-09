@@ -15,7 +15,7 @@ from pathlib import Path
 from rn_forge.commons.findings import Finding, Severity
 from rn_forge.tooling.install import Check, PythonTool, ToolHome
 
-from rn_forge.agentkit.cutover import check_v0
+from agentkit.cutover import check_v0
 
 
 def share_dir(home: ToolHome) -> Path:

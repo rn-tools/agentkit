@@ -4,13 +4,13 @@ import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
 
-import rn_forge.agentkit
-from rn_forge.agentkit import adapters
-from rn_forge.agentkit.main import app
-from rn_forge.agentkit.sources import Scope, load_sources
-from rn_forge.agentkit.targets import Agent, resolve_target
+import agentkit
+from agentkit import adapters
+from agentkit.main import app
+from agentkit.sources import Scope, load_sources
+from agentkit.targets import Agent, resolve_target
 
-ASSETS_DIR = Path(rn_forge.agentkit.__file__).parent / "assets" / "instructions"
+ASSETS_DIR = Path(agentkit.__file__).parent / "assets" / "instructions"
 SNAP = Path(__file__).parent / "snapshots" / "instructions"
 BLOCK = ManagedBlock("rn-forge agentkit", comment="<!--")
 STYLE_TITLE = "# Output Style: Concise"

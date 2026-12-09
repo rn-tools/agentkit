@@ -4,7 +4,7 @@ from pathlib import Path
 from rn_forge.commons.runtime.subprocess import Process
 from rn_forge.tooling.install import LocalArchive, ToolHome, install, uninstall
 
-from rn_forge.agentkit.product import PRODUCT, share_dir
+from agentkit.product import PRODUCT, share_dir
 
 
 def test_s4_1_1_installs_from_a_local_archive_and_uninstall_keeps_share(tmp_path):

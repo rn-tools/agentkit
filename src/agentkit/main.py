@@ -14,9 +14,9 @@ from rn_forge.commons import console
 from rn_forge.commons.fs.documents import DocumentUtils
 from rn_forge.tooling.cli.lifecycle import build_tool_app
 
-from rn_forge.agentkit.product import PRODUCT
+from agentkit.product import PRODUCT
 
-DECLARATION = files("rn_forge.agentkit").joinpath("cli.toml")
+DECLARATION = files("agentkit").joinpath("cli.toml")
 app = build_tool_app(DocumentUtils.read(DECLARATION))
 
 

@@ -8,11 +8,11 @@ from dataclasses import dataclass
 from rn_forge.commons.findings import Finding, Severity
 from rn_forge.commons.generation import WRITE_ACTIONS, Action, Change
 
-from rn_forge.agentkit import operations
-from rn_forge.agentkit import review as reviewing
-from rn_forge.agentkit.findings import scope_findings
-from rn_forge.agentkit.sources import SCOPE_WORDS
-from rn_forge.agentkit.targets import Agent, Target
+from agentkit import operations
+from agentkit import review as reviewing
+from agentkit.findings import scope_findings
+from agentkit.sources import SCOPE_WORDS
+from agentkit.targets import Agent, Target
 
 _BLOCKED_CODES = ("agentkit.overlay-invalid", "agentkit.block-malformed")
 _RANK = {Severity.ERROR: 0, Severity.WARNING: 1, Severity.INFO: 2}

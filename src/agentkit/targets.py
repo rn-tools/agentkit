@@ -9,7 +9,7 @@ from pathlib import Path
 from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.runtime.subprocess import Process
 
-from rn_forge.agentkit.sources import Scope, repo_overlay_path, user_overlay_path
+from agentkit.sources import Scope, repo_overlay_path, user_overlay_path
 
 
 class Agent(StrEnum):

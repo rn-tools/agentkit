@@ -7,8 +7,8 @@ from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.fs.state import StateStore
 from rn_forge.commons.generation import ArtifactKind, StateEntry
 
-from rn_forge.agentkit import repository
-from rn_forge.agentkit.main import app
+from agentkit import repository
+from agentkit.main import app
 
 KILN_AGENTS = (
     "# AGENTS.md\n\nBody text.\n\n"

@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from rn_forge.agentkit import sources
-from rn_forge.agentkit.sources import (
+from agentkit import sources
+from agentkit.sources import (
     Scope,
     SourceError,
     load_packaged,
