@@ -30,17 +30,22 @@ global and repo sections.
 agentkit global doctor          # findings by severity; writes nothing
 agentkit global doctor --diff   # plus the diff of every drifted or out-of-date file
 agentkit global apply --dry-run       # what apply would do, without writing
-agentkit global apply                 # write the changes, transactionally
-agentkit global apply --force <path>  # take back a drifted file you want agentkit to own
+agentkit global apply                 # write the changes; on a terminal, asks about each file changed by hand
+agentkit global apply --force-all     # overwrite every file changed by hand, printing each one
+agentkit global apply --force <path>  # overwrite one such file without asking; for scripts
 ```
 
 `global doctor` exits non-zero only when it reports an error: drift, malformed
 markers, a missing `jq`, an invalid overlay. Warnings (a file `apply` would
-change) and info rows (suggestions) never change the exit code. `apply` refuses
-while a file has drifted; pass `--force <path>` (repeatable) to have agentkit
-overwrite it. After an `apply` that wrote something, agentkit prints how many
-suggestions its review has for your instruction files and points at `doctor`; it
-never edits outside its markers.
+change) and info rows (suggestions) never change the exit code. On a terminal,
+`apply` asks about each file that has drifted, is missing or already exists but
+agentkit never wrote: `y`, `n`, `a` (this one and all the rest) or `d` (show the
+diff first). A file you decline is left as it is and shown as `keep <path>`;
+everything else is written. Without a terminal, or with `--json` or `--dry-run`,
+`apply` refuses instead; pass `--force <path>` (repeatable) to overwrite one
+file, or `--force-all` to overwrite every such file. After an `apply` that wrote
+something, agentkit prints how many suggestions its review has for your
+instruction files and points at `doctor`; it never edits outside its markers.
 
 `agentkit global capture` keeps two kinds of hand edit instead of overwriting
 them. A changed value of a settings key agentkit owns, such as `effortLevel` in
@@ -79,10 +84,10 @@ agentkit repo apply --path ~/code/app   # a repository you are not in
 ## Drift
 
 A hand edit or a blank line between agentkit's markers is drift: agentkit owns
-every byte between them, and `doctor` reports it as an error with
-`apply --force <path>` as the way back. Keep your own lines outside the markers.
-You may move a block anywhere in the file; the next `apply` updates it where it
-stands.
+every byte between them, and `doctor` reports it as an error. On a terminal
+`apply` asks whether to overwrite it; without one, `apply --force <path>` is the
+way back. Keep your own lines outside the markers. You may move a block anywhere
+in the file; the next `apply` updates it where it stands.
 
 ## Options
 

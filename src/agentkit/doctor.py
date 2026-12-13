@@ -34,19 +34,26 @@ class Report:
 
 def _change_finding(target: Target, change: Change) -> Finding | None:
     word = SCOPE_WORDS[target.scope]
-    force = f"run agentkit {word} apply --force {change.path}"
+    tail = f"(--force {change.path} without a terminal)"
     match change.action:
         case Action.DRIFT:
             code, severity = "agentkit.drift", Severity.ERROR
             message = (
-                f"changed by hand since agentkit last wrote it; {force} to overwrite it"
+                "changed by hand since agentkit last wrote it; "
+                f"run agentkit {word} apply to overwrite it {tail}"
             )
         case Action.CONFLICT:
             code, severity = "agentkit.conflict", Severity.ERROR
-            message = f"exists but agentkit never wrote it; {force} to take it over"
+            message = (
+                "exists but agentkit never wrote it; "
+                f"run agentkit {word} apply to take it over {tail}"
+            )
         case Action.MISSING:
             code, severity = "agentkit.missing", Severity.ERROR
-            message = f"recorded as written but gone; {force} to write it again"
+            message = (
+                "recorded as written but gone; "
+                f"run agentkit {word} apply to write it again {tail}"
+            )
         case action if action in WRITE_ACTIONS:
             code, severity = "agentkit.out-of-date", Severity.WARNING
             message = f"out of date; run agentkit {word} apply"
@@ -60,8 +67,8 @@ def _diff_block(target: Target, change: Change, text: str) -> str:
         return text
     word = SCOPE_WORDS[target.scope]
     return (
-        f"# drift: agentkit {word} apply --force {change.path} overwrites this edit\n"
-        + text
+        f"# drift: agentkit {word} apply overwrites this edit "
+        f"if you answer y (or --force {change.path})\n" + text
     )
 
 

@@ -8,15 +8,18 @@ error-to-exit-code mapping — is built from the `[cli]` table in
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Annotated
 
-from rn_forge.cli import CliGroup, DryRunOption, YesOption
+from rn_forge.cli import CliGroup, DryRunOption, Option, YesOption
 from rn_forge.commons.exceptions import AppException
 from rn_forge.commons.findings import Finding, Severity
 from rn_forge.commons.fs.paths import PathUtils
 from rn_forge.commons.generation import WRITE_ACTIONS, Change
 from rn_forge.commons.runtime.console import OutputMode, console
+from rn_forge.tooling.cli.approval import approve_blocking
 from rn_forge.tooling.install import doctor as lifecycle_doctor
 from rn_forge.tooling.install import rnf_home
 
@@ -74,13 +77,38 @@ def _suggestion_hint(target: Target) -> None:
         )
 
 
+ForceOption = Annotated[
+    list[str] | None,
+    Option(
+        "--force",
+        help="Approve one blocking change by path; for scripts and agents. Repeatable.",
+    ),
+]
+ForceAllOption = Annotated[
+    bool,
+    Option("--force-all", help="Approve every blocking change, printing each one."),
+]
+
+
 def _apply(
-    target: Target, agent: list[Agent] | None, force: list[str] | None, dry_run: bool
+    target: Target,
+    agent: list[Agent] | None,
+    force: list[str] | None,
+    force_all: bool,
+    dry_run: bool,
 ) -> None:
+    ask = sys.stdin.isatty() and console.mode is not OutputMode.JSON and not dry_run
     result = operations.run_apply(
         target,
         _agents(agent),
-        force=force or (),
+        approve=lambda p, e: approve_blocking(
+            target.root,
+            p,
+            force=force or (),
+            force_all=force_all,
+            ask=ask,
+            entries=e,
+        ),
         dry_run=dry_run,
     )
     if console.mode is OutputMode.JSON:
@@ -104,7 +132,7 @@ def _print_findings(findings: Sequence[Finding], diffs: Sequence[str] = ()) -> N
     for line in [finding_text(f) for f in findings] or ["no findings"]:
         _say(line)
     for text in diffs:
-        console.print("{}", text, markup=False)
+        _say(text)
 
 
 def _error_count(findings: Sequence[Finding]) -> int:
@@ -156,11 +184,12 @@ def _capture(target: Target, agent: list[Agent] | None, dry_run: bool) -> None:
 @global_app.command("apply")
 def global_apply(
     agent: list[Agent] | None = None,
-    force: list[str] | None = None,
+    force: ForceOption = None,
+    force_all: ForceAllOption = False,
     dry_run: DryRunOption = False,
 ) -> None:
-    """Write agent configuration for the scope, transactionally."""
-    _apply(_global_target(), agent, force, dry_run)
+    """Write agent configuration for the scope. On a terminal, asks before overwriting a file changed by hand."""
+    _apply(_global_target(), agent, force, force_all, dry_run)
 
 
 @global_app.command("remove")
@@ -181,11 +210,12 @@ def global_capture(
 def repo_apply(
     path: Path | None = None,
     agent: list[Agent] | None = None,
-    force: list[str] | None = None,
+    force: ForceOption = None,
+    force_all: ForceAllOption = False,
     dry_run: DryRunOption = False,
 ) -> None:
-    """Write agent configuration for the scope, transactionally."""
-    _apply(_repo_target(path), agent, force, dry_run)
+    """Write agent configuration for the scope. On a terminal, asks before overwriting a file changed by hand."""
+    _apply(_repo_target(path), agent, force, force_all, dry_run)
 
 
 @repo_app.command("remove")
