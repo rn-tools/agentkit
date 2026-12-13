@@ -36,7 +36,7 @@ lifecycle = true
 # A kiln release tag, `v<version>`, or a full 40-character commit SHA.
 # `kiln apply` pins the dev dependency, the `uvx` commands and the CI install
 # to it. A branch name is refused.
-ref = "b1cb7bc213af96cce81da496308b15502014aa54"
+ref = "883afec2d4a605862f86b7fd3cd6f86cd79fe5e0"
 
 # The branch `ref`'s commit was taken from, for `kiln upgrade --pin-only` to move on from.
 # Only with a SHA `ref`.
@@ -85,8 +85,6 @@ raw_imports = []
 # The package's dotted import module. Changing it rewrites the build
 # backend, import contracts and test and Sonar paths on `kiln apply`.
 # Default: the repository name with `-` as `_`.
-# Set explicitly: `kiln new` recorded `rn_forge.agentkit` as a flag, and
-# `kiln upgrade` re-applies recorded flags unless the config overrides them.
 module = "agentkit"
 
 # The import module of a member whose name differs from its directory,
@@ -150,7 +148,7 @@ sonar = true
 # `none` has no release job. Changing it rewrites the release workflow on
 # `kiln apply`.
 # One of: "tag-exists", "pypi", "nx-dispatch", "npm", "none".
-# Default: `tag-exists`; `nx-dispatch` for `node-lib`.
+# Default: `tag-exists`; `nx-dispatch` for `node-lib`; `none` for `docs-site`.
 # release = "tag-exists"
 
 # When CI runs `kiln doctor --full`: on pushes to the default branch and on

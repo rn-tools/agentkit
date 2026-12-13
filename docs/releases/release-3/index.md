@@ -23,21 +23,21 @@ suggestions, clears its staging directory and stops logging internals.
 
 | Feature | Epic | State |
 | -- | -- | -- |
-| [F4.4 — Lifecycle verbs under `self`](../../specs/epics/E4-lifecycle-and-cutover/F4.4-lifecycle-under-self.md) | E4 | Closed |
-| [F4.5 — Usage guide](../../specs/epics/E4-lifecycle-and-cutover/F4.5-usage-guide.md) | E4 | Closed |
-| [F5.3 — `CLAUDE.md` block survives the repository's Markdown formatter](../../specs/epics/E5-blocks-only-instruction-files/F5.3-claude-block-formatter-stable.md) | E5 | Closed |
-| [F7.1 — Scope groups](../../specs/epics/E7-command-surface/F7.1-scope-groups.md) | E7 | Closed |
-| [F7.2 — Doctor](../../specs/epics/E7-command-surface/F7.2-doctor.md) | E7 | Closed |
-| [F7.3 — Sync hygiene](../../specs/epics/E7-command-surface/F7.3-sync-hygiene.md) | E7 | Closed |
-| [F7.4 — `apply` replaces `sync`](../../specs/epics/E7-command-surface/F7.4-apply-verb.md) | E7 | Closed |
+| [F4.4 — Lifecycle verbs under `self`](../../specs/epics/E1-E10/E4-lifecycle-and-cutover/F4.4-lifecycle-under-self.md) | E4 | Closed |
+| [F4.5 — Usage guide](../../specs/epics/E1-E10/E4-lifecycle-and-cutover/F4.5-usage-guide.md) | E4 | Closed |
+| [F5.3 — `CLAUDE.md` block survives the repository's Markdown formatter](../../specs/epics/E1-E10/E5-blocks-only-instruction-files/F5.3-claude-block-formatter-stable.md) | E5 | Closed |
+| [F7.1 — Scope groups](../../specs/epics/E1-E10/E7-command-surface/F7.1-scope-groups.md) | E7 | Closed |
+| [F7.2 — Doctor](../../specs/epics/E1-E10/E7-command-surface/F7.2-doctor.md) | E7 | Closed |
+| [F7.3 — Sync hygiene](../../specs/epics/E1-E10/E7-command-surface/F7.3-sync-hygiene.md) | E7 | Closed |
+| [F7.4 — `apply` replaces `sync`](../../specs/epics/E1-E10/E7-command-surface/F7.4-apply-verb.md) | E7 | Closed |
 
 <!-- END derived scope -->
 
 ## Decisions
 
 - [ADR-0004](../../adr/ADR-0004.md): updated; its pointer to capturing a native
-  hand edit now links [E6](../../specs/epics/E6-capture/index.md) instead of
-  the ideas page.
+  hand edit now links [E6](../../specs/epics/E1-E10/E6-capture/index.md)
+  instead of the ideas page.
 
 ## Breaking changes
 

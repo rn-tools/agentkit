@@ -28,12 +28,12 @@ shows the one-command install for a fresh machine.
 
 | Feature | Epic | State |
 | -- | -- | -- |
-| [F4.6 — Import module and fresh install](../../specs/epics/E4-lifecycle-and-cutover/F4.6-import-module-and-install.md) | E4 | Closed |
-| [F6.1 — `agentkit capture`](../../specs/epics/E6-capture/F6.1-capture-command.md) | E6 | Closed |
-| [F7.5 — `apply` asks what to overwrite](../../specs/epics/E7-command-surface/F7.5-apply-asks-what-to-overwrite.md) | E7 | New |
-| [F8.1 — Packaged subagents](../../specs/epics/E8-spec-and-delivery/F8.1-subagents.md) | E8 | Closed |
-| [F8.2 — `spec` skill](../../specs/epics/E8-spec-and-delivery/F8.2-spec-skill.md) | E8 | Closed |
-| [F8.3 — `deliver` skill](../../specs/epics/E8-spec-and-delivery/F8.3-deliver-skill.md) | E8 | Active |
+| [F4.6 — Import module and fresh install](../../specs/epics/E1-E10/E4-lifecycle-and-cutover/F4.6-import-module-and-install.md) | E4 | Closed |
+| [F6.1 — `agentkit capture`](../../specs/epics/E1-E10/E6-capture/F6.1-capture-command.md) | E6 | Closed |
+| [F7.5 — `apply` asks what to overwrite](../../specs/epics/E1-E10/E7-command-surface/F7.5-apply-asks-what-to-overwrite.md) | E7 | New |
+| [F8.1 — Packaged subagents](../../specs/epics/E1-E10/E8-spec-and-delivery/F8.1-subagents.md) | E8 | Closed |
+| [F8.2 — `spec` skill](../../specs/epics/E1-E10/E8-spec-and-delivery/F8.2-spec-skill.md) | E8 | Closed |
+| [F8.3 — `deliver` skill](../../specs/epics/E1-E10/E8-spec-and-delivery/F8.3-deliver-skill.md) | E8 | Active |
 
 <!-- END derived scope -->
 

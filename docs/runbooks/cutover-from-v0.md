@@ -274,7 +274,7 @@ agentkit apply
 ```
 
 Record the outcome on
-[S4.2.2](../specs/epics/E4-lifecycle-and-cutover/F4.2-machine-cutover.md#s422-runbook)
+[S4.2.2](../specs/epics/E1-E10/E4-lifecycle-and-cutover/F4.2-machine-cutover.md#s422-runbook)
 when doctor exits 0 and apply reports every artifact `unchanged` or, for seeds,
 `skip`.
 
