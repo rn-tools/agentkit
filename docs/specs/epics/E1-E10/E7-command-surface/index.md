@@ -2,8 +2,9 @@
 
 |  |  |
 | -- | -- |
-| **State** | Active |
+| **State** | Closed |
 | **Start Date** | 2026-12-03 |
+| **Closed Date** | 2026-12-12 |
 
 <!-- BEGIN derived features -->
 
@@ -13,7 +14,7 @@
 | [F7.2 — Doctor](F7.2-doctor.md) | Closed | release-3 | 2 Closed |
 | [F7.3 — Sync hygiene](F7.3-sync-hygiene.md) | Closed | release-3 | 3 Closed |
 | [F7.4 — `apply` replaces `sync`](F7.4-apply-verb.md) | Closed | release-3 | 1 Closed |
-| [F7.5 — `apply` asks what to overwrite](F7.5-apply-asks-what-to-overwrite.md) | Active | release-4 | 1 Active |
+| [F7.5 — `apply` asks what to overwrite](F7.5-apply-asks-what-to-overwrite.md) | Closed | release-4 | 1 Closed |
 
 <!-- END derived features -->
 
