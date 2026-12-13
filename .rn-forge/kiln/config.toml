@@ -85,6 +85,9 @@ raw_imports = []
 # The package's dotted import module. Changing it rewrites the build
 # backend, import contracts and test and Sonar paths on `kiln apply`.
 # Default: the repository name with `-` as `_`.
+# Set explicitly: `kiln new` recorded `rn_forge.agentkit` as a flag, and
+# `kiln upgrade` re-applies recorded flags unless the config overrides them.
+module = "agentkit"
 
 # The import module of a member whose name differs from its directory,
 # keyed by the member's path in `packages`. Changing it rewrites the member's

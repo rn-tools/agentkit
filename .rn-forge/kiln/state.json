@@ -450,11 +450,11 @@
     }
   },
   "metadata": {
-    "config_hash": "9936fd35c23b4669f33c7b5b1df0106af4f8329d15631b7c5e0ae69056aaf4ff",
+    "config_hash": "34af4f23b0b3a0f0313a20a83a60c7a4d924c1ccf292d47de724c30d6342835b",
     "config_provenance": {
       "archetype.python-tool.module": {
-        "layer": "flags",
-        "value": "rn_forge.agentkit"
+        "layer": "repo",
+        "value": "agentkit"
       },
       "archetype.python-tool.packages": {
         "layer": "repo",
