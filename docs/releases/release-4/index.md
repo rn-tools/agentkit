@@ -2,7 +2,9 @@
 
 |  |  |
 | -- | -- |
-| **Status** | in progress |
+| **Status** | shipped |
+| **Start Date** | 2026-12-07 |
+| **Finish Date** | 2026-12-14 |
 
 `agentkit capture` reads the owned keys and blocks a person has edited by hand
 in a native file and writes those edits to the user overlay, so the next
@@ -48,3 +50,4 @@ shows the one-command install for a fresh machine.
 
 | Deliverable | Version | Tag | Commit | Verification |
 | -- | -- | -- | -- | -- |
+| agentkit | 0.3.0 | v0.3.0 (tagged by CI on merge to main) | `d32e1d7` | `task validate` green (358 passed), `agentkit doctor` and `agentkit repo doctor` no findings, 2026-12-14; no open Dependabot PRs |
