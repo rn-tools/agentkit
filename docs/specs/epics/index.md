@@ -13,11 +13,7 @@ Jump to:
 
 ## By status
 
-### Active
-
-| Epic | State | Features | Iterations |
-| -- | -- | -- | -- |
-| [E8 — Spec and delivery workflow](E1-E10/E8-spec-and-delivery/index.md) | Active | 1 Active · 2 Closed | release-4 |
+Every epic is Closed.
 
 ## By number
 
@@ -32,6 +28,6 @@ Jump to:
 | [E5 — Blocks-only instruction files](E1-E10/E5-blocks-only-instruction-files/index.md) | Closed | 3 Closed | release-2, release-3 |
 | [E6 — Capture hand edits](E1-E10/E6-capture/index.md) | Closed | 1 Closed | release-4 |
 | [E7 — Command surface](E1-E10/E7-command-surface/index.md) | Closed | 5 Closed | release-3, release-4 |
-| [E8 — Spec and delivery workflow](E1-E10/E8-spec-and-delivery/index.md) | Active | 1 Active · 2 Closed | release-4 |
+| [E8 — Spec and delivery workflow](E1-E10/E8-spec-and-delivery/index.md) | Closed | 3 Closed | release-4 |
 
 <!-- END derived epics -->

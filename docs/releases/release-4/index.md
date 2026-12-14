@@ -33,7 +33,7 @@ shows the one-command install for a fresh machine.
 | [F7.5 — `apply` asks what to overwrite](../../specs/epics/E1-E10/E7-command-surface/F7.5-apply-asks-what-to-overwrite.md) | E7 | Closed |
 | [F8.1 — Packaged subagents](../../specs/epics/E1-E10/E8-spec-and-delivery/F8.1-subagents.md) | E8 | Closed |
 | [F8.2 — `spec` skill](../../specs/epics/E1-E10/E8-spec-and-delivery/F8.2-spec-skill.md) | E8 | Closed |
-| [F8.3 — `deliver` skill](../../specs/epics/E1-E10/E8-spec-and-delivery/F8.3-deliver-skill.md) | E8 | Active |
+| [F8.3 — `deliver` skill](../../specs/epics/E1-E10/E8-spec-and-delivery/F8.3-deliver-skill.md) | E8 | Closed |
 
 <!-- END derived scope -->
 
