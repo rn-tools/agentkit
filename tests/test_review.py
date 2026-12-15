@@ -4,10 +4,10 @@ from pathlib import Path
 import pytest
 from rn_forge.commons.fs.blocks import ManagedBlock
 
-from rn_forge.agentkit.adapters.instructions import BLOCK
-from rn_forge.agentkit.review import Suggestion, review
-from rn_forge.agentkit.sources import Scope
-from rn_forge.agentkit.targets import resolve_target
+from agentkit.adapters.instructions import BLOCK
+from agentkit.review import Suggestion, review
+from agentkit.sources import Scope
+from agentkit.targets import resolve_target
 
 _MISSING_IMPORT = "# Claude\n\nNotes.\n"
 _MALFORMED = "<!-- BEGIN rn-forge agentkit -->\n## A\n"

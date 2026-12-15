@@ -1,9 +1,9 @@
 from rn_forge.commons.findings import Severity
 from rn_forge.tooling.install import Link, ToolHome, doctor
 
-from rn_forge.agentkit import findings as findings_module
-from rn_forge.agentkit.findings import check_jq
-from rn_forge.agentkit.product import PRODUCT, check_share_dir, share_dir
+from agentkit import findings as findings_module
+from agentkit.findings import check_jq
+from agentkit.product import PRODUCT, check_share_dir, share_dir
 
 
 def test_the_one_artifact_is_the_command_on_path():

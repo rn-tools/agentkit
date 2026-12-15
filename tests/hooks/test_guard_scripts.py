@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from rn_forge.cli import ExitCode, run
 
-from rn_forge.agentkit.main import app
+from agentkit.main import app
 
 pytestmark = pytest.mark.skipif(shutil.which("jq") is None, reason="jq is required")
 

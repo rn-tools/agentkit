@@ -4,13 +4,13 @@ import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
 
-import rn_forge.agentkit
-from rn_forge.agentkit import adapters
-from rn_forge.agentkit.main import app
-from rn_forge.agentkit.sources import Scope, load_sources
-from rn_forge.agentkit.targets import Agent, resolve_target
+import agentkit
+from agentkit import adapters
+from agentkit.main import app
+from agentkit.sources import Scope, load_sources
+from agentkit.targets import Agent, resolve_target
 
-ASSETS_DIR = Path(rn_forge.agentkit.__file__).parent / "assets" / "instructions"
+ASSETS_DIR = Path(agentkit.__file__).parent / "assets" / "instructions"
 SNAP = Path(__file__).parent / "snapshots" / "instructions"
 BLOCK = ManagedBlock("rn-forge agentkit", comment="<!--")
 STYLE_TITLE = "# Output Style: Concise"
@@ -108,3 +108,28 @@ def test_s2_1_1_block_edit_is_drift_body_edit_is_not(home, capsys):
     text = captured.out + captured.err
     assert ".claude/CLAUDE.md" in text
     assert "drift" in text
+
+
+def test_s8_2_1_rules_bullet_is_rendered(home):
+    bullet = (
+        "- To write or elaborate epics, features, stories or briefs, use the `spec`\n"
+        "  skill.\n"
+    )
+    assert bullet in (ASSETS_DIR / "rules.md").read_text()
+    files = rendered(home)
+    for path in (".claude/CLAUDE.md", ".codex/AGENTS.md"):
+        text = files[path]
+        assert text.count(bullet) == 1
+        assert text.index(bullet) < text.index("To implement stories")
+
+
+def test_s8_3_1_rules_name_deliver(home):
+    out = rendered(home)
+    for text in (
+        (ASSETS_DIR / "rules.md").read_text(),
+        out[".claude/CLAUDE.md"],
+        out[".codex/AGENTS.md"],
+    ):
+        flat = " ".join(text.split())
+        assert "use the `deliver` skill:" in flat
+        assert "dev-team-orchestration" not in flat

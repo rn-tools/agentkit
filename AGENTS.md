@@ -15,9 +15,9 @@ are in [README.md](README.md). This file holds what an agent needs beyond that.
 - Never run `agentkit global apply` or `agentkit repo apply` from this
   checkout's `.venv` against the real `~/.claude`, `~/.codex` or share dir.
   Tests use a temporary `HOME` or `--path`.
-- Ask before changing `src/rn_forge/agentkit/assets/` or `defaults/`. They ship
-  to every machine and report as out of date in every install's `doctor`, so
-  the story must say so.
+- Ask before changing `src/agentkit/assets/` or `defaults/`. They ship to every
+  machine and report as out of date in every install's `doctor`, so the story
+  must say so.
 
 ## Do and don't
 

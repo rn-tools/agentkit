@@ -7,8 +7,8 @@ the machine-level files it manages today. This page maps where that meets kiln's
 files and lists the decisions to settle before the idea becomes an epic.
 
 The instruction-file rule this page first held, blocks only, is now
-[E5](../epics/E5-blocks-only-instruction-files/index.md) and kiln's matching
-epic.
+[E5](../epics/E1-E10/E5-blocks-only-instruction-files/index.md) and kiln's
+matching epic.
 
 ## Native config files
 

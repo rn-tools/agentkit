@@ -7,8 +7,8 @@ from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.generation import Artifact, ArtifactKind
 
-from rn_forge.agentkit import adapters
-from rn_forge.agentkit.main import app
+from agentkit import adapters
+from agentkit.main import app
 
 ARTIFACTS = [
     Artifact(".agent/one.md", ArtifactKind.MANAGED, "one\n"),

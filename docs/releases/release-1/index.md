@@ -23,18 +23,18 @@ dogfooding its own repository block.
 
 | Feature | Epic | State |
 | -- | -- | -- |
-| [F1.1 — Sources and layers](../../specs/epics/E1-apply-engine/F1.1-sources-and-layers.md) | E1 | Closed |
-| [F1.2 — Owned key paths in shared settings files](../../specs/epics/E1-apply-engine/F1.2-owned-key-paths.md) | E1 | Closed |
-| [F1.3 — Commands](../../specs/epics/E1-apply-engine/F1.3-commands.md) | E1 | Closed |
-| [F1.4 — Agent adapters](../../specs/epics/E1-apply-engine/F1.4-agent-adapters.md) | E1 | Closed |
-| [F2.1 — Machine instruction blocks](../../specs/epics/E2-instruction-files/F2.1-machine-instruction-blocks.md) | E2 | Closed |
-| [F2.2 — Repository block and CLAUDE.md seed](../../specs/epics/E2-instruction-files/F2.2-repository-block.md) | E2 | Closed |
-| [F2.3 — Instruction doctor checks](../../specs/epics/E2-instruction-files/F2.3-instruction-doctor-checks.md) | E2 | Closed |
-| [F3.1 — Guard hooks](../../specs/epics/E3-asset-pack/F3.1-guard-hooks.md) | E3 | Closed |
-| [F3.2 — Skills for both agents](../../specs/epics/E3-asset-pack/F3.2-skills.md) | E3 | Closed |
-| [F4.1 — Product and install](../../specs/epics/E4-lifecycle-and-cutover/F4.1-product-and-install.md) | E4 | Closed |
-| [F4.2 — Machine cutover](../../specs/epics/E4-lifecycle-and-cutover/F4.2-machine-cutover.md) | E4 | Closed |
-| [F4.3 — Repository rollout](../../specs/epics/E4-lifecycle-and-cutover/F4.3-repository-rollout.md) | E4 | Closed |
+| [F1.1 — Sources and layers](../../specs/epics/E1-E10/E1-apply-engine/F1.1-sources-and-layers.md) | E1 | Closed |
+| [F1.2 — Owned key paths in shared settings files](../../specs/epics/E1-E10/E1-apply-engine/F1.2-owned-key-paths.md) | E1 | Closed |
+| [F1.3 — Commands](../../specs/epics/E1-E10/E1-apply-engine/F1.3-commands.md) | E1 | Closed |
+| [F1.4 — Agent adapters](../../specs/epics/E1-E10/E1-apply-engine/F1.4-agent-adapters.md) | E1 | Closed |
+| [F2.1 — Machine instruction blocks](../../specs/epics/E1-E10/E2-instruction-files/F2.1-machine-instruction-blocks.md) | E2 | Closed |
+| [F2.2 — Repository block and CLAUDE.md seed](../../specs/epics/E1-E10/E2-instruction-files/F2.2-repository-block.md) | E2 | Closed |
+| [F2.3 — Instruction doctor checks](../../specs/epics/E1-E10/E2-instruction-files/F2.3-instruction-doctor-checks.md) | E2 | Closed |
+| [F3.1 — Guard hooks](../../specs/epics/E1-E10/E3-asset-pack/F3.1-guard-hooks.md) | E3 | Closed |
+| [F3.2 — Skills for both agents](../../specs/epics/E1-E10/E3-asset-pack/F3.2-skills.md) | E3 | Closed |
+| [F4.1 — Product and install](../../specs/epics/E1-E10/E4-lifecycle-and-cutover/F4.1-product-and-install.md) | E4 | Closed |
+| [F4.2 — Machine cutover](../../specs/epics/E1-E10/E4-lifecycle-and-cutover/F4.2-machine-cutover.md) | E4 | Closed |
+| [F4.3 — Repository rollout](../../specs/epics/E1-E10/E4-lifecycle-and-cutover/F4.3-repository-rollout.md) | E4 | Closed |
 
 <!-- END derived scope -->
 

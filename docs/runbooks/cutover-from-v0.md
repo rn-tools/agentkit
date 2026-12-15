@@ -140,9 +140,9 @@ conflicts=(
   .rn-forge/share/agentkit/codex/hooks/pre-write-protect.sh
   .rn-forge/share/agentkit/codex/hooks/user-prompt-secret-guard.sh
   .claude/output-styles/concise.md
-  .claude/skills/dev-team-orchestration/SKILL.md
+  .claude/skills/deliver/SKILL.md
   .claude/skills/sonar-cleanup/SKILL.md
-  .codex/skills/dev-team-orchestration/SKILL.md
+  .codex/skills/deliver/SKILL.md
   .codex/skills/sonar-cleanup/SKILL.md
 )
 force=()
@@ -274,7 +274,7 @@ agentkit apply
 ```
 
 Record the outcome on
-[S4.2.2](../specs/epics/E4-lifecycle-and-cutover/F4.2-machine-cutover.md#s422-runbook)
+[S4.2.2](../specs/epics/E1-E10/E4-lifecycle-and-cutover/F4.2-machine-cutover.md#s422-runbook)
 when doctor exits 0 and apply reports every artifact `unchanged` or, for seeds,
 `skip`.
 

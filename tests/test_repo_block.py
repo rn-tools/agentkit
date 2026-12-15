@@ -5,11 +5,11 @@ import pytest
 from rn_forge.cli import ExitCode, run
 from rn_forge.commons.fs.blocks import ManagedBlock
 
-from rn_forge.agentkit import repository
-from rn_forge.agentkit.main import app
-from rn_forge.agentkit.repository import agents_block
-from rn_forge.agentkit.sources import Scope, load_sources
-from rn_forge.agentkit.targets import resolve_target
+from agentkit import repository
+from agentkit.main import app
+from agentkit.repository import agents_block
+from agentkit.sources import Scope, load_sources
+from agentkit.targets import resolve_target
 
 KILN_AGENTS = (
     "# AGENTS.md\n\nBody text.\n\n"
@@ -199,7 +199,7 @@ def test_s2_2_4_formatted_file_plans_unchanged(home, repo, capsys):
 
 
 def test_s2_2_4_code_span_is_not_split():
-    from rn_forge.agentkit.repository import _wrap
+    from agentkit.repository import _wrap
 
     span = "`a command with spaces`"
     wrapped = _wrap("- Story workflow: " + "word " * 10 + span + " afterward")

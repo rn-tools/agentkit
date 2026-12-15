@@ -8,10 +8,10 @@ from rn_forge.commons.findings import Finding, Severity
 from rn_forge.commons.fs.blocks import ManagedBlock
 from rn_forge.commons.generation import Artifact, ArtifactKind
 
-from rn_forge.agentkit import adapters
-from rn_forge.agentkit import findings as findings_module
-from rn_forge.agentkit.doctor import finding_text
-from rn_forge.agentkit.main import app
+from agentkit import adapters
+from agentkit import findings as findings_module
+from agentkit.doctor import finding_text
+from agentkit.main import app
 
 ARTIFACTS = [
     Artifact(".agent/one.md", ArtifactKind.MANAGED, "one\n"),
@@ -119,7 +119,7 @@ def test_s7_2_1_drift_on_managed_file(home, repo, which, capsys, scope):
     assert finding["code"] == "agentkit.drift"
     assert finding["message"] == (
         "changed by hand since agentkit last wrote it; "
-        f"run agentkit {scope} apply --force .agent/one.md to overwrite it"
+        f"run agentkit {scope} apply to overwrite it (--force .agent/one.md without a terminal)"
     )
 
 
@@ -259,7 +259,8 @@ def test_s7_2_1_diff_drift(home, repo, which, capsys, scope):
     assert run(app, _args(scope, repo, "doctor", "--diff")) == 1
     lines = capsys.readouterr().out.splitlines()
     marker = (
-        f"# drift: agentkit {scope} apply --force .agent/one.md overwrites this edit"
+        f"# drift: agentkit {scope} apply overwrites this edit "
+        "if you answer y (or --force .agent/one.md)"
     )
     assert lines[lines.index(marker) + 1] == "--- .agent/one.md"
     assert "-edited" in lines

@@ -19,17 +19,17 @@
 ; and two console conventions.
 
 [importlinter]
-root_package = rn_forge.agentkit
+root_package = agentkit
 ; None of the forbidden packages are installed here. grimp only reaches an
 ; external package when it is told to, and without this the contract would pass
 ; by never being evaluated at all.
 include_external_packages = True
 
 [importlinter:contract:frameworks-come-from-rn-forge]
-name = rn_forge.agentkit imports no framework or CLI toolkit directly
+name = agentkit imports no framework or CLI toolkit directly
 type = forbidden
 source_modules =
-    rn_forge.agentkit
+    agentkit
 forbidden_modules =
     typer
     jinja2
@@ -42,10 +42,10 @@ allow_indirect_imports = False
 ; optional, because a tier exists only once code needs it, so this holds on a
 ; fresh repo and fails on the first import that points upward.
 [importlinter:contract:dependencies-point-inward]
-name = Imports in rn_forge.agentkit point inward (ARCH-0001)
+name = Imports in agentkit point inward (ARCH-0001)
 type = layers
 containers =
-    rn_forge.agentkit
+    agentkit
 layers =
     (main) : (commands) : (product) : (app) : (http)
     (services) | (adapters)

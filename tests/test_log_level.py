@@ -6,13 +6,13 @@ from pathlib import Path
 from rn_forge.cli import CliSurface, LogLevel
 from rn_forge.commons.fs.documents import DocumentUtils
 
-from rn_forge.agentkit.main import DECLARATION
+from agentkit.main import DECLARATION
 
 
 def _run(repo: Path, home: Path, *args: str) -> subprocess.CompletedProcess[str]:
     env = {**os.environ, "HOME": str(home), "RNF_HOME": str(home / ".rn-forge")}
     env.pop("VIRTUAL_ENV", None)
-    code = "import sys; from rn_forge.agentkit.main import main; sys.exit(main())"
+    code = "import sys; from agentkit.main import main; sys.exit(main())"
     return subprocess.run(
         [sys.executable, "-c", code, *args],
         cwd=repo,
